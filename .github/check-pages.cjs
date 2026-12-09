@@ -76,7 +76,7 @@ if(fs.existsSync('screenshots/readme-captures/manifest.json')){
  assert.ok(!/FocusRecall Home|Biology subject/.test(readme))
  console.log('PASS README presentation images and fictional capture hashes.')
 }
-assert.ok(['unreleased-development','published-beta'].includes(current.status))
+assert.ok(['unreleased-development','published-beta','published-prerelease','published-release'].includes(current.status))
 assert.match(current.sourceCommit,/^[a-f0-9]{40}$/)
 for(const row of current.files){
  const file=path.resolve('corresponding-source',row.file)
@@ -84,7 +84,7 @@ for(const row of current.files){
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),row.sha256,row.file)
 }
 function verifyRelease(release){
- assert.match(release.version,/^\d+\.\d+\.\d+-beta\.\d+$/)
+ assert.match(release.version,/^\d+\.\d+\.\d+(?:-beta\.\d+)?$/)
  assert.equal(release.tag,'v'+release.version)
  assert.ok(release.artifacts.length>0)
  const requests=[]
