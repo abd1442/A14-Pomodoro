@@ -1,13 +1,11 @@
 {
   "productName": "A14 Pomodoro",
-  "version": "0.0.1-beta.2",
+  "version": "0.2.0",
   "platform": "windows-x64",
   "date": "2026-12-09",
-  "sourceTreeRef": "v0.0.1-beta.2:corresponding-source",
+  "sourceTreeRef": "v0.2.0:corresponding-source",
   "normalization": "Exact working-source bytes; public source attributes preserve bytes. Release metadata is UTF-8.",
   "scope": "Curated current application sources. Private development history, profiles and local QA artifacts excluded.",
-  "status": "published-beta",
-  "sourceCommit": "855db3c99a11824a644215b80a77c1c965e5b127",
   "files": [
     {
       "file": ".gitattributes",
@@ -51,8 +49,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 3988,
-      "sha256": "1917c8b17519d30369aa902fd4f06df739728088f9c876f2c707437f681e01af"
+      "bytes": 3982,
+      "sha256": "28fce362baa2de0ade2547938d8e8be3abca2bb7568ef12d9db05fbc2e1fb5c4"
     },
     {
       "file": "SECURITY.md",
@@ -96,8 +94,8 @@
     },
     {
       "file": "docs/CURRENT_SOURCE.md",
-      "bytes": 566,
-      "sha256": "dd7ed6880cd5d44f7e4885c469e659f9136045eb6011f60239cef1ae25e2b251"
+      "bytes": 552,
+      "sha256": "ba5a1b0744bcff84b7d98ed74dd6a1fb836b6e8d37d089230a4828d2c58b8e73"
     },
     {
       "file": "docs/HOME_CALENDAR_CHANGE_20261021.md",
@@ -121,8 +119,8 @@
     },
     {
       "file": "docs/RELEASE_STATUS.md",
-      "bytes": 566,
-      "sha256": "dd7ed6880cd5d44f7e4885c469e659f9136045eb6011f60239cef1ae25e2b251"
+      "bytes": 552,
+      "sha256": "ba5a1b0744bcff84b7d98ed74dd6a1fb836b6e8d37d089230a4828d2c58b8e73"
     },
     {
       "file": "docs/THEME_ACCENT_CONSISTENCY_20261019.md",
@@ -281,13 +279,13 @@
     },
     {
       "file": "package-lock.json",
-      "bytes": 252391,
-      "sha256": "d1488a25a5073d5023ea2c1867ded92a91b592baa2d37c51bb2f8b3830c83160"
+      "bytes": 252377,
+      "sha256": "966171e32c18ffa598fe3baee5bba6cb1d25b07b6b332240491502b181155c6a"
     },
     {
       "file": "package.json",
-      "bytes": 2350,
-      "sha256": "fe2983336e96d85b39cc48e3f76f802c87230002716204cd44337cee92d20a2b"
+      "bytes": 2343,
+      "sha256": "0a07754646264633757ae3a464e2133dfc1492351af9977eba447abbf30ccc59"
     },
     {
       "file": "resources/a14-pomodoro-icon.png",

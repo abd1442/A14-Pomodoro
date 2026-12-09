@@ -1,3 +1,5 @@
-# A14 Pomodoro — Beta 2
+# A14 Pomodoro v0.2.0
 
-Windows x64 **0.0.1-beta.2**, unsigned prerelease. See [release notes](../RELEASE_NOTES.md) for verification and limitations.
+Windows x64 **v0.2.0**, unsigned prerelease. Website: https://abd1442.github.io/A14-Pomodoro/
+
+See [release notes](../RELEASE_NOTES.md) for verification and limitations.
