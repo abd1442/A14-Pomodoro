@@ -6,6 +6,8 @@
   "sourceTreeRef": "v0.2.0:corresponding-source",
   "normalization": "Exact working-source bytes; public source attributes preserve bytes. Release metadata is UTF-8.",
   "scope": "Curated current application sources. Private development history, profiles and local QA artifacts excluded.",
+  "status": "published-prerelease",
+  "sourceCommit": "e26259023e121c7065ab24e8b2450183f1208531",
   "files": [
     {
       "file": ".gitattributes",
