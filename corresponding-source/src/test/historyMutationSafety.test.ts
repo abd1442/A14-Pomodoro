@@ -8,8 +8,8 @@ import { SettingsRepo } from '../main/repos/settings'
 import { DistractionRepo } from '../main/repos/distractions'
 import { CaptureRepo } from '../main/repos/captures'
 import { SessionEngine } from '../main/session'
-import { validateIpcArgs } from './ipcValidation'
-import { roleCanInvoke } from './desktopSecurity'
+import { validateIpcArgs } from '../core/ipcValidation'
+import { roleCanInvoke } from '../core/desktopSecurity'
 
 let db:Db,engine:SessionEngine,settings:SettingsRepo,blocks:BlocksRepo,now:number
 const make=()=>new SessionEngine(new SessionRepo(db),new LogRepo(db),new DistractionRepo(db),new CaptureRepo(db),settings,()=>[],()=>now,()=>now)

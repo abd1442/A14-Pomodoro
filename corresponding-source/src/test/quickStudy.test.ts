@@ -6,9 +6,9 @@ import { SettingsRepo } from '../main/repos/settings'
 import { LogRepo } from '../main/repos/logs'
 import { CaptureRepo } from '../main/repos/captures'
 import { DistractionRepo } from '../main/repos/distractions'
-import { roleCanInvoke } from './desktopSecurity'
-import { validateIpcArgs } from './ipcValidation'
-import { distractionSourceLabel, reasonLabel } from './distractions'
+import { roleCanInvoke } from '../core/desktopSecurity'
+import { validateIpcArgs } from '../core/ipcValidation'
+import { distractionSourceLabel, reasonLabel } from '../core/distractions'
 let db:Db,engine:SessionEngine,settings:SettingsRepo,now:number
 const make=():SessionEngine=>new SessionEngine(new SessionRepo(db),new LogRepo(db),new DistractionRepo(db),new CaptureRepo(db),settings,()=>[],()=>now,()=>now)
 const advance=(ms:number):void=>{for(let left=ms;left>0;){const step=Math.min(left,1000);now+=step;vi.advanceTimersByTime(step);left-=step}}

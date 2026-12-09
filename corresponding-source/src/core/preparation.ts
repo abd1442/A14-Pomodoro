@@ -1,4 +1,4 @@
-import type { StartBlockInput } from './api'
+import type { StartBlockInput } from './session'
 import type { PreparationSuggestion } from './personalInsights'
 
 export const DEFAULT_PREPARATION_CHECKS = ['Phone away or silenced','Distracting tabs and apps closed'] as const

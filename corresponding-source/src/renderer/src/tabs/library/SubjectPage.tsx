@@ -13,12 +13,13 @@ import { Button, Menu, inputBase, relativeDay } from '../../components/ui'
 import { useBlocks } from '../../store/blocks'
 import { useLibrary } from '../../store/library'
 import { useUi, type SubjectView } from '../../store/ui'
-import { NotesView, ReviewView, StatsView, useLibraryActions } from '../Library'
+import { NotesView, ReviewView, StatsView } from './views'
+import { useLibraryActions } from './useLibraryActions'
 import { PageHeader, PinButton, ViewTabs, useStartSession } from './parts'
 import { SavedNotes } from '../../components/NotesEditor'
 
 /** Link to the subject's notes page, if one is set in the Library. */
-export function notesLinkFor(item: Item): string | null {
+function notesLinkFor(item: Item): string | null {
   if (item.notesTargetType === 'obsidian' && item.notesTarget && item.notesVault) {
     return `obsidian://open?vault=${encodeURIComponent(item.notesVault)}&file=${encodeURIComponent(item.notesTarget)}`
   }

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { ACCENT_SETS, normalizeAppearance, stageOverridePatch, toCssVars } from './appearance'
-import { validateIpcArgs } from './ipcValidation'
-import { resolveThemeTokens, STAGE_KEYS } from './themes'
-import migration from './themeMigration.json'
+import { ACCENT_SETS, normalizeAppearance, stageOverridePatch, toCssVars } from '../core/appearance'
+import { validateIpcArgs } from '../core/ipcValidation'
+import { resolveThemeTokens, STAGE_KEYS } from '../core/themes'
+import migration from '../core/themeMigration.json'
 
 describe('theme integration compatibility boundaries', () => {
   it('validates the current appearance across save, preset and export IPC without weakening enum checks', () => {

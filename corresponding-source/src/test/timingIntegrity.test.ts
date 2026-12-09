@@ -7,9 +7,9 @@ import { SettingsRepo } from '../main/repos/settings'
 import { DistractionRepo } from '../main/repos/distractions'
 import { CaptureRepo } from '../main/repos/captures'
 import { SessionEngine } from '../main/session'
-import { runningFocusSeconds } from './session'
-import { ObservedClock } from './timingIntegrity'
-import { ReviewTimer } from './review'
+import { runningFocusSeconds } from '../core/session'
+import { ObservedClock } from '../core/timingIntegrity'
+import { ReviewTimer } from '../core/review'
 
 let db: Db, engine: SessionEngine, wall: number, monotonic: number
 const make = (): SessionEngine => new SessionEngine(new SessionRepo(db), new LogRepo(db), new DistractionRepo(db), new CaptureRepo(db), new SettingsRepo(db), () => [], () => wall, () => monotonic)

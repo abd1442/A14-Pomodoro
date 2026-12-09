@@ -9,7 +9,7 @@ import type { BlockSummary } from '@core/stats'
 import type { Id, Item } from '@core/types'
 import { useLibrary } from '../store/library'
 
-export function useItemsById(): Map<Id, Item> {
+function useItemsById(): Map<Id, Item> {
   const items = useLibrary((s) => s.items)
   return useMemo(() => new Map(items.map((i) => [i.id, i])), [items])
 }
@@ -54,8 +54,6 @@ export function Stats({ items }: { items: { label: string; value: string }[] }):
 /** "1 h 05 min", or an en dash for nothing. */
 export const timeOrDash = (seconds: number): string => (seconds >= 30 ? formatDuration(seconds) : '–')
 
-const shortDay = (key: string): string => formatDate(key, { weekday: 'short' })
-
 /** Small vertical bars. The highlighted bar (today, this week) is solid. */
 export function VBars({
   bars,
@@ -85,17 +83,6 @@ export function VBars({
         </div>
       ))}
     </div>
-  )
-}
-
-/** Focused time per day of a week. */
-export function DayBars({ bars, today }: { bars: { day: string; focusSeconds: number }[]; today: string }): React.JSX.Element {
-  return (
-    <VBars
-      label={uiText("Focused time per day this week")}
-      highlight={today}
-      bars={bars.map((b) => ({ key: b.day, label: shortDay(b.day), title: shortDay(b.day), seconds: b.focusSeconds }))}
-    />
   )
 }
 

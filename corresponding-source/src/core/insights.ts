@@ -39,26 +39,6 @@ export function factorOf(s: StatSession, key: string, o: AnalysisOptions = DEFAU
   return eligibleFactor(s,key,o)
 }
 
-/**
- * Outcome values ready for comparison: the raw value, or with "within the same
- * subject" the difference from that subject's own average (so a hard subject
- * studied in one place does not make the place look bad).
- */
-export function outcomeValues(sessions: StatSession[], k: OutcomeKey, o: AnalysisOptions): Map<StatSession, number> {
-  const out = new Map<StatSession, number>()
-  for (const s of sessions) {
-    if(s.itemIds?.length!==1)continue
-    const v = outcomeOf(s, k, o)
-    if (v !== undefined) out.set(s, v)
-  }
-  if (!o.withinSubject) return out
-  const byItem = new Map<number, number[]>()
-  for (const [s, v] of out) byItem.set(s.itemId, [...(byItem.get(s.itemId) ?? []), v])
-  const avg = new Map([...byItem].map(([id, xs]) => [id, mean(xs)]))
-  for (const [s, v] of out) out.set(s, v - avg.get(s.itemId)!)
-  return out
-}
-
 export interface Comparison {
   evidence?:EvidenceResult
   countUnit?:'sessions'|'study days'

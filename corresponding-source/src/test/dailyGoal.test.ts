@@ -1,7 +1,7 @@
 import { expect,it } from 'vitest'
-import { dailyGoalProgress } from './dailyGoal'
-import type { RunningBlock } from './session'
-import { validateIpcArgs } from './ipcValidation'
+import { dailyGoalProgress } from '../core/dailyGoal'
+import type { RunningBlock } from '../core/session'
+import { validateIpcArgs } from '../core/ipcValidation'
 import { openDatabase } from '../main/db/database'
 import { SettingsRepo } from '../main/repos/settings'
 const now=new Date(2026,9,23,12).getTime(),start=new Date(now-600000).toISOString()

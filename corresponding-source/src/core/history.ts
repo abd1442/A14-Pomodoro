@@ -77,7 +77,7 @@ export function blockWrittenText(b: HistoryBlock, schema: LogSchema): string {
   return parts.filter(Boolean).join('\n')
 }
 
-export function blockText(b: HistoryBlock, schema: LogSchema): string { return blockWrittenText(b,schema).toLowerCase() }
+function blockText(b: HistoryBlock, schema: LogSchema): string { return blockWrittenText(b,schema).toLowerCase() }
 
 export function filterBlocks(
   blocks: DayBlock[],
@@ -147,13 +147,6 @@ export function compareRanges(blocks: DayBlock[], today: string, weekStartsOn: W
     { label: 'This week', current: sum(tw), previous: sum(lw) },
     { label: 'This month', current: sum(tm), previous: sum(lm) }
   ]
-}
-
-/** Focus seconds per study day. */
-export function dayTotals(blocks: DayBlock[]): Map<string, number> {
-  const m = new Map<string, number>()
-  for (const b of blocks) m.set(b.day, (m.get(b.day) ?? 0) + (b.focusSeconds ?? 0))
-  return m
 }
 
 /** Weeks of days for a heat map, oldest first, ending with the week of `today`. */

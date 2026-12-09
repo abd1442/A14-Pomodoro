@@ -7,7 +7,7 @@ export interface ReminderContext { now:Date; active:boolean; busy:boolean; appFo
 export interface StudyReminder { kind:'daily'|'smart'; day:string; title:string; body:string }
 export const EMPTY_REMINDER_STATE:ReminderState={dailyDay:'',smartDay:'',lastAttemptAt:0,pausedUntil:0}
 export const reminderDay=(d:Date):string=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`
-export const clockMinutes=(time:string):number=>/^([01]\d|2[0-3]):[0-5]\d$/.test(time)?Number(time.slice(0,2))*60+Number(time.slice(3)):NaN
+const clockMinutes=(time:string):number=>/^([01]\d|2[0-3]):[0-5]\d$/.test(time)?Number(time.slice(0,2))*60+Number(time.slice(3)):NaN
 export function quietAt(minute:number,start:string,end:string):boolean {
   const a=clockMinutes(start),b=clockMinutes(end)
   if(!Number.isFinite(a)||!Number.isFinite(b))return true

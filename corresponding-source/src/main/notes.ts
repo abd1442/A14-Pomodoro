@@ -52,7 +52,7 @@ export class NotesService {
     let key=`removed:${snapshot.id}`
     if(snapshot.destination.kind==='obsidian'){
       try{key=resolve(snapshot.destination.vaultPath,noteFile(snapshot.destination.file)).toLowerCase()}
-      catch{/* Invalid destinations are reported below after the local save. */}
+      catch{/* Optional vault destinations are reported below if invalid. */}
     }
     const previous=this.externalQueues.get(key)??Promise.resolve()
     this.pendingSaves++

@@ -55,7 +55,7 @@ function medianMinutes(good: AdaptiveSample[]): number {
 }
 
 /** Sessions whose parts are on more than one subject. */
-export function mixedSessions(samples: { sessionId?: number; itemId: number }[]): Set<number> {
+function mixedSessions(samples: { sessionId?: number; itemId: number }[]): Set<number> {
   const first = new Map<number, number>()
   const mixed = new Set<number>()
   for (const s of samples) {

@@ -5,7 +5,7 @@ import { BlocksRepo } from '../main/repos/blocks'
 import { LogRepo } from '../main/repos/logs'
 import { NotesService } from '../main/notes'
 import { SettingsRepo } from '../main/repos/settings'
-import { EMPTY_DESTINATION, type NoteInput } from './notes'
+import { EMPTY_DESTINATION, type NoteInput } from '../core/notes'
 vi.mock('electron',()=>({clipboard:{},ClipboardItem:class {}}))
 let db:Db,library:LibraryRepo,blocks:BlocksRepo
 beforeEach(()=>{

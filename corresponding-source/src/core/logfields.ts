@@ -74,7 +74,7 @@ export type GroupNotes = Record<number, string>
 // --- Units -------------------------------------------------------------------
 
 /** Units whose from/to are positions in a recording (h:mm:ss), not counts. */
-export const TIMESTAMP_UNITS = ['minutes of video'] as const
+const TIMESTAMP_UNITS = ['minutes of video'] as const
 
 export function isTimestampUnit(unit: string | null | undefined): boolean {
   return !!unit && (TIMESTAMP_UNITS as readonly string[]).includes(unit)
@@ -336,10 +336,6 @@ export function fieldByKey(schema: LogSchema, key: string): LogField | undefined
   return schema.fields.find((f) => f.key === key)
 }
 
-export function groupOf(schema: LogSchema, field: LogField): LogGroup | undefined {
-  return schema.groups.find((g) => g.id === field.groupId)
-}
-
 export function fieldsIn(schema: LogSchema, section: Section, includeArchived = false): LogField[] {
   const groups = new Map(schema.groups.map((g) => [g.id, g]))
   return schema.fields
@@ -388,7 +384,7 @@ export function setupSummary(schema: LogSchema, values: LogValues): string {
 }
 
 /** One line of the answers in a section, for "Study setup: … Change" and "Today: … Change". */
-export function sectionSummary(schema: LogSchema, values: LogValues, section: Section): string {
+function sectionSummary(schema: LogSchema, values: LogValues, section: Section): string {
   return fieldsIn(schema, section)
     .map((f) => valueLabel(f, values[f.id]))
     .filter((s): s is string => !!s)

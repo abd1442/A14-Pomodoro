@@ -30,7 +30,7 @@ export const JOURNAL_LAYOUTS:{id:JournalLayout;name:string;defaultId:string;refe
   {id:'light-dark',name:'Light sidebar / dark',defaultId:'paper-light-dark',referenceId:'30'},
   {id:'dark-light',name:'Dark sidebar / light',defaultId:'paper-dark-light',referenceId:'40'}
 ]
-export function journalLayout(p:JournalColour):JournalLayout {
+function journalLayout(p:JournalColour):JournalLayout {
   return p.mode===p.sidebarMode?p.mode:p.sidebarMode==='light'?'light-dark':'dark-light'
 }
 export function journalColour(id:string,mode:'light'|'dark'):JournalColour|undefined {

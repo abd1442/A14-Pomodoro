@@ -6,12 +6,10 @@
 type Vec3 = [number, number, number]
 
 const clamp01 = (x: number): number => Math.min(1, Math.max(0, x))
-export const hexToRgb = (hex: string): Vec3 => { const n = parseInt(hex.slice(1, 7), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255] }
-export const rgbToHex = (rgb: readonly number[]): string => '#' + rgb.map((v) => Math.round(clamp01(v) * 255).toString(16).padStart(2, '0')).join('').toUpperCase()
+const hexToRgb = (hex: string): Vec3 => { const n = parseInt(hex.slice(1, 7), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255] }
+const rgbToHex = (rgb: readonly number[]): string => '#' + rgb.map((v) => Math.round(clamp01(v) * 255).toString(16).padStart(2, '0')).join('').toUpperCase()
 const toLin = (c: number): number => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
 const fromLin = (c: number): number => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)
-
-export const isHex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)
 
 export function hexToOklab(hex: string): Vec3 {
   const [r, g, b] = hexToRgb(hex).map(toLin)
@@ -27,7 +25,7 @@ function oklabToLinRgb([L, a, b]: readonly number[]): Vec3 {
   return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s]
 }
 const inGamut = (lin: readonly number[]): boolean => lin.every((v) => v >= -0.0005 && v <= 1.0005)
-export const oklabToHex = (lab: readonly number[]): string => rgbToHex(oklabToLinRgb(lab).map((v) => fromLin(clamp01(v))))
+const oklabToHex = (lab: readonly number[]): string => rgbToHex(oklabToLinRgb(lab).map((v) => fromLin(clamp01(v))))
 export function hexToOklch(hex: string): Vec3 { const [L, a, b] = hexToOklab(hex); return [L, Math.hypot(a, b), ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360] }
 /** OKLCH to hex, reducing chroma until the colour fits sRGB (keeps lightness and hue). */
 export function oklch(L: number, C: number, H: number): string {

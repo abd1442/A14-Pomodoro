@@ -12,3 +12,8 @@ window.addEventListener('focus', clock.recheck)
 document.addEventListener('visibilitychange', clock.recheck)
 window.api.on('clock:changed', clock.recheck)
 export function currentStudyDay(): string { clock.recheck(); return clock.current() }
+
+/** Today's study day key, following the day-start setting. */
+export function useToday(): string {
+  return useStudyDay((s) => s.day)
+}

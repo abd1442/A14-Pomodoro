@@ -2,7 +2,7 @@
 // dividers the user drags to estimate when each switch happened.
 
 /** Dividers are never closer than this to each other or to the ends. */
-export const MIN_SPLIT_MS = 60_000
+const MIN_SPLIT_MS = 60_000
 
 /** n-1 dividers that cut [start, end] into n equal parts. */
 export function evenBoundaries(start: number, end: number, n: number): number[] {

@@ -2,7 +2,7 @@ import { ADVICE_CATALOG, adviceConcept, type AdviceIntent, type AdviceSurface, t
 export type { AdviceIntent, AdviceSurface } from './adviceCatalog'
 export interface AdviceExposure {id:string;at:number}
 export interface AdviceHistory {version:1; exposures:AdviceExposure[]; less:AdviceTopic[]; current:Record<string,AdviceExposure>}
-export const MAX_ADVICE_EXPOSURES=200
+const MAX_ADVICE_EXPOSURES=200
 const DAY=86400000
 /** Engineering rotation policy, not a scientifically optimal review schedule. */
 export const ADVICE_POLICY={conceptCooldown:7*DAY,topicCooldown:DAY,visibleFor:30*60000,retention:90*DAY} as const

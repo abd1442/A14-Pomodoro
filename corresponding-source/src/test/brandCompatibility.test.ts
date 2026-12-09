@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
 import { createHash } from 'node:crypto'
-import { DATA_IDENTITY, LEGACY_IDENTITY, PRODUCT_NAME } from './identity'
+import { DATA_IDENTITY, LEGACY_IDENTITY, PRODUCT_NAME } from '../core/identity'
 import { profileDirectory } from '../main/identity'
 import { databaseFile } from '../main/demo'
 import { openDatabase } from '../main/db/database'
@@ -10,7 +10,7 @@ import { migrations } from '../main/db/migrations'
 import { backupFolder, installPendingRestore, prepareRestore, snapshot, validateBackup } from '../main/db/backups'
 import { NotesService } from '../main/notes'
 import { SettingsRepo } from '../main/repos/settings'
-import { EMPTY_DESTINATION } from './notes'
+import { EMPTY_DESTINATION } from '../core/notes'
 vi.mock('electron',()=>({clipboard:{},ClipboardItem:class {}}))
 const root=resolve('out/qa-temp');mkdirSync(root,{recursive:true});let folder:string|undefined
 const create=()=>folder=mkdtempSync(join(root,'brand-compatibility-'))

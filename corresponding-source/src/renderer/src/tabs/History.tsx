@@ -34,7 +34,7 @@ import { useLogSchema } from '../store/logSchema'
 import { useSession, useSettings } from '../store/session'
 import { useUi } from '../store/ui'
 import { HeatMap } from '../components/HeatMap'
-import { useToday } from './Home'
+import { useToday } from '../store/studyDay'
 import { SessionCard } from './history/SessionCard'
 
 type View = 'sessions' | 'notes' | 'review'

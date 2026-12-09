@@ -1,7 +1,7 @@
 import { t as uiText, formatDate } from '../i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { DayAnswers } from '@core/api'
-import { answerChips, fieldsIn, sectionSummary, type GroupNotes } from '@core/logfields'
+import { fieldsIn, type GroupNotes } from '@core/logfields'
 
 import { useLogSchema } from '../store/logSchema'
 import { FieldInput } from './log/FieldInput'
@@ -131,62 +131,6 @@ export function DayCheckinCard({ answers, reload }: { answers: DayAnswers | null
         onCancel={() => { setEditing(false); setDraft(null) }}
       />
     </section>
-  )
-}
-
-/** In the log: the day's answers as one line with Change. Changing them updates the whole day. */
-export function DayAnswersLine({ day }: { day: string }): React.JSX.Element | null {
-  const schema = useLogSchema((s) => s.schema)
-  const { answers, reload } = useDay(day)
-  const [open, setOpen] = useState(false)
-  if (!answers || !fieldsIn(schema, 'day').length) return null
-  const confirmedValues=Object.fromEntries(Object.entries(answers.values).filter(([id])=>!answers.untouched.includes(Number(id))))
-  const summary = sectionSummary(schema, confirmedValues, 'day')
-  return (
-    <section className="rounded-2xl border border-line bg-surface p-6">
-      <div className="flex flex-wrap items-center gap-4">
-        <div className="min-w-0 flex-1">
-          <h3 className="text-lg font-semibold">{uiText("Today")}</h3>
-          {answerChips(schema, confirmedValues, 'day').length ? (
-            <div className="mt-1.5">
-              <AnswerChips chips={answerChips(schema, confirmedValues, 'day')} />
-            </div>
-          ) : (
-            <p className="mt-0.5 text-base text-muted">{summary || 'Not answered today.'}</p>
-          )}
-        </div>
-        <Button variant="quiet" onClick={() => setOpen((v) => !v)}>
-          {open ? uiText("Close") : uiText("Change")}
-        </Button>
-      </div>
-      {open && (
-        <div className="mt-5 border-t border-line pt-5">
-          <DayForm
-            day={day}
-            answers={answers}
-            onSaved={async () => {
-              setOpen(false)
-              await reload()
-            }}
-            onCancel={() => setOpen(false)}
-          />
-        </div>
-      )}
-    </section>
-  )
-}
-
-/** The day's answers as small chips: "Sleep 7½ h", "Energy Alert". */
-function AnswerChips({ chips }: { chips: { label: string; value: string }[] }): React.JSX.Element {
-  return (
-    <span className="flex flex-wrap gap-2">
-      {chips.map((c) => (
-        <span key={c.label} dir="auto" className="inline-flex items-baseline gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-sm">
-          <span className="text-muted">{c.label}</span>
-          <span className="font-medium">{c.value}</span>
-        </span>
-      ))}
-    </span>
   )
 }
 

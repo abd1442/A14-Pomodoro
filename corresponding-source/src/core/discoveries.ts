@@ -1,19 +1,13 @@
 import { translate, type AppLanguage } from './localization'
 import { canSuggestFocusComparison, FOCUS_COMPARISON_ACTION } from './recommendations'
 import type { FactorDef } from './statsData'
-import type { FrozenQuestion } from './followupEvidence'
+import type { DiscoveryRecord, DiscoverySnapshot } from './discoveryRecords'
 import type { PersonalInsight, InsightOrigin } from './personalInsights'
 import type { BlockSummary } from './stats'
 import type { StudyExperiment } from './studyTools'
 
-export interface DiscoverySnapshot {
-  question?:FrozenQuestion
-  id:string; title:string; from:string; to:string; n:number; nOther:number;
-  days:number; daysOther:number; unit:string; delta:number; replicated:boolean; strong:boolean
-}
-export interface DiscoveryRecord {
-  key:string; scope:string; scopeLabel:string; status:'saved'|'dismissed'|'seen'; checkedOn:string; snapshot:DiscoverySnapshot
-}
+export type { DiscoveryRecord, DiscoverySnapshot } from './discoveryRecords'
+
 export function discoverySnapshot(c:PersonalInsight):DiscoverySnapshot {
   return {id:c.id,title:c.title,from:c.range.from,to:c.range.to,n:c.n,nOther:c.nOther,days:c.days,daysOther:c.daysOther,unit:c.unit,delta:c.rows.length>1?c.rows[0].value-c.rows[1].value:0,replicated:c.replicated,strong:c.evidence==='Stronger evidence'}
 }

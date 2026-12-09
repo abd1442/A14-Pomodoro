@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { chartSeparation, contrastChecks, darkRestraint, DARK_THEMES, DEFAULT_DARK_THEME, DEFAULT_LIGHT_THEME, deriveTokens, elevation, guardStageColour, LIGHT_THEMES, resolveThemeTokens, stageColourValid, stageSeparation, STAGE_KEYS, THEMES, themeStages, type NavTone, type Tokens } from './themes'
-import { contrast } from './themeColor'
+import { chartSeparation, contrastChecks, darkRestraint, DARK_THEMES, DEFAULT_DARK_THEME, DEFAULT_LIGHT_THEME, deriveTokens, elevation, guardStageColour, LIGHT_THEMES, resolveThemeTokens, stageColourValid, stageSeparation, STAGE_KEYS, THEMES, themeStages, type NavTone, type Tokens } from '../core/themes'
+import { contrast } from '../core/themeColor'
 
 const approved = JSON.parse(readFileSync(join(__dirname, '../../docs/design/theme-system-2026/tokens/themes.json'), 'utf8')) as { themes: { id: string; semantic: Tokens }[] }
 const failures = (t: Tokens): string[] => contrastChecks(t).filter((r) => !r.pass).map((r) => `${r.fg} on ${r.bg} ${r.ratio.toFixed(2)} < ${r.min}`)

@@ -104,7 +104,7 @@ export function formatOutcome(k: OutcomeKey, v: number): string {
 }
 
 /** The scale an outcome is drawn on (bars start at its lowest value). */
-export function outcomeRange(k: OutcomeKey, rows: { mean: number }[]): [number, number] {
+function outcomeRange(k: OutcomeKey, rows: { mean: number }[]): [number, number] {
   if (k === 'focus' || k === 'recall') return [1, 5]
   if (k === 'understanding') return [1, 4]
   const max = Math.max(1, ...rows.map((r) => r.mean).filter(Number.isFinite))

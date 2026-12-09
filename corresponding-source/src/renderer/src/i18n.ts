@@ -1,10 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import { normalizeLanguage, translate, type AppLanguage } from '@core/localization'
-import { fieldDisplay, groupDisplayName, scaleDisplay, reasonDisplayName } from '@core/localizedFields'
+import { fieldDisplay, groupDisplayName, scaleDisplay } from '@core/localizedFields'
 import type { LogField, LogGroup, ScaleConfig } from '@core/logfields'
-import type { ReasonOption } from '@core/distractions'
 import { localizedDuration } from '@core/localizedDuration'
-import { localizedThemeName } from '@core/localizedThemes'
 import { localizedDate, localizedDateTime, localizedTime, type DateValue } from '@core/localizedDate'
 import { localizedCount, localizedEvidenceCount, type CountUnit } from '@core/localizedCount'
 
@@ -29,12 +27,9 @@ export const formatDateTime = (value:DateValue):string => localizedDateTime(valu
 export const count = (value:number, unit:CountUnit):string => localizedCount(value,unit,language)
 export const countEvidence = (value:number, unit:string):string => localizedEvidenceCount(value,unit,language)
 export const formatDuration = (seconds:number):string => localizedDuration(seconds,language)
-export const themeName = (name:string):string => localizedThemeName(language,name)
 export const displayField = (field: LogField): LogField => fieldDisplay(language, field)
 export const displayGroup = (group: LogGroup): string => groupDisplayName(language, group)
 export const displayScale = (scale: ScaleConfig): ScaleConfig => scaleDisplay(language, scale)
-export const displayReason = (reason: ReasonOption): string => reasonDisplayName(language, reason)
-
 // The existing settings event synchronizes every app and floating window.
 let received = false
 if (typeof window !== 'undefined' && window.api) {

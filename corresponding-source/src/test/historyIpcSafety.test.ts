@@ -8,7 +8,7 @@ import { SettingsRepo } from '../main/repos/settings'
 import { DistractionRepo } from '../main/repos/distractions'
 import { CaptureRepo } from '../main/repos/captures'
 import { SessionEngine } from '../main/session'
-import { validateIpcArgs } from './ipcValidation'
+import { validateIpcArgs } from '../core/ipcValidation'
 
 const native=vi.hoisted(()=>({handlers:new Map<string,(event:unknown,...args:unknown[])=>Promise<unknown>>() }))
 vi.mock('electron',()=>({app:{},BrowserWindow:{getAllWindows:()=>[]},dialog:{},shell:{},ipcMain:{handle:(name:string,fn:(event:unknown,...args:unknown[])=>Promise<unknown>)=>native.handlers.set(name,fn)}}))

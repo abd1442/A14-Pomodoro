@@ -16,7 +16,7 @@ type Side = 'light' | 'dark'
 const isRtl = (): boolean => document.documentElement.dir === 'rtl'
 
 /** One selected style everywhere: selected border, a 1px ring and the selected background. */
-export const selectedClass = 'border-selected-line bg-selected ring-1 ring-selected-line'
+const selectedClass = 'border-selected-line bg-selected ring-1 ring-selected-line'
 
 // --- Undo toast ---------------------------------------------------------------
 

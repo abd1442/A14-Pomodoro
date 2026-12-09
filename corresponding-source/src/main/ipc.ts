@@ -207,7 +207,7 @@ export function registerIpc(deps: {
   handle('shell:open', async(target) => {
     target=target.trim();targetKind(target)
     if (/^https:\/\/([a-z0-9-]+\.)?(notion\.so|notion\.site)\//i.test(target) && settings.getAll().notionOpenIn === 'desktop') {
-      try { await shell.openExternal(target.replace(/^https:\/\//,'notion://')); return } catch { /* Fall back to the browser when no desktop handler is installed. */ }
+      try { await shell.openExternal(target.replace(/^https:\/\//,'notion://')); return } catch { /* The browser is the fallback when no desktop handler is installed. */ }
     }
     await openTarget(target)
   })

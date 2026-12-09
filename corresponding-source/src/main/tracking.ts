@@ -46,7 +46,7 @@ export class Tracker {
       if(s.state!=='running'){
         const cutoff=this.run?.endedAt??this.now()
         try{this.flush(cutoff)}catch{/* Optional activity cannot block shutdown. */}
-        try{this.closeIdle(cutoff)}catch{/* closeIdle clears its pending marker before writing. */}
+        try{this.closeIdle(cutoff)}catch{/* Best-effort close. closeIdle clears its pending marker before writing. */}
         this.observingSince=null;this.observingKey=null
         if(this.idleTimer)clearInterval(this.idleTimer);this.idleTimer=null
       }
@@ -59,7 +59,7 @@ export class Tracker {
     this.enabled=false
     this.watcher.stop()
     try{this.flush(this.now())}catch{/* Optional activity may be incomplete if storage fails. */}
-    try{this.closeIdle(this.now())}catch{/* Never carry an idle interval across opt-out. */}
+    try{this.closeIdle(this.now())}catch{/* Best-effort write. The idle interval is cleared before the write. */}
     if(this.idleTimer)clearInterval(this.idleTimer)
     this.idleTimer=null;this.observingSince=null;this.observingKey=null
     this.titles=titles===true
@@ -110,7 +110,7 @@ export class Tracker {
   interrupt(at: number): void {
     this.watcher.stop()
     try{this.flush(at)}catch{/* Optional activity cannot veto timing recovery. */}
-    try{this.closeIdle(at)}catch{/* Clear the interval even if persistence fails. */}
+    try{this.closeIdle(at)}catch{/* Best-effort write. The idle interval is cleared before the write. */}
     if(this.idleTimer)clearInterval(this.idleTimer)
     this.idleTimer=null;this.observingSince=null;this.observingKey=null
   }

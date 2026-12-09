@@ -71,7 +71,7 @@ function pick(set: AppRule[], process: string, title: string): AppRule | null {
  * Within a tier, a refined title rule (more words) wins, then a title word, then
  * a program, so a browser marked as study still counts a YouTube tab as a distraction.
  */
-export function matchRule(process: string, title: string, rules: AppRule[], context: RuleContext | number | null = null): AppRule | null {
+function matchRule(process: string, title: string, rules: AppRule[], context: RuleContext | number | null = null): AppRule | null {
   const ctx = ctxOf(context)
   const session = ctx.sessionId ? rules.filter((r) => r.sessionId === ctx.sessionId) : []
   const subject = ctx.itemId ? rules.filter((r) => !r.sessionId && r.itemId === ctx.itemId) : []

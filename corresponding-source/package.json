@@ -1,7 +1,7 @@
 {
   "name": "a14-pomodoro",
   "productName": "A14 Pomodoro",
-  "version": "0.0.1-beta.1",
+  "version": "0.0.1-beta.2",
   "license": "GPL-3.0-only",
   "author": {
     "name": "abd1442"
@@ -16,6 +16,8 @@
     "typecheck:node": "tsc --noEmit -p tsconfig.node.json",
     "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
     "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "check:arch": "node scripts/check-architecture.mjs",
+    "verify": "npm run typecheck && npm run check:arch && npm run localization:check && npm test && npm run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "localization:inventory": "node scripts/localization/check-copy.cjs --check",

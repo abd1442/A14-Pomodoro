@@ -6,7 +6,7 @@ import { SettingsRepo } from '../main/repos/settings'
 import { DistractionRepo } from '../main/repos/distractions'
 import { CaptureRepo } from '../main/repos/captures'
 import { SessionEngine } from '../main/session'
-import { PreparationGate } from './preparation'
+import { PreparationGate } from '../core/preparation'
 let db:Db, engine:SessionEngine, now:number
 const make=():SessionEngine=>new SessionEngine(new SessionRepo(db),new LogRepo(db),new DistractionRepo(db),new CaptureRepo(db),new SettingsRepo(db),()=>[],()=>now,()=>now)
 const advance=(ms:number):void=>{for(let left=ms;left>0;){const step=Math.min(left,1000);now+=step;vi.advanceTimersByTime(step);left-=step}}

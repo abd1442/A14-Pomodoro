@@ -3,6 +3,14 @@
 import { focusMsAt, type Interval, type TimerMode } from './timer'
 import type { Id, IsoUtc } from './types'
 
+export interface StartBlockInput {
+  itemId: Id
+  timerMode: TimerMode
+  targetSeconds: number
+  /** "What do I want to get done?" (optional). */
+  goal?: string | null
+}
+
 export type Stage = 'idle' | 'focus' | 'recall' | 'rest'
 
 export interface PauseSpan {

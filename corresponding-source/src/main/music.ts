@@ -5,7 +5,7 @@ import type { MusicPort, SpotifySession } from '@core/music'
 
 // Windows 10 1809+ GSMTC: explicitly address Spotify, never the active media app.
 // No titles, track metadata, playlist text or notes are read by this helper.
-export const SPOTIFY_CONTROL_SCRIPT = String.raw`
+const SPOTIFY_CONTROL_SCRIPT = String.raw`
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $null = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager, Windows.Media.Control, ContentType=WindowsRuntime]

@@ -7,7 +7,7 @@ export interface DistractionEvidence {
   earlier:DistractionPeriodEvidence;later:DistractionPeriodEvidence
   repeated:boolean;robustToDayRemoval:boolean
 }
-export const DISTRACTION_SUPPORT_RULES={earlyEvents:5,earlyDays:3,repeatedHalfEvents:5,repeatedHalfDays:3,repeatedLeaderHalfEvents:3,repeatedLeaderHalfDays:2,strongEvents:40,strongDays:8,strongLeaderEvents:20,strongLeaderDays:8,strongHalfEvents:10,strongHalfDays:4,strongLeaderHalfEvents:5,strongLeaderHalfDays:3} as const
+const DISTRACTION_SUPPORT_RULES={earlyEvents:5,earlyDays:3,repeatedHalfEvents:5,repeatedHalfDays:3,repeatedLeaderHalfEvents:3,repeatedLeaderHalfDays:2,strongEvents:40,strongDays:8,strongLeaderEvents:20,strongLeaderDays:8,strongHalfEvents:10,strongHalfDays:4,strongLeaderHalfEvents:5,strongLeaderHalfDays:3} as const
 type Totals=Map<string,{events:number;value:number;days:number}>
 function total(days:DistractionDay[],metric:'events'|'minutes'):Totals {
   const result:Totals=new Map()

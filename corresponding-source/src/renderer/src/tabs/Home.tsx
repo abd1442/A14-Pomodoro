@@ -11,15 +11,10 @@ import { Button } from '../components/ui'
 import { useBlocks } from '../store/blocks'
 import { useNextBlockPlan } from '../store/plan'
 import { sessionCommand, useSession, useSettings } from '../store/session'
-import { useStudyDay } from '../store/studyDay'
+import { useToday } from '../store/studyDay'
 import { useLocalCalendarDay } from '../hooks/useLocalCalendarDay'
 import { showTodayCheck } from '@core/homePreferences'
 import type { PickerItem } from '@core/types'
-
-/** Today's study day key, following the day-start setting. */
-export function useToday(): string {
-  return useStudyDay((s) => s.day)
-}
 
 /**
  * Scrollable subjects and session setup above a reserved activity-calendar footer.

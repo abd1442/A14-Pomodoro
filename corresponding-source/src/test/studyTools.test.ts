@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { experimentResults, validateExperiment, validateView, weeklyReview, type StudyExperiment, type ComparisonView } from './studyTools'
-import type { StatSession } from './statsData'
+import { experimentResults, validateExperiment, validateView, weeklyReview, type StudyExperiment, type ComparisonView } from '../core/studyTools'
+import type { StatSession } from '../core/statsData'
 import { openDatabase } from '../main/db/database'
 import { SettingsRepo } from '../main/repos/settings'
 import { StudyToolsRepo } from '../main/repos/studyTools'

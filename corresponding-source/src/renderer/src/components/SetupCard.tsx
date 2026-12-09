@@ -142,7 +142,7 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 }
 
 /** The study setup the next log starts from: a setup chosen here, or the default. */
-export function useStudySetup(): { values: LogValues; summary: string } {
+function useStudySetup(): { values: LogValues; summary: string } {
   const schema = useLogSchema((s) => s.schema)
   const { setupOverride, setupDefaultMode } = useSettings((s) => s.settings)
   const [history, setHistory] = useState<LogValues[]>([])

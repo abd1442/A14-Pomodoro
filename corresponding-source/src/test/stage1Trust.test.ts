@@ -1,15 +1,15 @@
 import { expect,it } from 'vitest'
-import { compare, DEFAULT_ANALYSIS } from './insights'
-import { experimentResults, validateExperiment, weeklyReview, type StudyExperiment } from './studyTools'
-import { generatePersonalInsights, preparationSuggestions, type InsightOrigin } from './personalInsights'
-import { buildReport } from './report'
-import { type FactorDef, type StatSession } from './statsData'
+import { compare, DEFAULT_ANALYSIS } from '../core/insights'
+import { experimentResults, validateExperiment, weeklyReview, type StudyExperiment } from '../core/studyTools'
+import { generatePersonalInsights, preparationSuggestions, type InsightOrigin } from '../core/personalInsights'
+import { buildReport } from '../core/report'
+import { type FactorDef, type StatSession } from '../core/statsData'
 import { openDatabase } from '../main/db/database'
 import { BlocksRepo } from '../main/repos/blocks'
 import { SessionRepo } from '../main/repos/sessions'
 import { LogRepo } from '../main/repos/logs'
-import { adaptiveTarget } from './modes'
-import { validateIpcArgs } from './ipcValidation'
+import { adaptiveTarget } from '../core/modes'
+import { validateIpcArgs } from '../core/ipcValidation'
 const place:FactorDef={key:'field:20',semanticKey:'place',label:'Place',group:'setup',multi:false,options:['Library','Home']}
 function row(i:number,p:Partial<StatSession>={}):StatSession {
  const day=new Date(Date.UTC(2026,8,1+i)).toISOString().slice(0,10),start=Date.parse(day+'T10:00:00Z')

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import './completionVisual.css'
 import { ReadingExample } from './ReadingExample'
 
-export const COMPLETION_IDS=['forgetting','motivation','targeted','pressure','methods'] as const
+const COMPLETION_IDS=['forgetting','motivation','targeted','pressure','methods'] as const
 type CompletionId=typeof COMPLETION_IDS[number]
 function Ink({children,viewBox='0 0 240 180'}:{children:ReactNode;viewBox?:string}):React.JSX.Element {return <svg className="completion-ink" viewBox={viewBox} fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">{children}</svg>}
 function Book():React.JSX.Element {return <><path className="completion-paper" d="M35 55Q77 39 120 57Q163 39 205 55V138Q163 122 120 140Q77 122 35 138ZM120 57V140"/><path d="M50 72L102 77M50 89L102 94M138 77L190 72M138 94L190 89"/></>}

@@ -32,9 +32,7 @@ jobs:
       - run: node scripts/generate-ipc-schema.cjs --check
       - run: node scripts/prepare-legal.cjs --check
       - run: node scripts/localization/installer-copy.cjs --check
-      - run: npm run localization:check
-      - run: npm test
-      - run: npm run build
+      - run: npm run verify
       - run: node scripts/check-repository.cjs --strict-paths
       - run: npm audit
       - run: node scripts/publication.mjs --check

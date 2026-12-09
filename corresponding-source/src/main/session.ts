@@ -1,4 +1,5 @@
 import { ObservedClock } from '@core/timingIntegrity'
+import { assertNever } from '@core/invariants'
 import { EventEmitter } from 'node:events'
 import type { StartBlockInput } from '@core/api'
 import {
@@ -249,9 +250,16 @@ export class SessionEngine extends EventEmitter<SessionEvents> {
   /** The target a mode uses: Flow the default target, Fixed its countdown, Adaptive the suggestion. */
   targetFor(itemId: Id, mode: TimerMode): number {
     const s = this.settings.getAll()
-    if (mode === 'fixed') return s.fixedMinutes * 60
-    if (mode === 'adaptive') return adaptiveTarget(this.adaptiveSamples(), itemId, s.focusTargetMinutes * 60).targetSeconds
-    return s.focusTargetMinutes * 60
+    switch (mode) {
+      case 'fixed':
+        return s.fixedMinutes * 60
+      case 'adaptive':
+        return adaptiveTarget(this.adaptiveSamples(), itemId, s.focusTargetMinutes * 60).targetSeconds
+      case 'flow':
+        return s.focusTargetMinutes * 60
+      default:
+        return assertNever(mode)
+    }
   }
 
   /** "Distracted": the focus clock stops until Back. */

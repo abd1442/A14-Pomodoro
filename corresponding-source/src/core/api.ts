@@ -6,9 +6,8 @@ import type { DiscoveryRecord } from './discoveries'
 import type { ReminderStatus } from './studyReminders'
 // The typed IPC contract. Main registers one handler per channel, preload
 // exposes a generic invoke and on, and the renderer gets full types for both.
-import type { SessionState } from './session'
+import type { SessionState, StartBlockInput } from './session'
 import type { AppSettings, SettingKey } from './settings'
-import type { TimerMode } from './timer'
 import type { BlockSummary } from './stats'
 import type { StatsRaw } from './statsData'
 import type { Category, CategoryInput, Id, Item, ItemInput, ItemResource, ItemStats, PickerItem } from './types'
@@ -86,13 +85,7 @@ export interface HotkeyStatus {
 
 export type TrackingStatus = { state: 'stopped' } | { state: 'running' } | { state: 'failed'; reason: string }
 
-export interface StartBlockInput {
-  itemId: Id
-  timerMode: TimerMode
-  targetSeconds: number
-  /** "What do I want to get done?" (optional). */
-  goal?: string | null
-}
+export type { StartBlockInput } from './session'
 
 export interface IpcContract {
   'coach:syncStatus': {args:[];result:{state:'synced'|'waiting'|'offline'|'error';auto:true;producerOnline:boolean;lastSyncAt?:string;changedAt?:string;revision?:number;message?:string}}

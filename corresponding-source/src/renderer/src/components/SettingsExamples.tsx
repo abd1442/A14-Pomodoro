@@ -3,29 +3,6 @@ import { useState } from 'react'
 import { planRest } from '@core/rest'
 import { useSettings } from '../store/session'
 
-/** Demonstrations never write settings or start a study session. */
-export function TimerExample(): React.JSX.Element {
-  const settings = useSettings((s) => s.settings)
-  const [mode, setMode] = useState<'flow' | 'fixed' | 'adaptive'>(settings.defaultTimerMode)
-  const [replay, setReplay] = useState(0)
-  const copy = {
-    flow: ['A target you can go past', 'Counts focused time upward. Reaching the target gives a nudge; you decide when to finish.'],
-    fixed: ['A countdown with room to continue', 'Counts down to your chosen length. You can keep studying after it reaches zero.'],
-    adaptive: ['A target based on this subject', 'Uses recent good sessions on the subject. Until five qualify, it uses your default target.']
-  }
-  return <div className="explanation-card m-6 rounded-xl border border-focus/20 bg-focus/5 p-5">
-    <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="font-semibold">{uiText("See how the timer works")}</h3><span className="text-sm text-muted">{uiText("Preview only · changes no settings")}</span></div>
-    <div className="mt-4 grid gap-5 md:grid-cols-2"><div>
-      <div className="flex flex-wrap gap-2">{(['flow','fixed','adaptive'] as const).map((m) => <button key={m} type="button" aria-label={uiText("Preview {value0} timer", {value0: (m)})} aria-pressed={mode===m} className={`rounded-lg border px-3 py-2 text-sm capitalize ${mode===m?'border-focus bg-focus/10 text-focus':'border-line bg-surface'}`} onClick={() => setMode(m)}>{m}</button>)}</div>
-      <p className="mt-4 font-medium">{copy[mode][0]}</p><p className="mt-1 text-sm text-muted">{copy[mode][1]}</p>
-    </div><div className="rounded-xl border border-line bg-surface p-4">
-      <div className="mb-3 flex items-center justify-between gap-3"><span className="font-timer text-3xl text-focus">{mode==='fixed'?settings.fixedMinutes:settings.focusTargetMinutes}:00</span><button type="button" className="text-sm text-focus" onClick={() => setReplay((n) => n+1)}>{uiText("Replay preview")}</button></div>
-      <div aria-hidden="true" className="relative h-5 overflow-hidden rounded-full bg-surface-2"><div key={`${mode}-${replay}`} className="example-fill h-full rounded-full bg-focus" style={{width:mode==='flow'?'100%':'85%'}}/><span className="absolute top-0 right-[15%] h-full border-l-2 border-ink/50"/></div>
-      <div className="mt-2 flex justify-between text-xs text-muted"><span>{uiText("Start")}</span><span>{mode==='flow'?uiText("Target → keep going"):uiText("Chosen target")}</span></div>
-    </div></div>
-  </div>
-}
-
 export function RestExample(): React.JSX.Element {
   const rules = useSettings((s) => s.settings.restRules)
   const [minutes, setMinutes] = useState(25)

@@ -55,7 +55,7 @@ export function previewLine(parts: LinePart[], distractions: LineDistraction[]):
 }
 
 /** Shortest span a dragged distraction can have. */
-export const MIN_SPAN_MS = 5_000
+const MIN_SPAN_MS = 5_000
 
 /** Keep a span inside [from, to] and at least `min` long, moving the edge that was dragged. */
 export function clampSpan(start: number, end: number, from: number, to: number, min = MIN_SPAN_MS): { start: number; end: number } {

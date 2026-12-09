@@ -54,7 +54,7 @@ const SCHEMA = /* sql */ `
 `
 
 /** The answers the rest of the app reads often, as columns. */
-export const CORE_VIEW = /* sql */ `
+const CORE_VIEW = /* sql */ `
   CREATE VIEW block_log_core AS
   SELECT b.id AS block_id,
     (SELECT json_extract(v.value, '$') FROM block_log_values v JOIN log_fields f ON f.id = v.field_id

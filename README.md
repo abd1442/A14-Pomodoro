@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <sub><b>Windows</b> &nbsp;·&nbsp; <b>Beta 1 · 0.0.1-beta.1</b> &nbsp;·&nbsp; <b>7 languages</b> &nbsp;·&nbsp; <b>GPL-3.0-only</b></sub>
+  <sub><b>Windows</b> &nbsp;·&nbsp; <b>Beta 2 · 0.0.1-beta.2</b> &nbsp;·&nbsp; <b>7 languages</b> &nbsp;·&nbsp; <b>GPL-3.0-only</b></sub>
 </p>
 
 <p align="center">
@@ -59,9 +59,9 @@ Use as much or as little of it as you like. Notes, ratings, rest timers and auto
 
 ## Downloads
 
-[**Download A14 Pomodoro — Beta 1 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.0.1-beta.1)
+[**Download A14 Pomodoro — Beta 2 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.0.1-beta.2)
 
-**0.0.1-beta.1 · Windows x64 · Unsigned prerelease.** [Release notes and limitations](RELEASE_NOTES.md) · [Matching source](SOURCE_NOTICE.md) · [Checksums](SHA256SUMS.txt).
+**0.0.1-beta.2 · Windows x64 · Unsigned prerelease.** [Release notes and limitations](RELEASE_NOTES.md) · [Matching source](SOURCE_NOTICE.md) · [Checksums](SHA256SUMS.txt).
 
 If you already use A14 Pomodoro, back up your records in Settings and quit through the tray icon before installing. Your study data is kept.
 
@@ -291,7 +291,7 @@ The [user guide](docs/USER_GUIDE.md) has every screen in detail and more trouble
 
 A14 Pomodoro's original code is licensed **GPL-3.0-only**. [License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Source package information](SOURCE_NOTICE.md) · [Application source and build guide](corresponding-source/SOURCE_BUILD.md)
 
-The source on `main` and in the release's source package matches A14 Pomodoro Beta 1 (0.0.1-beta.1), as explained in [SOURCE_NOTICE.md](SOURCE_NOTICE.md).
+The source on `main` and in the release's source package matches A14 Pomodoro Beta 2 (0.0.1-beta.2), as explained in [SOURCE_NOTICE.md](SOURCE_NOTICE.md).
 
 Screenshots show a development capture running with a fictional profile: made-up subjects, sessions and notes. They are unedited captures, cropped and arranged for this page. [How they were made](screenshots/readme-captures/manifest.json).
 

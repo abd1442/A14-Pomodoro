@@ -11,7 +11,7 @@ export function InsightTakeaway({c}:{c:PersonalInsight}):React.JSX.Element {
   return <div aria-label={uiText("Main takeaway")} className={`rounded-xl p-4 ${fill}`}><p className={`mb-1 flex items-center gap-2 text-xs font-medium uppercase tracking-wider ${color}`}><span aria-hidden="true">{takeaway.tone==='positive'?'↗':takeaway.tone==='caution'?'↘':'—'}</span>{uiText("Takeaway")}</p><h4 className="text-lg font-semibold leading-snug">{takeaway.text}</h4>{takeaway.comparison&&<p className="mt-1 text-sm text-muted">{takeaway.comparison}</p>}</div>
 }
 
-export function ReliabilityLabel({c}:{c:PersonalInsight}):React.JSX.Element {
+function ReliabilityLabel({c}:{c:PersonalInsight}):React.JSX.Element {
   const support=insightReliability(c),color=support.level===3?'text-rest':support.level===1?'text-overtime':support.level===0?'text-muted':'text-focus'
   return <span className={`inline-flex min-w-0 items-center gap-2 text-sm font-medium ${color}`} title={uiText(support.description)}>
     {support.level===null?<span aria-hidden="true">≡</span>:<span aria-hidden="true" className="flex shrink-0 items-end gap-0.5">{[0,1,2].map(i=><span key={i} className={`w-1.5 rounded-sm ${i<(support.level??0)?'bg-current':'bg-muted/20'}`} style={{height:8+i*4}}/>)}</span>}

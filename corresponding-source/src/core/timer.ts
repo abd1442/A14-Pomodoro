@@ -1,6 +1,8 @@
 // Interval arithmetic on the session timeline. The main-process observation
 // guard excludes suspend, missing observations and clock discontinuities.
 
+import { assertNever } from './invariants'
+
 export type TimerMode = 'flow' | 'fixed' | 'adaptive'
 
 export interface Interval {
@@ -87,12 +89,17 @@ export interface TimerView {
 export function timerView(mode: TimerMode, targetSeconds: number, focusSeconds: number): TimerView {
   const reached = focusSeconds >= targetSeconds
   const overtimeSeconds = reached ? focusSeconds - targetSeconds : 0
-  if (mode === 'fixed') {
-    return reached
-      ? { displaySeconds: overtimeSeconds, direction: 'up', reached, overtimeSeconds }
-      : { displaySeconds: targetSeconds - focusSeconds, direction: 'down', reached, overtimeSeconds }
+  switch (mode) {
+    case 'fixed':
+      return reached
+        ? { displaySeconds: overtimeSeconds, direction: 'up', reached, overtimeSeconds }
+        : { displaySeconds: targetSeconds - focusSeconds, direction: 'down', reached, overtimeSeconds }
+    case 'flow':
+    case 'adaptive':
+      return { displaySeconds: focusSeconds, direction: 'up', reached, overtimeSeconds }
+    default:
+      return assertNever(mode)
   }
-  return { displaySeconds: focusSeconds, direction: 'up', reached, overtimeSeconds }
 }
 
 /**

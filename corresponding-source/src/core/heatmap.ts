@@ -30,8 +30,6 @@ export function dayActivity(blocks: BlockLike[], dayStart: string): Map<string, 
   return new Map([...acc].map(([day, e]) => [day, { focusSeconds: e.focus, sessions: e.sessions.size, subjects: e.subjects.size }]))
 }
 
-const key = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-
 export interface YearGrid {
   /** Columns of seven days, starting on the configured weekday; null outside the year. */
   weeks: (string | null)[][]
@@ -104,9 +102,6 @@ export function yearsWithData(days: Map<string, DayActivity>, today: string): nu
   for (const d of days.keys()) set.add(Number(d.slice(0, 4)))
   return [...set].sort((a, b) => b - a)
 }
-
-/** For tests and labels: a Date to its "YYYY-MM-DD" key. */
-export const dateKey = key
 
 /** Calendar-day denominators exclude future days, independent of DST. */
 export function yearDailyStats(days: Map<string, DayActivity>, year: number, today: string): { averageSeconds: number; studiedPercent: number } {

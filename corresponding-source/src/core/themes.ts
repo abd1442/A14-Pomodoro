@@ -9,27 +9,12 @@
 import { BRAND, THEME_SEEDS } from './themeSeeds'
 import { bestOn, contrast, CVD_TYPES, deltaE00, ensureContrast, hexToOklab, hexToOklch, luminance, mix, oklch, rgba, shiftL, simulate } from './themeColor'
 
-export type ThemeMode = 'light' | 'dark'
+import type { ThemeMode, ThemeSeed } from './themeSeedTypes'
+export type { ThemeMode, ThemeSeed } from './themeSeedTypes'
 export type StageKey = 'focus' | 'recall' | 'rest' | 'overtime'
 export type Stages = Record<StageKey, string>
 export type NavTone = 'theme' | 'inverse' | 'accent'
 export type Tokens = Record<string, string>
-
-export interface ThemeSeed {
-  id: string
-  name: string
-  mode: ThemeMode
-  isDefault?: boolean
-  pairsWith: string
-  family: string
-  canvas: string; sunken: string; base: string; raised: string; border: string
-  text: string; text2: string
-  accent: string; onAccent: string; mark: string
-  focus: string; recall: string; rest: string; overtime: string
-  illu: { line: string; wash: string; highlight: string }
-  nav: { bg: string; active: string }
-  chart: { shift: number; chroma: number; warmOnly?: boolean }
-}
 
 export const STAGE_KEYS: readonly StageKey[] = ['focus', 'recall', 'rest', 'overtime']
 export const THEMES: readonly ThemeSeed[] = THEME_SEEDS
@@ -170,7 +155,7 @@ function stageScore(set: Stages): number {
  * stages stay apart under protanopia, deuteranopia and tritanopia (min CIEDE2000 >= 8,
  * normal vision >= 15). Focus is the identity colour and moves last.
  */
-export function harmoniseStages(s: ThemeSeed): Stages {
+function harmoniseStages(s: ThemeSeed): Stages {
   const seeds = Object.fromEntries(STAGE_KEYS.map((k) => [k, guardStageColour(s[k], s)])) as Stages
   if(s.chart.chroma===0)return seeds
   const cur = { ...seeds }

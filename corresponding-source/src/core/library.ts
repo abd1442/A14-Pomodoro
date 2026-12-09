@@ -2,7 +2,7 @@
 import type { Category, Id, Item, ItemStats, LibraryStats } from './types'
 
 /** Only top-level categories may hold sub-categories. */
-export function canHoldSubcategories(c: Pick<Category, 'parentId'>): boolean {
+function canHoldSubcategories(c: Pick<Category, 'parentId'>): boolean {
   return c.parentId === null
 }
 

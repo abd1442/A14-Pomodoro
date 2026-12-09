@@ -15,7 +15,7 @@ export function likelyActivities(options: FieldOption[], selected: string | null
  * The essential questions after a session, asked as large cards in this
  * order. Other per-subject (quick) fields the owner added come after them.
  */
-export const ESSENTIAL_QUESTIONS: { key: string; question: string }[] = [
+const ESSENTIAL_QUESTIONS: { key: string; question: string }[] = [
   { key: 'activity', question: 'What did you do?' },
   { key: 'progress', question: 'How far did you get?' },
   { key: 'focus', question: 'How focused were you?' },

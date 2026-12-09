@@ -1,6 +1,6 @@
 import { describe,it,expect,vi } from 'vitest'
-import { DEFAULT_SETTINGS } from './settings'
-import { chooseStudyReminder,EMPTY_REMINDER_STATE,quietAt,readReminderState,reminderDay,stateAfterReminder,type ReminderContext,type ReminderState } from './studyReminders'
+import { DEFAULT_SETTINGS } from '../core/settings'
+import { chooseStudyReminder,EMPTY_REMINDER_STATE,quietAt,readReminderState,reminderDay,stateAfterReminder,type ReminderContext,type ReminderState } from '../core/studyReminders'
 import { StudyReminderService } from '../main/studyReminders'
 const now=(day=15,hour=18,minute=0):Date=>new Date(2026,9,day,hour,minute)
 const context=(date=now()):ReminderContext=>({now:date,active:true,busy:false,appFocused:false})

@@ -343,7 +343,7 @@ function start(): void {
     context:()=>{
       const state=engine!.get()
       let active=false
-      try{active=powerMonitor.getSystemIdleState(60)==='active'}catch{/* No reminder if Windows activity status is unavailable. */}
+      try{active=powerMonitor.getSystemIdleState(60)==='active'}catch{/* Skip this optional reminder when Windows activity status is unavailable. */}
       return {active,busy:state.stage!=='idle'||!!state.running||!!state.recovery||!!state.sitting,appFocused:!!mainWin&&!mainWin.isDestroyed()&&mainWin.isFocused()}
     },
     patterns:()=>[] // Retired personal scheduling; no hidden Stats rebuild.

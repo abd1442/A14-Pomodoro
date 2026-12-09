@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { floatingFocusClock, floatingPanelSize } from './floatingTimer'
-import { clockDisplay } from './modes'
-import type { RunningBlock } from './session'
+import { floatingFocusClock, floatingPanelSize } from '../core/floatingTimer'
+import { clockDisplay } from '../core/modes'
+import type { RunningBlock } from '../core/session'
 import { openDatabase } from '../main/db/database'
 import { SettingsRepo } from '../main/repos/settings'
 

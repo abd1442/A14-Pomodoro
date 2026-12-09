@@ -8,7 +8,7 @@ import type { BlockSummary } from '@core/stats'
 
 import { useSettings } from '../store/session'
 import { useUi } from '../store/ui'
-import { useToday } from '../tabs/Home'
+import { useToday } from '../store/studyDay'
 import { timeOrDash } from './overview'
 import { Segmented } from './ui'
 import { useGridNavigation } from './useGridNavigation'

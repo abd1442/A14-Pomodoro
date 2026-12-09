@@ -1,6 +1,6 @@
 import { compareEvidence } from './evidence'
 import { compareReviewPeriods, generatePersonalInsights, type InsightOrigin } from './personalInsights'
-import type { DiscoveryRecord } from './discoveries'
+import type { DiscoveryRecord } from './discoveryRecords'
 import { addDays } from './studyDay'
 import { OUTCOMES, type OutcomeKey, type StatSession, type FactorDef } from './statsData'
 import { DEFAULT_ANALYSIS, outcomeOf, factorOf, type AnalysisOptions } from './insights'

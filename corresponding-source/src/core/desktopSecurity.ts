@@ -33,5 +33,5 @@ export function targetKind(target:string):'url'|'path' {
   if(!['http:','https:','obsidian:','notion:','spotify:','mailto:'].includes(url.protocol)||url.username||url.password)throw Error('Unsupported external destination.')
   return 'url'
 }
-export const REPORT_CSP = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'"
+const REPORT_CSP = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'"
 export const safeReportHtml = (html:string):string => `<meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}">${html}`

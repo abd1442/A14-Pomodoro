@@ -3,13 +3,12 @@ import { randomUUID } from 'node:crypto'
 import { basename, dirname, join, resolve } from 'node:path'
 import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { migrations, type Migration } from './migrations'
-import type { Db } from './database'
 import { schemaTokens } from './schemaTokens'
 
 export interface BackupInfo { name: string; schema: number; bytes: number; demo: boolean }
 const maxVersion = Math.max(...migrations.map((m) => m.version))
 
-export function appliedVersions(db: Db): number[] {
+export function appliedVersions(db: Database.Database): number[] {
   if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='schema_migrations'").get()) return []
   return (db.prepare('SELECT version FROM schema_migrations ORDER BY version').all() as {version:number}[]).map((r) => r.version)
 }
@@ -37,10 +36,10 @@ export function validateBackup(file: string): BackupInfo {
       const tables=(expected.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all() as {name:string}[]).map((r)=>r.name)
       if(objects.filter((o)=>o.type==='table').length!==tables.length)throw new Error('The backup schema is incomplete or incompatible.')
       for(const table of tables){
-        const columns=(connection:Db):string=>JSON.stringify((connection.prepare('SELECT name,type,pk FROM pragma_table_info(?) ORDER BY cid').all(table)))
+        const columns=(connection:Database.Database):string=>JSON.stringify((connection.prepare('SELECT name,type,pk FROM pragma_table_info(?) ORDER BY cid').all(table)))
         if(columns(db)!==columns(expected))throw new Error('The backup schema is incomplete or incompatible.')
         // Column shapes alone do not preserve foreign keys, checks or defaults.
-        const definition=(connection:Db):string=>(connection.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name=?").get(table) as {sql:string}).sql
+        const definition=(connection:Database.Database):string=>(connection.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name=?").get(table) as {sql:string}).sql
         if(normalized(definition(db))!==normalized(definition(expected)))throw new Error('The backup schema constraints are incomplete or incompatible.')
       }
     } finally { expected.close() }
@@ -55,7 +54,7 @@ function remove(file: string): void { if(existsSync(file))unlinkSync(file) }
 /** SQLite VACUUM INTO reads a consistent live snapshot, including WAL content.
  * Only a validated, flushed temporary file is published; existing backups are never overwritten.
  */
-export function snapshot(db: Db, destination: string): BackupInfo {
+export function snapshot(db: Database.Database, destination: string): BackupInfo {
   const file=resolve(destination)
   if(db.inTransaction)throw new Error('Wait for the current data operation to finish before backing up.')
   if(existsSync(file))throw new Error('A file already exists there. Choose a new backup name.')
@@ -75,13 +74,13 @@ export function snapshot(db: Db, destination: string): BackupInfo {
 export function backupFolder(file: string, kind: 'automatic'|'manual'|'safety'): string { return join(dirname(file),'backups',basename(file),kind) }
 const stamp=():string=>new Date().toISOString().replace(/[:.]/g,'-')
 
-export function automaticSnapshot(db: Db, file: string): string {
+export function automaticSnapshot(db: Database.Database, file: string): string {
   const folder=backupFolder(file,'automatic')
   const output=join(folder,`pre-migration-${stamp()}-${randomUUID()}.db`)
   snapshot(db,output) // Failure aborts migration; retention has not run yet.
   const candidates=readdirSync(folder).filter((name)=>/^pre-migration-[0-9TZ-]+-[a-f0-9-]+\.db$/.test(name)).map((name)=>join(folder,name))
   const successful=[output,...candidates.filter((path)=>path!==output).filter((path)=>{try{validateBackup(path);return true}catch{return false}}).sort((a,b)=>statSync(b).mtimeMs-statSync(a).mtimeMs || basename(b).localeCompare(basename(a)))]
-  for(const older of successful.slice(3)){try{unlinkSync(older)}catch{/* Retention failure cannot invalidate a successful snapshot. */}}
+  for(const older of successful.slice(3)){try{unlinkSync(older)}catch{/* Best-effort retention failure cannot invalidate a successful snapshot. */}}
   return output
 }
 
@@ -100,7 +99,7 @@ function readJournal(file:string):RestoreJournal|null {
 }
 
 /** Prepare everything while the current connection is alive. Installation happens only after restart. */
-export function prepareRestore(db:Db,file:string,backup:string):void {
+export function prepareRestore(db:Database.Database,file:string,backup:string):void {
   if(readJournal(file))throw new Error('A restore is already pending. Restart A14 Pomodoro before trying again.')
   if(resolve(file)===resolve(backup))throw new Error('Choose a saved backup, not the active database.')
   validateBackup(backup)
@@ -124,11 +123,11 @@ function closeCurrent(file:string):void {
 /** Journal + durable safety snapshot makes interrupted replacement recoverable.
  * Called before any repositories/windows/services exist. Never use with an open app connection.
  */
-export function installPendingRestore(file:string,open:(file:string)=>Db):Db|null {
+export function installPendingRestore(file:string,open:(file:string)=>Database.Database):Database.Database|null {
   const j=readJournal(file);if(!j)return null
   const stage=join(dirname(file),j.stage),safety=join(backupFolder(file,'safety'),j.safety)
   if(j.phase==='failed'){remove(journalFile(file));return null}
-  let restored:Db|null=null
+  let restored:Database.Database|null=null
   try {
     validateBackup(safety)
     if(j.phase==='rollingBack')throw new Error(j.error??'An interrupted restore is being rolled back.')
@@ -158,7 +157,7 @@ export function installPendingRestore(file:string,open:(file:string)=>Db):Db|nul
   }
 }
 
-export function applyMigrations(db:Db, list:Migration[]=migrations):void {
+export function applyMigrations(db:Database.Database, list:Migration[]=migrations):void {
   db.exec('CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY,name TEXT NOT NULL,applied_at TEXT NOT NULL)')
   const applied=new Set(appliedVersions(db))
   const record=db.prepare('INSERT INTO schema_migrations(version,name,applied_at) VALUES(?,?,?)')

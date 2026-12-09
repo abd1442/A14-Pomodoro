@@ -3,8 +3,8 @@ import { mkdtempSync,mkdirSync,writeFileSync,rmSync } from 'node:fs'
 import { join,resolve,sep } from 'node:path'
 import { profileDirectory } from '../main/identity'
 import { databaseFile } from '../main/demo'
-import { LEGACY_IDENTITY,isOwnAppProcess } from './identity'
-import { QA_APP_ID,runtimeAppId } from './identity'
+import { LEGACY_IDENTITY,isOwnAppProcess } from '../core/identity'
+import { QA_APP_ID,runtimeAppId } from '../core/identity'
 import { createRequire } from 'node:module'
 const root=resolve('out/qa-temp');mkdirSync(root,{recursive:true});let disposable:string|undefined
 it('keeps the production shell identity stable and separates QA at runtime and packaging',()=>{

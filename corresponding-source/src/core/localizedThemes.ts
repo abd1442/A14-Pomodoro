@@ -1,7 +1,7 @@
 import { translate,type AppLanguage } from './localization'
 
 // These are application-owned palette names, never names of saved user presets.
-export const THEME_COLOUR_NAMES=['Crimson','Violet','Teal','Cobalt','Amber','Rose','Tangerine','Emerald','Plum','Graphite']
+const THEME_COLOUR_NAMES=['Crimson','Violet','Teal','Cobalt','Amber','Rose','Tangerine','Emerald','Plum','Graphite']
 export function localizedThemeName(language:AppLanguage,name:string):string {
   const t=(key:string,values?:Record<string,string>):string=>translate(language,key,values)
   let match=/^(White|Night) \/ (\w+)$/.exec(name)

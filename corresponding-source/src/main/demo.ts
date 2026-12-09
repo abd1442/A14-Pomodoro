@@ -31,12 +31,8 @@ export function databaseFile(dataDir: string, demo: boolean): string {
   return existsSync(current)?current:existsSync(legacy)?legacy:current
 }
 
-export function demoExists(dataDir: string): boolean {
-  return existsSync(databaseFile(dataDir, true))
-}
-
 /** Bump when the generator changes: an older demo database is cleared and filled again. */
-export const DEMO_VERSION = 4
+const DEMO_VERSION = 4
 
 /** Fill the demo database with generated study history (again, when the generator is newer). Only ever called on the demo file. */
 export function seedDemo(db: Db, now = Date.now()): void {

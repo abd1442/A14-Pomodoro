@@ -5,7 +5,7 @@ import * as filePromises from 'node:fs/promises'
 import { openDatabase, type Db } from '../main/db/database'
 import { SettingsRepo } from '../main/repos/settings'
 import { NotesService } from '../main/notes'
-import { EMPTY_DESTINATION, type NoteInput } from './notes'
+import { EMPTY_DESTINATION, type NoteInput } from '../core/notes'
 
 vi.mock('electron',()=>({safeStorage:{isEncryptionAvailable:()=>true,encryptString:(s:string)=>Buffer.from('encrypted:'+s),decryptString:(b:Buffer)=>b.toString().slice(10)},clipboard:{write:vi.fn(async()=>{}),writeText:vi.fn(async()=>{})},ClipboardItem:class {constructor(public items:unknown){}}}))
 vi.mock('node:fs/promises',async(importOriginal)=>{const actual=await importOriginal<typeof import('node:fs/promises')>();return {...actual,writeFile:vi.fn(actual.writeFile)}})

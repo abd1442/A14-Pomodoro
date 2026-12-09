@@ -7,7 +7,7 @@ export interface EvidenceOptions {
     withinSubject: boolean;
 }
 export const EVIDENCE_VERSION = 'matched-context-episodes-v3';
-export const MIN_EVIDENCE_DAYS = 5; // Display policy, not a scientific guarantee.
+const MIN_EVIDENCE_DAYS = 5; // Display policy, not a scientific guarantee.
 export function eligibleOutcome(s: StatSession, k: OutcomeKey, o: EvidenceOptions): number | undefined {
     if (!o.includeUntouched && s.untouchedOutcomes.includes(k))
         return undefined;

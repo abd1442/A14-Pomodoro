@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { catalogs, isLanguage, LANGUAGES, normalizeLanguage, translate } from './localization'
-import { fieldDisplay, groupDisplayName, reasonDisplayName } from './localizedFields'
-import { SEED_GROUPS, seedOptions, type LogField, type LogGroup } from './logfields'
+import { catalogs, isLanguage, LANGUAGES, normalizeLanguage, translate } from '../core/localization'
+import { fieldDisplay, groupDisplayName, reasonDisplayName } from '../core/localizedFields'
+import { SEED_GROUPS, seedOptions, type LogField, type LogGroup } from '../core/logfields'
 import { openDatabase } from '../main/db/database'
 import { SettingsRepo } from '../main/repos/settings'
 

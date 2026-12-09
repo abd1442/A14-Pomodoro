@@ -299,7 +299,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
 
 export const UI_SCALE_RANGE = { min: 0.9, max: 1.6 }
 
-export function accentSetById(id: string): AccentSet {
+function accentSetById(id: string): AccentSet {
   return ACCENT_SETS.find((t) => t.id === id) ?? ACCENT_SETS.find((t) => t.id === 'calm')!
 }
 
@@ -313,7 +313,7 @@ const HEX = /^#[0-9a-f]{6}$/i
 const MIGRATION_MAP = MIGRATION as unknown as Record<string, [string, string, NavTone]>
 
 /** The theme on screen under the current mode, and its tokens. */
-export function activeTheme(a: Appearance, systemPrefersDark: boolean): { mode: 'light' | 'dark'; themeId: string; tokens: Tokens } {
+function activeTheme(a: Appearance, systemPrefersDark: boolean): { mode: 'light' | 'dark'; themeId: string; tokens: Tokens } {
   const mode = resolveTheme(a.mode, systemPrefersDark)
   return { mode, themeId: mode === 'dark' ? a.darkTheme : a.lightTheme, tokens: themeTokensFor(a, mode) }
 }
@@ -434,7 +434,6 @@ export function stageOverridePatch(a: Appearance, side: 'light' | 'dark', key: k
   return { stageOverrides: { ...a.stageOverrides, [side]: next } }
 }
 
-export const hasStageOverrides = (a: Appearance, side: 'light' | 'dark'): boolean => Object.keys(a.stageOverrides[side]).length > 0
 export const hasSurfaceOverrides = (a: Appearance): boolean => Object.keys(a.surfaceOverrides.light).length + Object.keys(a.surfaceOverrides.dark).length > 0
 
 /** CSS custom properties: every --fr-* semantic token, the --tf-* compatibility layer, timeline colours, fonts and shape. */

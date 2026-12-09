@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url'
 export default defineConfig({
   resolve: { alias: { '@core': fileURLToPath(new URL('./src/core',import.meta.url)) } },
   test: {
-    include: ['src/core/**/*.test.ts', 'src/renderer/src/**/*.test.ts'],
+    include: ['src/core/**/*.test.ts', 'src/test/**/*.test.ts', 'src/renderer/src/**/*.test.ts'],
+    // SQLite integration and calibration tests contend with each other on high-core hosts.
+    maxWorkers: 4,
     environment: 'node'
   }
 })

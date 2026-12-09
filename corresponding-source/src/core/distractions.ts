@@ -87,7 +87,7 @@ export function addReason(reasons: ReasonOption[], label: string): { reasons: Re
  */
 export type DistractionSource = 'manual' | 'auto' | 'idle' | 'pause'
 
-export const SOURCE_LABEL: Record<DistractionSource, string> = {
+const SOURCE_LABEL: Record<DistractionSource, string> = {
   manual: 'You pressed Distracted',
   pause: 'You pressed Distracted',
   auto: 'Detected app or site',
@@ -124,7 +124,7 @@ export interface SessionStats {
   longestStretchSeconds: number
 }
 
-export const EMPTY_STATS: SessionStats = { distractionCount: 0, distractedSeconds: 0, lostShare: 0, longestStretchSeconds: 0 }
+const EMPTY_STATS: SessionStats = { distractionCount: 0, distractedSeconds: 0, lostShare: 0, longestStretchSeconds: 0 }
 
 /**
  * The raw numbers of one session. Its span runs from the start of its first
