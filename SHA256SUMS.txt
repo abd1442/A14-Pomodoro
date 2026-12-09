@@ -1,4 +1,4 @@
-da66d19bc50bd8b1159687a8a34f075458ba46896b07c91ae7bd47c9253bd91d  A14-Pomodoro-0.0.1-beta.1-setup.exe
-3921d7288f5cc2ad999415d51854db8e89f3ba139f753b8f566ac737aa165b31  A14-Pomodoro-Beta-1-Notices.zip
-b5af99b71ff7d8e69b198fcbbe22d11a298126e3423203cf6191e562b98cc03c  A14-Pomodoro-Beta-1-Source.zip
-86f5bd82bcf65c85ea0fb9de697f76a9e211dcfa479f2f6a8a7e258c6d26adc3  RELEASE-MANIFEST.json
+e34eb7c6dafc0932c8b0ce790881a66a3bf4ec1caaf3136dd3d39c59b8522ba5  A14-Pomodoro-0.0.1-beta.2-setup.exe
+3921d7288f5cc2ad999415d51854db8e89f3ba139f753b8f566ac737aa165b31  A14-Pomodoro-Beta-2-Notices.zip
+8abce2e0342fe6fcc31515c8a38e2173bf38bdc065969c4b53c08c83ac2b367f  A14-Pomodoro-Beta-2-Source.zip
+f2cf8a695b12766380f551f161b702e5251256dcba4c037f672e8ad55aa93198  RELEASE-MANIFEST.json

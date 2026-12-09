@@ -1,42 +1,41 @@
 {
   "schemaVersion": 1,
-  "title": "A14 Pomodoro \u2014 Beta 1",
-  "version": "0.0.1-beta.1",
-  "tag": "v0.0.1-beta.1",
+  "title": "A14 Pomodoro \u2014 Beta 2",
+  "version": "0.0.1-beta.2",
+  "tag": "v0.0.1-beta.2",
   "license": "GPL-3.0-only",
-  "sourceCommit": "b72de0a6d208b0f0b9ec9395254cc902e79c1ccc",
+  "sourceCommit": "855db3c99a11824a644215b80a77c1c965e5b127",
   "sourceFolder": "corresponding-source",
-  "sourceManifestSHA256": "d63889b90efea82acbe9d82aaea1042ac38e0c68d7a79f38cf1d031a19e931b2",
+  "sourceManifestSHA256": "cbe4791a6c725e39b9ab680546af9cd0042cc0227177726a2c4f6e42d5579507",
   "artifacts": [
     {
       "platform": "windows-x64",
-      "file": "A14-Pomodoro-0.0.1-beta.1-setup.exe",
-      "version": "0.0.1-beta.1",
-      "sourceCommit": "b72de0a6d208b0f0b9ec9395254cc902e79c1ccc",
+      "file": "A14-Pomodoro-0.0.1-beta.2-setup.exe",
+      "version": "0.0.1-beta.2",
+      "sourceCommit": "855db3c99a11824a644215b80a77c1c965e5b127",
       "sourceFolder": "corresponding-source",
-      "bytes": 121467479,
-      "sha256": "da66d19bc50bd8b1159687a8a34f075458ba46896b07c91ae7bd47c9253bd91d"
+      "bytes": 121466805,
+      "sha256": "e34eb7c6dafc0932c8b0ce790881a66a3bf4ec1caaf3136dd3d39c59b8522ba5"
     }
   ],
   "verification": {
-    "testFiles": 91,
-    "testsPassed": 1224,
+    "testFiles": 92,
+    "testsPassed": 1231,
     "typecheck": true,
+    "architectureCheck": true,
     "localizationCheck": true,
     "productionBuild": true,
-    "installerExecuted": true,
-    "installedAppOpened": true,
     "physicalLifecycleCertified": false,
     "nativeAssistiveTechnologyCertified": false
   },
   "otherPlatforms": "Windows x64 only.",
   "sourceDelivery": {
-    "file": "A14-Pomodoro-Beta-1-Source.zip",
-    "bytes": 140326563,
-    "sha256": "b5af99b71ff7d8e69b198fcbbe22d11a298126e3423203cf6191e562b98cc03c"
+    "file": "A14-Pomodoro-Beta-2-Source.zip",
+    "bytes": 140325351,
+    "sha256": "8abce2e0342fe6fcc31515c8a38e2173bf38bdc065969c4b53c08c83ac2b367f"
   },
   "notices": {
-    "file": "A14-Pomodoro-Beta-1-Notices.zip",
+    "file": "A14-Pomodoro-Beta-2-Notices.zip",
     "bytes": 2170282,
     "sha256": "3921d7288f5cc2ad999415d51854db8e89f3ba139f753b8f566ac737aa165b31"
   }
