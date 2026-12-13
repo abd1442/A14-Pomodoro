@@ -1,22 +1,22 @@
 {
   "platform": "windows-x64",
-  "version": "0.2.0",
-  "tag": "v0.2.0",
+  "version": "0.3.4",
+  "tag": "v0.3.4",
   "sourceTree": "corresponding-source",
-  "sourceTreeRef": "v0.2.0",
+  "sourceTreeRef": "v0.3.4",
   "binary": {
     "platform": "windows-x64",
-    "file": "A14-Pomodoro-0.2.0-setup.exe",
-    "version": "0.2.0",
-    "sourceCommit": "e26259023e121c7065ab24e8b2450183f1208531",
+    "file": "A14-Pomodoro-0.3.4-setup.exe",
+    "version": "0.3.4",
+    "sourceCommit": "df3471706b5f82a1479e63442aa16b12c2154fb4",
     "sourceFolder": "corresponding-source",
-    "bytes": 121466693,
-    "sha256": "147df6ebf892a2f6b12a91e526158bad64ae21431358ee071f7d1d650d612fc2"
+    "bytes": 113325131,
+    "sha256": "eafa1d772aa366a6eb2ee8f82b3c28cf02ad1abc6c8ae4c57b3e3fd9fb749e5d"
   },
   "correspondingSource": {
-    "file": "A14-Pomodoro-0.2.0-Source.zip",
-    "bytes": 140325328,
-    "sha256": "63fcef174cd705967c783479d64b3a5b56dc41ad54c678a599daefb392ab93b8"
+    "file": "A14-Pomodoro-0.3.4-Source.zip",
+    "bytes": 135606418,
+    "sha256": "86073a520bd3aa327261856b335dd5237636c462b3eb34ca6233521403c89933"
   },
   "noDeveloperHistory": true
 }
