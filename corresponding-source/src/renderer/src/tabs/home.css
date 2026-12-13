@@ -1,0 +1,193 @@
+/*
+ * Home. Desktop density: one dashboard that fits the window without page scroll.
+ *   left column  : Quick start, then the daily goal tree (takes the spare height)
+ *   right column : notices, Subjects (scrolls inside itself), Activity
+ * Small or short windows fall back to one scrolling column in the same order.
+ */
+.home-root {
+  container: home / size;
+  height: 100%;
+  overflow: auto;
+}
+.study-desk {
+  --desk-gap: 1rem;
+  max-inline-size: 46rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--desk-gap);
+}
+.home-col { display: contents; }
+.home-notices { order: 0; }
+.study-plan { order: 1; }
+.home-subjects { order: 2; }
+.home-goal { order: 3; }
+.home-activity { order: 4; }
+.study-plan, .home-subjects, .home-goal, .home-activity { min-width: 0; }
+.home-subjects { container-type: inline-size; }
+
+/* Every Home block is one panel: one border, same corners, same padding. */
+.study-plan, .home-subjects, .home-activity {
+  background: var(--tf-surface);
+  border: 1px solid var(--tf-border);
+  border-radius: .75rem;
+  padding: .875rem 1rem 1rem;
+}
+.study-plan > h1, .home-subjects > h2, .home-activity > h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 .75rem;
+}
+
+/* Quick start */
+.home-launcher {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: .75rem;
+}
+.home-choice { position: relative; display: block; }
+.home-choice span {
+  position: absolute;
+  inset-inline-start: .2rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.home-choice select {
+  width: 100%;
+  padding-inline-start: 1.3rem;
+  min-height: 2.25rem;
+  background: transparent;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.home-choice option { background: var(--tf-surface); color: var(--tf-text); }
+.home-duration {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: space-between;
+}
+.home-duration strong {
+  font-size: 3rem;
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.home-duration .text-lg { font-size: 1.05rem; }
+.home-duration button { min-inline-size: 7.5rem; min-height: 2.5rem; font-size: 1rem; white-space: normal; }
+.home-mode { display: grid; grid-template-columns: minmax(0,1fr); gap: .5rem; }
+.home-mode p { margin-block: 0; line-height: 1.35; }
+.home-mode [role=radio] { padding-inline: .25rem; overflow-wrap: anywhere; }
+.home-mode [role=group] button { min-width: 2.5rem; border-radius: .5rem; }
+.home-mode [role=group] input { border-radius: .5rem; }
+.home-advanced { padding-top: .5rem; }
+.home-advanced > button { min-height: 2.25rem; }
+
+/* Subjects */
+.home-subjects > p { margin-bottom: .75rem; }
+.home-subjects > div { gap: .75rem; }
+.home-subjects [role=listbox] {
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,14rem),1fr));
+  grid-auto-rows: max-content;
+  gap: .5rem;
+  align-content: start;
+}
+.home-subjects :is(.subject-colour-card,[data-create-subject]) {
+  min-height: 5rem;
+  border-radius: .625rem;
+  padding: .7rem .85rem .7rem 1.7rem;
+  text-align: start;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+.home-subjects [data-create-subject] { padding-inline: .75rem; border-width: 1px; font-size: .95rem; }
+.home-subjects [data-create-subject] svg { width: 1.1rem; height: 1.1rem; }
+.home-subjects .subject-colour-card .text-lg { font-size: 1.05rem; line-height: 1.3; }
+.home-subjects .subject-colour-card .mt-1 { margin-top: .1rem; }
+.home-subjects .subject-colour-card .pt-3 { padding-top: .3rem; }
+/* The subject colour is a dot beside the name, never a line through the date. */
+.home-subjects [data-whisper-rule] {
+  inset: 1.1rem auto auto .7rem;
+  width: .5rem;
+  height: .5rem;
+  opacity: 1 !important;
+}
+.home-subjects [aria-selected=true] {
+  outline-width: 1px;
+  outline-offset: 0;
+  background: color-mix(in srgb, var(--panel-colour) 10%, var(--tf-surface));
+}
+.home-subjects .subject-search { min-height: 2.375rem; font-size: 1rem; border-radius: .5rem; }
+.home-subjects .home-sort-select { min-height: 2.375rem; }
+.home-subjects input[data-subject-name] { min-width: min(100%,12rem); }
+
+/* Daily goal, check-in, activity */
+.home-goal .daily-goal { padding: .875rem 1rem; border-radius: .75rem; }
+.home-goal .daily-goal h2 { font-size: 1.05rem; }
+.home-goal .daily-goal-body { margin-block: .25rem .5rem; gap: .25rem; }
+.home-goal .daily-goal-growing { min-height: 13rem; }
+.home-notices { display: flex; flex-direction: column; gap: .5rem; }
+.home-sitting { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; font-size: .9rem; color: var(--tf-muted); }
+.home-checkin > p { display: none; }
+.home-bottom { overflow: hidden; min-width: 0; }
+
+/* Wide windows: two columns. Quick start never stretches across the window. */
+@container home (min-width: 50rem) {
+  .study-desk {
+    max-inline-size: 104rem;
+    display: grid;
+    grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+    padding: 1.125rem 1.5rem;
+  }
+  .home-col { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .home-goal { display: flex; }
+  .home-goal .daily-goal { flex: 1; }
+}
+/* Tall enough: the whole dashboard fits the window with no page scroll.
+   Subjects scroll inside their panel; the tree takes the spare height. */
+@container home (min-width: 50rem) and (min-height: 42rem) {
+  .study-desk { block-size: 100%; align-items: stretch; }
+  .home-col { min-height: 0; }
+  .home-col-start { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+  .study-plan, .home-notices, .home-activity { flex: none; }
+  .home-goal { flex: 1 1 13rem; min-height: 13rem; }
+  .home-goal .daily-goal { min-height: 0; }
+  .home-col .home-goal .goal-sakura { flex: 1 1 0; height: auto; }
+  .home-subjects { flex: 1 1 0; min-height: 9rem; display: flex; flex-direction: column; }
+  .home-subjects > div { flex: 1; min-height: 0; }
+  .home-subjects [role=listbox] { flex: 1; min-height: 0; overflow-y: auto; padding: 1px; scrollbar-width: thin; }
+}
+
+@container (max-width: 26rem) {
+  .home-subjects :has(> .subject-search) { flex-wrap: wrap; gap: .5rem; }
+  .home-subjects .subject-search { flex-basis: 10rem; }
+  .home-subjects .home-sort-select { max-width: 100%; }
+  .home-subjects [role=listbox] { grid-template-columns: minmax(0,1fr); }
+  .home-advanced > div > div { flex-wrap: wrap; }
+}
+@container home (max-width: 22rem) {
+  .home-mode [role=radiogroup] { grid-template-columns: 1fr; }
+  .home-duration button { flex: 1; }
+}
+/* While a new subject is being named on a small window, show the subjects first. */
+@container home (max-width: 50rem) {
+  .study-desk:has([data-subject-name]):not(:has(.home-choice)) .home-subjects { order: -1; }
+}
+
+/* Daily goal: the tree shrinks first; the numbers and message never overlap the bar. */
+.home-goal .daily-goal-body { min-height: auto; }
+.home-goal .daily-goal-body > div:not(.goal-sakura) { flex: none; }
+.home-goal .goal-sakura { flex: none; height: 12rem; min-height: 4rem; }
+/* Check-in sits in the same panel style as the rest. */
+.home-checkin > div { border-radius: .75rem; padding: .625rem 1rem; }
+.home-checkin > div > span.text-lg { font-size: 1.05rem; }

@@ -25,11 +25,6 @@ export class ReasonPopup {
     return this.listening ? Promise.resolve() : new Promise((resolve) => this.waiters.push(resolve))
   }
 
-  /** Create the window hidden at startup, so the first use is instant. */
-  prepare(): void {
-    this.ensure(10, 10)
-  }
-
   async show(what: { kind: 'absence'; minutes: number }, opts: { panelBounds: Electron.Rectangle | null; panelSize: PanelSize }): Promise<void> {
     const k = PANEL_SIZES[opts.panelSize]
     const width = Math.round(SIZE.width * k)

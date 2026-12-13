@@ -10,7 +10,7 @@ import { t as uiText , currentLanguage } from '../../i18n'
 // The Stats sections (round 4 section 4, round 5 section 8). Each reads the
 // filtered per-session records and the analysis options from StatsContext.
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { Bar, BarChart, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { MiniBarChart } from '../../components/MiniCharts'
 import { RestoredOutcomeContext } from './RestoredOutcomeContext'
 import { InsightContext } from './InsightContext'
 import { compareFactor, MIN_SESSIONS, type AnalysisOptions, type Comparison } from '@core/insights'
@@ -36,7 +36,7 @@ import { HeatMap } from '../../components/HeatMap'
 import { factorFamily } from '@core/studyPatterns'
 import { timeOrDash } from '../../components/overview'
 import { Segmented } from '../../components/ui'
-import { AXIS, ComparisonRow, GroupBars, Kpi, OutcomePicker, Panel, StatsSection, StrengthBadge, TOOLTIP, better, formatOutcome } from './parts'
+import { ComparisonRow, GroupBars, Kpi, OutcomePicker, Panel, StatsSection, StrengthBadge, better, formatOutcome } from './parts'
 
 export interface StatsContextValue {
   subjectFilter?:{itemId:number|null;categoryId:number|null}
@@ -95,21 +95,19 @@ export function OverviewSection(): React.JSX.Element {
       <div className="grid gap-4 xl:grid-cols-[2fr_1fr]">
         <Panel title={uiText("Focused time per week")} hint={uiText("Bars: hours. Line: average focus (right axis).")}>
           <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={weeks} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
-                <CartesianGrid vertical={false} stroke="var(--tf-border)" strokeOpacity={0.5} />
-                <XAxis dataKey="label" {...AXIS} minTickGap={16} />
-                <YAxis yAxisId="h" {...AXIS} unit={uiText(' h')} />
-                <YAxis yAxisId="f" orientation="right" domain={[1, 5]} {...AXIS} />
-                <Tooltip
-                  {...TOOLTIP}
-                  formatter={(v, name) => (name === 'hours' ? [String(v)+' '+uiText('h'), uiText('Focused')] : [n1(Number(v)), uiText('Average focus')])}
-                  labelFormatter={(l) => uiText('Week of {date}',{date:formatDate(String(l))})}
-                />
-                <Bar yAxisId="h" dataKey="hours" fill="color-mix(in srgb, var(--fr-stage-focus) 70%, transparent)" radius={[6, 6, 0, 0]} isAnimationActive={false} />
-                <Line yAxisId="f" dataKey="averageFocus" stroke="var(--fr-stage-rest)" strokeWidth={2.5} dot={false} connectNulls isAnimationActive={false} />
-              </ComposedChart>
-            </ResponsiveContainer>
+            <MiniBarChart
+              data={weeks.map((w) => ({
+                label: w.label,
+                tooltipLabel: uiText('Week of {date}', { date: formatDate(w.week) }),
+                values: { hours: w.hours },
+                line: w.averageFocus
+              }))}
+              series={[{ key: 'hours', label: uiText('Focused'), color: 'color-mix(in srgb, var(--fr-stage-focus) 70%, transparent)' }]}
+              lineSeries={{ label: uiText('Average focus'), color: 'var(--fr-stage-rest)', domain: [1, 5] }}
+              yUnit={uiText(' h')}
+              formatTooltipValue={(v, s) => [String(v) + ' ' + uiText('h'), s.label]}
+              formatLineValue={(v) => [n1(v), uiText('Average focus')]}
+            />
           </div>
         </Panel>
         <Panel title={uiText("Goals and captures")}>
@@ -453,29 +451,36 @@ export function DistractionsSection(): React.JSX.Element {
       <div className="grid gap-4 xl:grid-cols-2">
         <Panel title={uiText("When in the session")} hint={uiText("Distraction starts per focused hour in each five-minute slice. Partial slices count proportionally.")}>
           <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={minutes} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
-                <CartesianGrid vertical={false} stroke="var(--tf-border)" strokeOpacity={0.5} />
-                <XAxis dataKey="label" {...AXIS} />
-                <YAxis {...AXIS} />
-                <Tooltip {...TOOLTIP} labelFormatter={(l)=>uiText('{from} to {to} min',{from:String(l),to:Number(l)+5})} formatter={v=>[uiText('{value} per hour',{value:Number(v).toFixed(1)}),uiText('Distractions')]} />
-                <Bar dataKey="perSession" name={uiText('Distractions per focused hour')} fill="var(--tf-line-distracted)" radius={[6, 6, 0, 0]} isAnimationActive={false} />
-              </BarChart>
-            </ResponsiveContainer>
+            <MiniBarChart
+              data={minutes.map((m) => ({
+                label: m.label,
+                tooltipLabel: uiText('{from} to {to} min', { from: m.label, to: Number(m.label) + 5 }),
+                values: { perSession: m.perSession }
+              }))}
+              series={[{ key: 'perSession', label: uiText('Distractions'), color: 'var(--tf-line-distracted)' }]}
+              formatTooltipValue={(v) => [uiText('{value} per hour', { value: v.toFixed(1) }), uiText('Distractions')]}
+            />
           </div>
         </Panel>
         <Panel title={uiText("Recorded interruption level")} hint={uiText("Share of Clean, Some distraction and Distracted sessions each week.")}>
           <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={weeks} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
-                <XAxis dataKey="label" {...AXIS} minTickGap={16} />
-                <YAxis {...AXIS} unit="%" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} allowDataOverflow />
-                <Tooltip {...TOOLTIP} formatter={(v, n) => [`${v} %`, n === 'clean' ? 'Clean' : n === 'some' ? 'Some distraction' : 'Distracted']} />
-                <Bar dataKey="clean" name={uiText('Clean')} stackId="q" fill="var(--tf-rest)" isAnimationActive={false} />
-                <Bar dataKey="some" name={uiText('Some distraction')} stackId="q" fill="var(--tf-line-distracted)" isAnimationActive={false} />
-                <Bar dataKey="distracted" name={uiText('Distracted')} stackId="q" fill="var(--tf-line-detected)" radius={[6, 6, 0, 0]} isAnimationActive={false} />
-              </BarChart>
-            </ResponsiveContainer>
+            <MiniBarChart
+              data={weeks.map((w) => ({
+                label: w.label,
+                values: { clean: w.clean, some: w.some, distracted: w.distracted }
+              }))}
+              series={[
+                { key: 'clean', label: uiText('Clean'), color: 'var(--tf-rest)' },
+                { key: 'some', label: uiText('Some distraction'), color: 'var(--tf-line-distracted)' },
+                { key: 'distracted', label: uiText('Distracted'), color: 'var(--tf-line-detected)' }
+              ]}
+              stacked
+              grid={false}
+              yUnit="%"
+              yDomain={[0, 100]}
+              yTicks={[0, 25, 50, 75, 100]}
+              formatTooltipValue={(v, s) => [`${v} %`, s.label]}
+            />
           </div>
         </Panel>
       </div>

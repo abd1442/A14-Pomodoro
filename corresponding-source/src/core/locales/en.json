@@ -2972,5 +2972,12 @@
   "Your week": "Your week",
   "Your week in focus": "Your week in focus",
   "Sets its own length from your good sessions, on this subject and across all your subjects.": "Sets its own length from your good sessions, on this subject and across all your subjects.",
-  "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration.": "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration."
+  "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration.": "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration.",
+  "What do you remember about {value0}?": "What do you remember about {value0}?",
+  "Pause logs time as distracted.": "Pause logs time as distracted.",
+  "Add to review list": "Add to review list",
+  "Floating timer": "Floating timer",
+  "Finish review later": "Finish review later",
+  "Pause if interrupted. Paused time counts as distracted. Use Switch to change subjects or Finish session to review.": "Pause if interrupted. Paused time counts as distracted. Use Switch to change subjects or Finish session to review.",
+  "Recall from memory. Type, draw or use paper. Open the session log for more details, or save and take a break.": "Recall from memory. Type, draw or use paper. Open the session log for more details, or save and take a break."
 }

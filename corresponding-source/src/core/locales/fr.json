@@ -2973,5 +2973,12 @@
   "Setup applied.": "Configuration appliquée.",
   "Appearance reset.": "Apparence réinitialisée.",
   "Sets its own length from your good sessions, on this subject and across all your subjects.": "Fixe sa propre durée à partir de tes bonnes sessions, dans cette matière et dans toutes tes matières.",
-  "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration.": "Fixe sa propre durée à partir de tes sessions récentes bien concentrées, dans cette matière et dans toutes tes matières. C'est une valeur de planification, pas une durée d'apprentissage optimale."
+  "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration.": "Fixe sa propre durée à partir de tes sessions récentes bien concentrées, dans cette matière et dans toutes tes matières. C'est une valeur de planification, pas une durée d'apprentissage optimale.",
+  "What do you remember about {value0}?": "Que retenez-vous de {value0} ?",
+  "Pause logs time as distracted.": "Les pauses sont comptées comme du temps de distraction.",
+  "Add to review list": "Ajouter à la liste de révision",
+  "Floating timer": "Minuteur flottant",
+  "Finish review later": "Terminer la révision plus tard",
+  "Pause if interrupted. Paused time counts as distracted. Use Switch to change subjects or Finish session to review.": "En cas d’interruption, mettez en pause. Ce temps compte comme distraction. Changez de matière ou terminez la séance pour réviser.",
+  "Recall from memory. Type, draw or use paper. Open the session log for more details, or save and take a break.": "Rappelez-vous ce que vous avez appris. Écrivez, dessinez ou utilisez du papier. Ouvrez le journal pour ajouter des détails ou enregistrez et faites une pause."
 }

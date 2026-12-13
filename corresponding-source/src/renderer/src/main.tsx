@@ -1,15 +1,11 @@
 import './styles/index.css'
-import { StrictMode, lazy, Suspense } from 'react'
+import { initializeLanguage } from './i18n'
+import { StrictMode, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
-import { FloatingPanel } from './screens/FloatingPanel'
-import { ReasonPicker } from './screens/ReasonPicker'
-import { CaptureBox } from './screens/CaptureBox'
 import './store/appearance'
 import { WindowFrame } from './components/WindowFrame'
 
 const hash = window.location.hash
-// Small auxiliary windows do not need to load Stats and the full main interface.
-const App = lazy(() => import('./App').then(module => ({ default: module.App })))
 const view = hash === '#panel' ? 'panel' : hash === '#reasons' ? 'reasons' : hash === '#capture' ? 'capture' : 'main'
 
 if (view !== 'main') {
@@ -18,6 +14,19 @@ if (view !== 'main') {
   document.body.style.background = 'transparent'
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>{view === 'main' ? <WindowFrame><Suspense fallback={null}><App /></Suspense></WindowFrame> : <Suspense fallback={null}>{view === 'panel' ? <FloatingPanel /> : view === 'reasons' ? <ReasonPicker /> : <CaptureBox />}</Suspense>}</StrictMode>
-)
+// Load only the current window's screen module in parallel with language init
+// (no waterfall, and main never parses auxiliary popup bundles or vice versa).
+const loadView: Promise<ComponentType> =
+  view === 'main'
+    ? import('./App').then((m) => m.App)
+    : view === 'panel'
+      ? import('./screens/FloatingPanel').then((m) => m.FloatingPanel)
+      : view === 'reasons'
+        ? import('./screens/ReasonPicker').then((m) => m.ReasonPicker)
+        : import('./screens/CaptureBox').then((m) => m.CaptureBox)
+
+void Promise.all([initializeLanguage(), loadView]).then(([, View]) => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>{view === 'main' ? <WindowFrame><View /></WindowFrame> : <View />}</StrictMode>
+  )
+})

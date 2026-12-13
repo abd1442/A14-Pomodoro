@@ -13,15 +13,13 @@ export function ModeControl({
   value,
   onChange,
   itemId,
-  targetSeconds,
-  compact = false
+  targetSeconds
 }: {
   value: TimerMode
   onChange: (m: TimerMode) => void
   /** For the Adaptive picture: the subject and its suggested length. */
   itemId?: number | null
   targetSeconds?: number
-  compact?: boolean
 }): React.JSX.Element {
   return (
     <div className="flex flex-col gap-2">
@@ -44,7 +42,7 @@ export function ModeControl({
           )
         })}
       </div>
-      {!compact && <ModeDiagram mode={value} itemId={itemId} targetSeconds={targetSeconds} />}
+      <ModeDiagram mode={value} itemId={itemId} targetSeconds={targetSeconds} />
     </div>
   )
 }

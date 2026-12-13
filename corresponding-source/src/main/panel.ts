@@ -104,6 +104,7 @@ export class PanelController {
 
   close(): void {
     this.wanted = false
+    this.hovered = false
     this.stopReassert()
     if (this.win && !this.win.isDestroyed()) this.win.hide()
   }
@@ -187,7 +188,7 @@ export class PanelController {
       if(this.preparing){const b=preparationBounds(this.preparationWork??screen.getPrimaryDisplay().workArea,this.appearance.uiScale);position=b}
       else if(this.timerPosition){const pos=this.timerPosition;this.timerPosition=null;const work=screen.getDisplayNearestPoint(pos).workArea;position={x:Math.max(work.x,Math.min(pos.x,work.x+work.width-width)),y:Math.max(work.y,Math.min(pos.y,work.y+work.height-height))}}
       const [x,y]=this.win.getPosition()
-      if(!this.preparing&&!position&&(w!==width||h!==height)){
+      if(!this.preparing&&!position){
         const work=screen.getDisplayMatching(this.win.getBounds()).workArea
         position={x:Math.max(work.x,Math.min(x,work.x+work.width-width)),y:Math.max(work.y,Math.min(y,work.y+work.height-height))}
       }

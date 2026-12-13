@@ -27,19 +27,13 @@ const clock = (minutes: number): string => formatClock(minutes*60)
 export function ModeDiagram({ mode, itemId, targetSeconds }: { mode: TimerMode; itemId?: number | null; targetSeconds?: number }): React.JSX.Element {
   const { focusTargetMinutes, fixedMinutes } = useSettings((s) => s.settings)
   return (
-    <div className="group/mode relative" tabIndex={0} aria-label={uiText(MODE_EXPLAINED[mode])}>
+    <div dir="ltr" className="mx-4 mt-2 min-w-0" title={uiText(MODE_EXPLAINED[mode])}>
       {/* The key restarts the animation each time the mode changes. */}
       <div key={mode} className="relative h-14 select-none" role="img" aria-label={uiText(MODE_EXPLAINED[mode])}>
         {mode === 'flow' && <Flow target={focusTargetMinutes} />}
         {mode === 'fixed' && <Fixed length={fixedMinutes} />}
         {mode === 'adaptive' && <Adaptive itemId={itemId ?? null} targetSeconds={targetSeconds} defaultSeconds={focusTargetMinutes*60} />}
       </div>
-      <span
-        role="tooltip"
-        className="pointer-events-none absolute top-full left-1/2 z-30 mt-1 w-max max-w-72 -translate-x-1/2 rounded-lg bg-ink px-3 py-2 text-sm text-bg opacity-0 shadow-lg transition-opacity duration-150 group-hover/mode:opacity-100 group-focus-visible/mode:opacity-100"
-      >
-        {MODE_EXPLAINED[mode]}
-      </span>
     </div>
   )
 }
@@ -59,7 +53,7 @@ function Tick({ at, children, tone = 'muted', delay }: { at: string; children: R
   return (
     <span
       className={`absolute top-0 -translate-x-1/2 text-xs leading-5 font-medium whitespace-nowrap tabular-nums ${color} ${delay ? 'tf-fade-in' : ''}`}
-      style={{ left: at, ...(delay ? v({ '--tf-delay': delay }) : {}) }}
+      style={{ left: `clamp(1rem, ${at}, 100% - 1rem)`, ...(delay ? v({ '--tf-delay': delay }) : {}) }}
     >
       {children}
     </span>
@@ -92,8 +86,9 @@ function Fixed({ length }: { length: number }): React.JSX.Element {
       <Track right="4%">
         <div className="tf-grow absolute inset-y-0 left-0 w-full rounded-full bg-stage-focus" style={v({ '--tf-dur': '1.8s' })} />
       </Track>
-      <Tick at="96%" tone="ink">
-        {clock(length)}
+      <Tick at="4%" tone="ink">{clock(length)}</Tick>
+      <Tick at="96%">
+        0:00
       </Tick>
     </>
   )
@@ -102,7 +97,7 @@ function Fixed({ length }: { length: number }): React.JSX.Element {
 function Adaptive({ itemId, targetSeconds, defaultSeconds }: { itemId: number | null; targetSeconds?: number; defaultSeconds:number }): React.JSX.Element {
   const blocks = useBlocks((s) => s.blocks)
   const lengths = useMemo(() => (itemId === null ? [] : goodSessionLengths(blocks, itemId)), [blocks, itemId])
-  const suggestion=itemId===null?null:adaptiveTarget(blocks,itemId,defaultSeconds)
+  const suggestion=useMemo(()=>itemId===null?null:adaptiveTarget(blocks,itemId,defaultSeconds),[blocks,itemId,defaultSeconds])
   const real = (suggestion?.basedOn??0)>=5
   const mark = targetSeconds ?? suggestion?.targetSeconds ?? defaultSeconds
   // Restore the animated illustration when history is sparse. Grey examples are
@@ -124,11 +119,10 @@ function Adaptive({ itemId, targetSeconds, defaultSeconds }: { itemId: number | 
       <div className="tf-fade-in absolute inset-0" style={v({ '--tf-delay': `${sample.length * 0.12 + 0.2}s` })}>
         <span className="absolute top-5 bottom-2 w-0.5 -translate-x-1/2 rounded-full bg-stage-focus" style={{ left: at(mark) }} />
         <Tick at={at(mark)} tone="ink">
-          {Math.round(mark / 60)}{uiText(" min")}{real?'':uiText(" (example)")}
+          {Math.round(mark / 60)}{uiText(" min")}
         </Tick>
       </div>
-      <Tick at="0%">0</Tick>
-      <Tick at="97%">{Math.round(maxMin)}</Tick>
+      {!real && <span className="absolute bottom-0 end-0 text-xs text-muted">{uiText(" (example)")}</span>}
     </>
   )
 }

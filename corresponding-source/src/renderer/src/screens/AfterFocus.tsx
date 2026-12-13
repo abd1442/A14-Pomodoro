@@ -27,8 +27,8 @@ function DiscardPrompt({ focusSeconds, names, onKeep }: { focusSeconds: number; 
   const discard = (): Promise<unknown> => sessionCommand(() => window.api.invoke('session:discardFinished'))
 
   return (
-    <div className="flex h-full items-center justify-center px-8">
-      <div className="flex max-w-md flex-col items-center gap-5 text-center">
+    <div className="flex h-full overflow-y-auto p-5">
+      <div className="m-auto flex max-w-md shrink-0 flex-col [overflow-wrap:anywhere] w-full items-center gap-5 text-center">
         <h2 className="text-2xl font-light">{uiText("Discard this session?")}</h2>
         <p className="text-base text-muted">{uiText("It ran for ")}{formatDuration(focusSeconds)}{uiText(" on ")}{names.join(' and ')}.
         </p>

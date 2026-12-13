@@ -15,13 +15,14 @@ import { CategoryChooser } from './CategoryChooser'
 import { Button, inputBase, inputClass, relativeDay } from './ui'
 
 interface Props {
+  firstStart?: boolean
   homeOrdering?:boolean
   onOrder?: (items:PickerItem[])=>void
   createRequest?:number
   selectedId: Id | null
   onSelect: (item: PickerItem) => void
   /** Enter or double-click on the selected subject. */
-  onConfirm?: () => void
+  onConfirm?: (id: Id) => void
   autoFocus?: boolean
   /** Tiles for Home; a list inside dialogs. */
   layout?: 'tiles' | 'list'
@@ -33,7 +34,7 @@ interface Props {
  * Searchable subjects, most recently studied first, with an inline "+ New"
  * that needs only a name and a category (or sub-category).
  */
-export function ItemPicker({ homeOrdering=false, onOrder, createRequest=0, selectedId, onSelect, onConfirm, autoFocus, layout = 'list', excludeIds }: Props): React.JSX.Element {
+export function ItemPicker({ firstStart=false, homeOrdering=false, onOrder, createRequest=0, selectedId, onSelect, onConfirm, autoFocus, layout = 'list', excludeIds }: Props): React.JSX.Element {
   const [items, setItems] = useState<PickerItem[]>([])
   const [query, setQuery] = useState('')
   const [creating, setCreating] = useState(false)
@@ -80,7 +81,7 @@ export function ItemPicker({ homeOrdering=false, onOrder, createRequest=0, selec
       onSelect(filtered[Math.max(0, idx - 1)])
     } else if (e.key === 'Enter') {
       e.preventDefault()
-      if (idx >= 0) onConfirm?.()
+      if (idx >= 0) onConfirm?.(filtered[idx].id)
       else onSelect(filtered[0])
     }
   }
@@ -91,12 +92,17 @@ export function ItemPicker({ homeOrdering=false, onOrder, createRequest=0, selec
     const fresh = await window.api.invoke('library:listPickerItems')
     setItems(fresh)
     const item = fresh.find((i) => i.id === id)
-    if (item) onSelect(item)
+    if (item) {
+      onSelect(item)
+      if (firstStart) onConfirm?.(item.id)
+    }
   }
+
+  if (firstStart) return <QuickCreate initialName="" onCreated={created} />
 
   return (
     <div ref={picker} className="flex flex-col gap-4">
-      <div className="relative flex min-w-0 items-center gap-3">
+      {(!homeOrdering || items.length > 0) && <div className="relative flex min-w-0 items-center gap-3">
       <input
         ref={search}
         dir="auto"
@@ -108,7 +114,7 @@ export function ItemPicker({ homeOrdering=false, onOrder, createRequest=0, selec
         onKeyDown={onKeyDown}
       />
       {homeOrdering&&<HomeSubjectTools items={ordered}/>}
-      </div>
+      </div>}
 
       {layout === 'tiles' ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4" role="listbox" aria-label={uiText('Subjects')}>
@@ -121,7 +127,7 @@ export function ItemPicker({ homeOrdering=false, onOrder, createRequest=0, selec
               onClick={() => onSelect(item)}
               onDoubleClick={() => {
                 onSelect(item)
-                onConfirm?.()
+                onConfirm?.(item.id)
               }}
               style={subjectPanelStyle(item.color)}
               className={`subject-colour-card relative flex min-h-32 flex-col overflow-hidden rounded-2xl border border-line p-5 pl-6 text-left transition ${
@@ -159,7 +165,7 @@ export function ItemPicker({ homeOrdering=false, onOrder, createRequest=0, selec
                 onClick={() => onSelect(item)}
                 onDoubleClick={() => {
                   onSelect(item)
-                  onConfirm?.()
+                  onConfirm?.(item.id)
                 }}
                 className={`relative flex min-h-14 w-full flex-col items-start gap-1 overflow-hidden rounded-xl px-4 py-3 text-left transition-colors ${
                   item.id === selectedId ? 'bg-surface-2 text-ink' : 'hover:bg-surface-2/60'
@@ -175,7 +181,7 @@ export function ItemPicker({ homeOrdering=false, onOrder, createRequest=0, selec
         </ul>
       )}
 
-      {!filtered.length && <p className="px-1 text-base text-muted">{items.length ? uiText("No match.") : uiText("No subjects yet. Add your first one.")}</p>}
+      {(!homeOrdering || items.length > 0) && !filtered.length && <p className="px-1 text-base text-muted">{items.length ? uiText("No match.") : uiText("No subjects yet. Add your first one.")}</p>}
 
       {creating ? (
         <QuickCreate initialName={query} onCancel={cancelCreate} onCreated={created} />
@@ -195,7 +201,7 @@ function QuickCreate({
   onCreated
 }: {
   initialName: string
-  onCancel: () => void
+  onCancel?: () => void
   onCreated: (id: Id) => void
 }): React.JSX.Element {
   const { categories, items, createItem } = useLibrary()
@@ -235,14 +241,14 @@ function QuickCreate({
         }
         if (e.key === 'Escape') {
           e.stopPropagation()
-          onCancel()
+          onCancel?.()
         }
       }}
     >
       <input autoFocus dir="auto" aria-label={uiText('Subject name')} className={`${inputBase} min-w-56 flex-1`} data-subject-name placeholder={uiText("Subject name")} value={name} onChange={(e) => setName(e.target.value)} />
 <details className="min-w-0 flex-1"><summary className="cursor-pointer py-3 text-sm text-muted">{uiText("Category & progress unit (optional)")}</summary><CategoryChooser className="min-w-0" value={categoryId} onChange={setCategoryId}/><label className="mt-3 block text-sm">{uiText("Progress unit")}<input aria-label={uiText("New subject progress unit")} className={`${inputBase} mt-1`} value={unit} onChange={e=>setUnit(e.target.value)}/></label></details>{error&&<p role="alert" className="w-full text-status-error">{error}</p>}
-      <Button variant="primary" disabled={busy||!name.trim()||!unit.trim()} onClick={submit}>{uiText("Add")}</Button>
-      <Button variant="ghost" onClick={onCancel}>{uiText("Cancel")}</Button>
+      <Button variant="primary" disabled={busy||!name.trim()||!unit.trim()} onClick={submit}>{onCancel ? uiText("Add") : uiText("Start")}</Button>
+      {onCancel && <Button variant="ghost" onClick={onCancel}>{uiText("Cancel")}</Button>}
     </div>
   )
 }

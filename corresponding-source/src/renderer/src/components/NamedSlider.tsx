@@ -15,17 +15,12 @@ interface Props {
   hideLabel?: boolean
 }
 
-/**
- * A slider with named stops. Only names are shown, never digits: the names
- * sit under the track and the current one is shown beside the label. It always
- * shows its value with the track filled up to it (the form gives it a default:
- * the last answer, or the middle). × clears it: an empty track, "Not answered".
- * Clicking a name, or the track of a cleared slider, sets it there.
- */
+// Suggestions remain available for keyboard adjustment and explicit confirmation.
+// Only a recorded answer fills the track or selects a named stop.
 export function NamedSlider({ label, scale, value, onChange, accent = 'var(--tf-focus)', large = false, hideLabel = false, suggested = false, onConfirm }: Props): React.JSX.Element {
   const stops = scaleStops(scale)
   const current = scaleLabel(scale, value)
-  const set = value !== null
+  const set = value !== null && !suggested
   const pct = set ? ((value - scale.min) / (scale.max - scale.min)) * 100 : 0
   const halfThumb = large ? .975 : .75
 
@@ -34,9 +29,9 @@ export function NamedSlider({ label, scale, value, onChange, accent = 'var(--tf-
       <div className="flex items-baseline justify-between gap-3">
         {hideLabel ? <span /> : <span className="text-base font-medium text-muted">{label}</span>}
         <span className="flex flex-wrap items-center gap-2">
-          {suggested && set && <span className="text-xs text-muted">{uiText("Suggested · not answered")}</span>}
-          {suggested && set && onConfirm && <button type="button" className="rounded-lg border border-line px-3 py-1 text-sm" onClick={onConfirm}>{uiText("Keep")}</button>}
-          <span className={`${large ? 'text-2xl' : 'text-lg'} font-semibold ${set ? '' : 'text-muted'}`} style={set ? { color: accent } : undefined}>
+          {suggested && value !== null && <span className="text-xs text-muted">{uiText("Suggested · not answered")}</span>}
+          {suggested && value !== null && onConfirm && <button type="button" className="rounded-lg border border-line px-3 py-1 text-sm" onClick={onConfirm}>{uiText("Keep")}</button>}
+          <span className={`${suggested ? 'text-sm' : large ? 'text-2xl' : 'text-lg'} font-semibold ${set ? '' : 'text-muted'}`} style={set ? { color: accent } : undefined}>
             {current ?? uiText('Not answered')}
           </span>
           {set && (
@@ -53,7 +48,7 @@ export function NamedSlider({ label, scale, value, onChange, accent = 'var(--tf-
         min={scale.min}
         max={scale.max}
         step={1}
-        value={set ? value : Math.round((scale.min + scale.max) / 2)}
+        value={value !== null ? value : Math.round((scale.min + scale.max) / 2)}
         onPointerDown={(e) => {
           // On a cleared slider, a touch answers it where it was touched.
           if (set) return
@@ -75,7 +70,7 @@ export function NamedSlider({ label, scale, value, onChange, accent = 'var(--tf-
             onClick={() => onChange(s.value)}
             aria-pressed={!suggested && current===s.label}
             style={{gridArea:'1 / 1',width:`${100/stops.length}%`,left:`clamp(0px, calc(${(s.value-scale.min)/(scale.max-scale.min)*100}% + ${halfThumb*(1-2*(s.value-scale.min)/(scale.max-scale.min))}rem - ${50/stops.length}%), calc(100% - ${100/stops.length}%))`}}
-            className={`relative px-1 ${s.value===scale.min?'text-left':s.value===scale.max?'text-right':'text-center'} text-sm leading-snug transition-colors ${current === s.label ? 'font-semibold text-ink' : 'text-muted hover:text-ink'}`}
+            className={`relative px-1 ${s.value===scale.min?'text-left':s.value===scale.max?'text-right':'text-center'} text-sm leading-snug transition-colors ${set && current === s.label ? 'font-semibold text-ink' : 'text-muted hover:text-ink'}`}
           >
             {s.label}
           </button>

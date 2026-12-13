@@ -54,7 +54,7 @@ export const PersonalOverview=memo(function PersonalOverview({result,onJump,onEx
   // A first-time dashboard needs one next step, not an empty evidence report.
   // Saved snapshots remain accessible after the underlying history is removed.
   if(!c.sessions&&!saved.length&&!hidden.length)return <></>
-  return <section id="stats-insights" className="scroll-mt-[var(--stats-bar-height,8rem)] flex flex-col gap-5">
+  return <section id="stats-insights" className="scroll-mt-4 flex flex-col gap-5">
     <header className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-2xl font-semibold">{uiText("Your study patterns")}</h2></div>{saved.length>0&&<Button size="sm" variant="ghost" onClick={()=>setSavedOpen(true)}>{uiText("Saved findings (")}{saved.length})</Button>}</header>
     <details className="stats-methodology"><summary>{uiText("Evidence details")}</summary><p className="text-sm text-muted">{uiText("Records: {sessions}; answered focus ratings: {focus}; answered recall ratings: {recall}. Excluded records — mixed subjects: {mixed}; unconfirmed activity: {unknown}.",{sessions:c.sessions,focus:c.focus,recall:c.recall,mixed:c.mixed,unknown:c.unknownActivity})}</p><p>{uiText("Updates compare with findings you have checked in this view. Counts alone do not create updates.")}</p><OptionalAdvice/></details>
     {!!visible.length&&visible.every(card=>{const before=record(card);return before&&['Exploratory association','Recorded comparison','Established pattern','Early pattern','Recorded summary'].includes(discoveryChange(before.snapshot,card))})&&<p role="status" className="rounded-xl bg-rest/10 px-4 py-3 text-sm text-rest">{uiText("No material change in your checked findings in this view.")}</p>}

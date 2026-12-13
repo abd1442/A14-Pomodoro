@@ -122,19 +122,21 @@ export class LibraryRepo {
 
   /** Time studied, blocks, last studied and logged progress per item. */
   itemStats(): ItemStats[] {
+    const progressField = this.db.prepare("SELECT id FROM log_fields WHERE key = 'progress' LIMIT 1").get() as { id: number } | undefined
     const rows = this.db
       .prepare(
         `SELECT i.id AS item_id,
                 COALESCE(SUM(b.focus_seconds), 0) AS focus_seconds,
                 COUNT(DISTINCT b.session_id) AS blocks,
                 MAX(b.focus_started_at) AS last_studied_at,
-                COALESCE(SUM(CASE WHEN l.progress_unit = i.default_unit AND EXISTS (SELECT 1 FROM block_log_values v JOIN log_fields f ON f.id=v.field_id WHERE v.block_id=b.id AND f.key='progress' AND v.touched=1) THEN l.progress_amount END), 0) AS progress
+                COALESCE(SUM(CASE WHEN l.progress_unit = i.default_unit AND v.block_id IS NOT NULL THEN l.progress_amount END), 0) AS progress
          FROM items i
          LEFT JOIN blocks b ON b.item_id = i.id AND b.focus_ended_at IS NOT NULL
          LEFT JOIN block_log_core l ON l.block_id = b.id
+         LEFT JOIN block_log_values v ON v.block_id = b.id AND v.field_id = ? AND v.touched = 1
          GROUP BY i.id`
       )
-      .all() as { item_id: number; focus_seconds: number; blocks: number; last_studied_at: string | null; progress: number }[]
+      .all(progressField?.id ?? -1) as { item_id: number; focus_seconds: number; blocks: number; last_studied_at: string | null; progress: number }[]
     return rows.map((r) => ({
       itemId: r.item_id,
       focusSeconds: r.focus_seconds,
@@ -246,7 +248,9 @@ export class LibraryRepo {
   private buildsOnMap(): Map<Id, Id[]> {
     const out = new Map<Id, Id[]>()
     for (const r of this.db.prepare('SELECT item_id, builds_on FROM item_builds_on').all() as { item_id: number; builds_on: number }[]) {
-      out.set(r.item_id, [...(out.get(r.item_id) ?? []), r.builds_on])
+      let list = out.get(r.item_id)
+      if (!list) out.set(r.item_id, (list = []))
+      list.push(r.builds_on)
     }
     return out
   }

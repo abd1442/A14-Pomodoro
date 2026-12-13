@@ -332,14 +332,19 @@ export class LogRepo {
          ORDER BY b.focus_started_at DESC LIMIT ?`
       )
       .all(limit) as { id: number }[]
-    const stmt = this.db.prepare(
-      `SELECT v.field_id, v.value FROM block_log_values v JOIN log_fields f ON f.id = v.field_id
-       WHERE v.block_id = ? AND f.is_setup = 1`
-    )
-    return blocks.map((b) => {
-      const out: LogValues = {}
-      for (const r of stmt.all(b.id) as { field_id: number; value: string }[]) out[r.field_id] = JSON.parse(r.value) as FieldValue
-      return out
-    })
+    if (!blocks.length) return []
+    const placeholders = blocks.map(() => '?').join(',')
+    const byBlock = new Map<number, LogValues>()
+    for (const r of this.db
+      .prepare(
+        `SELECT v.block_id, v.field_id, v.value FROM block_log_values v JOIN log_fields f ON f.id = v.field_id
+         WHERE v.block_id IN (${placeholders}) AND f.is_setup = 1`
+      )
+      .all(...blocks.map((b) => b.id)) as { block_id: number; field_id: number; value: string }[]) {
+      let entry = byBlock.get(r.block_id)
+      if (!entry) byBlock.set(r.block_id, (entry = {}))
+      entry[r.field_id] = JSON.parse(r.value) as FieldValue
+    }
+    return blocks.map((b) => byBlock.get(b.id) ?? {})
   }
 }

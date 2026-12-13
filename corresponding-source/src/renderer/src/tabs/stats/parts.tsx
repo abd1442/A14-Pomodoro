@@ -208,11 +208,3 @@ export function Kpi({ value, label, sub }: { value: string; label: string; sub?:
 }
 
 export const better = (k: OutcomeKey): string => (outcomeDef(k).higherIsBetter ? 'higher' : 'lower')
-
-/** Recharts tooltip styling in the app's colours. */
-export const TOOLTIP = {
-  cursor: { fill: 'var(--tf-surface-2)' },
-  contentStyle: { background: 'var(--tf-surface)', border: '1px solid var(--tf-border)', borderRadius: 10, color: 'var(--tf-text)' },
-  labelStyle: { color: 'var(--tf-text)' }
-}
-export const AXIS = { tick: { fill: 'var(--tf-muted)', fontSize: 13 }, axisLine: false, tickLine: false } as const

@@ -42,6 +42,21 @@ beforeEach(()=>{vi.useFakeTimers();native.windows.length=0;native.trays.length=0
 afterEach(()=>{vi.useRealTimers();native.theme.removeAllListeners()})
 
 describe('Windows transition work',()=>{
+  it('keeps the complete panel and its controls on screen when reopening near a corner',()=>{
+    const panel=new PanelController(vi.fn())
+    const settings={...DEFAULT_SETTINGS,panelOpen:true,panelExpanded:true,panelPosition:{x:1860,y:1040}}
+    panel.sync(settings,DEFAULT_APPEARANCE)
+    const win=native.windows[0]
+    const {x,y,width,height}=win.getBounds()
+    expect(x+width).toBeLessThanOrEqual(1920)
+    expect(y+height).toBeLessThanOrEqual(1080)
+    panel.close()
+    win.setPosition(-10,-10)
+    panel.sync(settings,DEFAULT_APPEARANCE)
+    expect(win.getPosition()).toEqual([0,0])
+    panel.destroy()
+  })
+
   it('keeps repeated timer-style changes on screen using one native bounds operation',()=>{
     const moved=vi.fn(),panel=new PanelController(moved)
     const settings={...DEFAULT_SETTINGS,panelOpen:true,panelExpanded:false,panelPosition:{x:1680,y:930}}

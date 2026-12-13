@@ -20,7 +20,10 @@ const SHADES = [
   'var(--fr-chart-heat-3)',
   'var(--fr-chart-heat-4)'
 ]
-const DAY_LABEL = (key: string): string => formatDate(key, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+const DAY_OPTS: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }
+const MONTH_OPTS: Intl.DateTimeFormatOptions = { month: 'short' }
+const WEEKDAY_OPTS: Intl.DateTimeFormatOptions = { weekday: 'short' }
+const DAY_LABEL = (key: string): string => formatDate(key, DAY_OPTS)
 
 /**
  * The year of study as a GitHub-style graph: one square per study day, weeks
@@ -54,17 +57,25 @@ export function HeatMap({
   const today = useToday()
   const [measure, width] = useWidth()
   const days = useMemo(() => dayActivity(blocks, dayStart), [blocks, dayStart])
-  const years = yearsWithData(days, today)
+  const years = useMemo(() => yearsWithData(days, today), [days, today])
   const [year, setYear] = useState(Number(today.slice(0, 4)))
   const [by, setBy] = useState<'time' | 'sessions'>('time')
   const grid = useMemo(() => yearGrid(year, weekStartsOn), [year, weekStartsOn])
-  const values = [...days.entries()].filter(([d]) => d.startsWith(`${year}-`)).map(([, a]) => (by === 'time' ? a.focusSeconds : a.sessions))
-  const level = levelScale(values)
-  const totals = yearTotals(days, year)
-  const daily = yearDailyStats(days, year, today)
-  const st = streaks(new Set([...days].filter(([, a]) => a.focusSeconds > 0).map(([d]) => d)), today)
+  const level = useMemo(() => {
+    const prefix = `${year}-`
+    const values: number[] = []
+    for (const [d, a] of days) if (d.startsWith(prefix)) values.push(by === 'time' ? a.focusSeconds : a.sessions)
+    return levelScale(values)
+  }, [days, year, by])
+  const totals = useMemo(() => yearTotals(days, year), [days, year])
+  const daily = useMemo(() => yearDailyStats(days, year, today), [days, year, today])
+  const st = useMemo(() => {
+    const active = new Set<string>()
+    for (const [d, a] of days) if (a.focusSeconds > 0) active.add(d)
+    return streaks(active, today)
+  }, [days, today])
   const pick = onPick ?? openHistoryDay
-  const rows = Array.from({ length: 7 }, (_, i) => grid.weeks.map(w => w[i] && w[i]! <= today ? w[i] : null))
+  const rows = useMemo(() => Array.from({ length: 7 }, (_, i) => grid.weeks.map(w => w[i] && w[i]! <= today ? w[i] : null)), [grid.weeks, today])
   const lastDay = `${year}-12-31` < today ? `${year}-12-31` : today
   const initialDay = selected && rows.some(r => r.includes(selected)) ? selected : lastDay
   const keyboard = useGridNavigation(rows, initialDay)
@@ -74,11 +85,11 @@ export function HeatMap({
   const labelW = minimal ? 0 : 68
   const gap = minimal ? 2 : 3
   const available = Math.floor((width - labelW - gap * (grid.weeks.length - 1)) / grid.weeks.length)
-  const cell = minimal ? Math.max(6, Math.min(18, available)) : compact ? 12 : Math.max(14, Math.min(fillWidth ? 24 : 18, available))
+  const cell = minimal ? Math.max(6, Math.min(fillWidth ? 24 : 18, available)) : compact ? 12 : Math.max(14, Math.min(fillWidth ? 24 : 18, available))
   const cellWidth = cell
   const chartWidth = labelW + grid.weeks.length * (cell + gap) - gap
-  const monthName = (m: number): string => formatDate(new Date(2026, m, 1), { month: 'short' })
-  const weekdayName = (i: number): string => formatDate(new Date(2026, 0, 4 + ((weekStartsOn + i) % 7)), { weekday: 'short' })
+  const monthName = (m: number): string => formatDate(new Date(2026, m, 1), MONTH_OPTS)
+  const weekdayName = (i: number): string => formatDate(new Date(2026, 0, 4 + ((weekStartsOn + i) % 7)), WEEKDAY_OPTS)
 
   return (
     <section aria-label={uiText("Study activity calendar")} className={minimal ? "flex flex-col gap-2 py-1" : "flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4"}>

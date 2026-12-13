@@ -6,7 +6,7 @@ import { PANEL_SIZES, type PanelSize } from '@core/appearance'
 import { lockPageZoom } from './windows'
 
 // Design size; the window is this times the panel size factor, like the panel.
-const SIZE = { width: 420, height: 112 }
+const SIZE = { width: 420, height: 132 }
 
 /** Optional stuck-marker note. Takes keyboard focus temporarily. */
 export class CaptureBox {
@@ -23,11 +23,6 @@ export class CaptureBox {
   /** Resolves once the page listens, so a message sent then is never lost. */
   private whenListening(): Promise<void> {
     return this.listening ? Promise.resolve() : new Promise((resolve) => this.waiters.push(resolve))
-  }
-
-  /** Create the window hidden at startup, so the first use is instant. */
-  prepare(): void {
-    this.ensure(10, 10)
   }
 
   async show(mode: 'stuck', opts: { panelBounds: Electron.Rectangle | null; panelSize: PanelSize }): Promise<void> {

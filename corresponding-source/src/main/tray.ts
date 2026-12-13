@@ -45,6 +45,7 @@ function stageIcon(color: string, ring: boolean): NativeImage {
  */
 export class TrayController {
   private tray: Tray
+  private brandIcon: NativeImage
   private ticker: NodeJS.Timeout | null = null
   private state: SessionState | null = null
   private iconKey = ''
@@ -60,7 +61,8 @@ export class TrayController {
     private actions: { onShow: () => void; onTogglePanel: () => void; onQuit: () => void },
     private language: () => AppLanguage = () => 'en'
   ) {
-    this.tray = new Tray(nativeImage.createFromPath(join(__dirname,'../../resources/a14-pomodoro-icon.png')).resize({width:16,height:16}))
+    this.brandIcon = nativeImage.createFromPath(join(__dirname,'../../resources/a14-pomodoro-icon.png')).resize({width:16,height:16})
+    this.tray = new Tray(this.brandIcon)
     this.tray.setToolTip('A14 Pomodoro')
     this.tray.on('click', actions.onShow)
     this.setPanelOpen(false)
@@ -142,7 +144,7 @@ ${view.main} ${view.aside}${paused ? ' · distracted' : ''}`
     const idle = !s.running && s.stage !== 'recall' && s.stage !== 'rest'
     const key = idle ? 'a14-brand' : `${color}|${ring}`
     if (forceIcon || key !== this.iconKey) {
-      this.tray.setImage(idle ? nativeImage.createFromPath(join(__dirname,'../../resources/a14-pomodoro-icon.png')).resize({width:16,height:16}) : stageIcon(color, ring))
+      this.tray.setImage(idle ? this.brandIcon : stageIcon(color, ring))
       this.iconKey = key
     }
     if(tip!==this.tooltip){this.tray.setToolTip(tip);this.tooltip=tip}

@@ -14,7 +14,7 @@ import { useUi } from '../../store/ui'
 export const tint = (color: string, pct: number): string => `color-mix(in srgb, ${color} ${pct}%, var(--tf-surface))`
 
 export function TileGrid({ children }: { children: React.ReactNode }): React.JSX.Element {
-  return <div className="grid grid-cols-[repeat(auto-fill,minmax(19rem,1fr))] gap-5">{children}</div>
+  return <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-3">{children}</div>
 }
 
 /** Breadcrumb plus page actions. */
@@ -100,14 +100,14 @@ export function CategoryTile({
       onClick={onOpen}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen())}
       style={subjectPanelStyle(c.color)}
-      className={`subject-colour-card relative flex min-h-44 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface p-6 pt-7 transition hover:-translate-y-0.5 hover:shadow-lg ${
+      className={`subject-colour-card relative flex min-h-28 cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-surface p-4 transition-colors hover:border-muted ${
         c.archived ? 'opacity-55' : ''
       }`}
     >
       <SubjectCardAccent/>
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <h3 dir="auto" className="text-2xl leading-tight font-bold tracking-tight">
+          <h3 dir="auto" className="text-lg leading-tight font-semibold tracking-tight">
             {c.name}
           </h3>
           <p className="mt-1.5 text-base text-muted">
@@ -118,7 +118,7 @@ export function CategoryTile({
         </div>
         <Menu label={`Options for ${c.name}`} items={menu} />
       </div>
-      <div className="mt-auto flex items-end justify-between gap-3 pt-6">
+      <div className="mt-auto flex items-end justify-between gap-3 pt-3">
         {t.focusSeconds ? (
           <div className="min-w-0">
             <div className="text-2xl font-semibold whitespace-nowrap tabular-nums">{formatDuration(t.focusSeconds)}</div>

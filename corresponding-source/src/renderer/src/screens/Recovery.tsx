@@ -14,8 +14,8 @@ export function RecoveryScreen({ prompt }: { prompt: RecoveryPrompt }): React.JS
     sessionCommand(() => window.api.invoke('session:resolveRecovery', choice))
 
   return (
-    <div className="flex h-full items-center justify-center px-8">
-      <div className="flex max-w-md flex-col gap-5 rounded-xl border border-line bg-surface p-7">
+    <div className="flex h-full overflow-y-auto p-5">
+      <div className="m-auto flex max-w-md shrink-0 flex-col [overflow-wrap:anywhere] w-full gap-5 rounded-xl border border-line bg-surface p-7">
         <div className="flex items-center gap-3">
           <span className="size-3 rounded-full" style={{ background: prompt.itemColor }} />
           <span className="font-medium">{prompt.itemName}</span>

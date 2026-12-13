@@ -1,7 +1,7 @@
 import { formatDuration , formatDate, formatTime , count as formatCount } from '../i18n'
 import { t as uiText, displayField } from '../i18n'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { MiniBarChart, type ChartDatum } from '../components/MiniCharts'
 import { NotesEditor } from '../components/NotesEditor'
 import type { StudyNote } from '@core/notes'
 import type { HistorySitting } from '@core/blocks'
@@ -140,7 +140,7 @@ export function HistoryTab(): React.JSX.Element {
   const sum = summarize(filtered)
 
   return (
-    <div className="h-full overflow-y-auto">
+    <div className="history-workspace h-full overflow-y-auto">
       <div className="flex flex-col gap-7 px-10 py-9">
         <header className="flex flex-wrap items-center gap-4">
           <h1 className="flex-1 text-3xl font-semibold tracking-tight">{uiText("History")}</h1>
@@ -156,7 +156,7 @@ export function HistoryTab(): React.JSX.Element {
           />
         </header>
 
-        {view !== 'notes' && !neverStudied && <><div className="flex flex-wrap items-center gap-3">
+        {view === 'sessions' && !neverStudied && <><div className="flex flex-wrap items-center gap-3">
           <Segmented<RangePreset>
             value={preset === 'day' || preset === 'custom' ? ('' as RangePreset) : preset}
             onChange={(p) => {
@@ -165,7 +165,7 @@ export function HistoryTab(): React.JSX.Element {
             }}
             options={PRESETS}
           />
-          <span className="flex items-center gap-2 text-base text-muted">
+          <span className="flex flex-wrap items-center gap-2 text-base text-muted">
             <input
               type="date"
               aria-label={uiText("From")}
@@ -240,7 +240,7 @@ export function HistoryTab(): React.JSX.Element {
 
         </>}
         {view === 'notes' ? <section className="flex flex-col gap-4"><p className="text-sm text-muted">{uiText("Saved notes · all dates and subjects")}</p>{notesError&&<p role="alert" className="text-status-error">{notesError}</p>}{!notes.length&&!notesError&&<p>{uiText("No saved notes match.")}</p>}{notes.slice(0,visibleNotes).map(n=><article key={n.id} className="rounded-2xl border border-line bg-surface p-5"><header className="flex flex-wrap items-center gap-3"><h2 className="flex-1 font-semibold" dir="auto">{n.title}</h2><span className="text-sm text-muted">{items.find(i=>i.id===n.itemId)?.name} · {formatDate(new Date(n.updatedAt))}</span><Button onClick={()=>setEditingNote(n)}>{uiText("Open note")}</Button>{n.blockId!==null&&all.some(b=>b.id===n.blockId)&&<Button onClick={()=>useUi.getState().openHistorySession(all.find(b=>b.id===n.blockId)!.sessionId)}>{uiText("Open session")}</Button>}</header><p dir="auto" className="mt-3 line-clamp-2 whitespace-pre-wrap text-muted">{n.text || 'Drawing'}</p></article>)}{notes.length>visibleNotes&&<Button className="self-start" onClick={()=>setVisibleNotes(n=>n+100)}>{uiText("Show more")}</Button>}{editingNote&&<NotesEditor itemId={editingNote.itemId} note={editingNote} onClose={()=>setEditingNote(null)}/>}</section> : sittings === null ? null : view === 'review' ? (
-          <ReviewList blocks={filtered} />
+          <ReviewList blocks={query.trim() ? filterBlocks(all,{range:{from:null,to:null},itemIds:null,categoryIds:null,activityId:null,query},schema,categoryOf) : all} />
         ) : (
           <>
             {!neverStudied && <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-muted">{formatCount(sum.sessions, 'session')} · {timeOrDash(sum.focusSeconds)}{uiText(" focused")}</p><Button aria-expanded={showCharts} onClick={() => setShowCharts(!showCharts)}>{uiText("Summary, calendar & charts")}</Button></div>}
@@ -291,9 +291,9 @@ export function HistoryTab(): React.JSX.Element {
             </div>}
 
             <section className="flex flex-col gap-4">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <h2 className="text-2xl font-semibold">{uiText("Sessions")}</h2>
-                <span className={`flex items-center gap-3 text-base text-muted ${neverStudied ? 'hidden' : ''}`}>{uiText("Group by")}<Segmented<GroupBy>
+                <span className={`flex flex-wrap items-center gap-3 text-base text-muted ${neverStudied ? 'hidden' : ''}`}>{uiText("Group by")}<Segmented<GroupBy>
                     value={groupBy}
                     onChange={setGroupBy}
                     options={[
@@ -413,40 +413,33 @@ function StackedDays({ blocks, range, today }: { blocks: DayBlock[]; range: DayR
   const days: string[] = []
   for (let d = from; d <= to && days.length < 120; d = addDays(d, 1)) days.push(d)
   const subjects = new Map<number, { name: string; color: string }>()
-  const rows = days.map((d) => {
-    const row: Record<string, number | string> = { day: d }
-    for (const b of blocks) {
-      if (b.day !== d) continue
-      subjects.set(b.itemId, { name: b.itemName, color: b.itemColor })
-      row[`s${b.itemId}`] = ((row[`s${b.itemId}`] as number) ?? 0) + Math.round((b.focusSeconds ?? 0) / 60)
-    }
-    return row
-  })
+  const byDay = new Map<string, Record<string, number>>()
+  for (const b of blocks) {
+    subjects.set(b.itemId, { name: b.itemName, color: b.itemColor })
+    let row = byDay.get(b.day)
+    if (!row) byDay.set(b.day, (row = {}))
+    const k = `s${b.itemId}`
+    row[k] = (row[k] ?? 0) + Math.round((b.focusSeconds ?? 0) / 60)
+  }
+  const labelFmt: Intl.DateTimeFormatOptions = days.length > 14 ? { day: 'numeric', month: 'short' } : { weekday: 'short' }
+  const data: ChartDatum[] = days.map((d) => ({
+    label: dayLabel(d, labelFmt),
+    tooltipLabel: dayLabel(d),
+    values: byDay.get(d) ?? {}
+  }))
+  const series = [...subjects.entries()].map(([id, s]) => ({ key: `s${id}`, label: s.name, color: s.color }))
   if (!blocks.length) return <p className="text-base text-muted">{uiText("No sessions in this range.")}</p>
   return (
     <div className="h-64">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={rows} margin={{ top: 4, right: 4, bottom: 0, left: -18 }}>
-          <XAxis
-            dataKey="day"
-            tickFormatter={(d: string) => dayLabel(d, days.length > 14 ? { day: 'numeric', month: 'short' } : { weekday: 'short' })}
-            tick={{ fill: 'var(--tf-muted)', fontSize: 13 }}
-            axisLine={false}
-            tickLine={false}
-            minTickGap={12}
-          />
-          <YAxis tick={{ fill: 'var(--tf-muted)', fontSize: 13 }} axisLine={false} tickLine={false} unit="m" />
-          <Tooltip
-            cursor={{ fill: 'var(--tf-surface-2)' }}
-            contentStyle={{ background: 'var(--tf-surface)', border: '1px solid var(--tf-border)', borderRadius: 10, color: 'var(--tf-text)' }}
-            labelFormatter={(d) => dayLabel(String(d))}
-            formatter={(v, name) => [`${v} min`, subjects.get(Number(String(name).slice(1)))?.name ?? '']}
-          />
-          {[...subjects.entries()].map(([id, s]) => (
-            <Bar key={id} dataKey={`s${id}`} stackId="a" fill={s.color} isAnimationActive={false} />
-          ))}
-        </BarChart>
-      </ResponsiveContainer>
+      <MiniBarChart
+        data={data}
+        series={series}
+        stacked
+        grid={false}
+        radius={3}
+        yUnit="m"
+        formatTooltipValue={(v, s) => [`${v} min`, s.label]}
+      />
     </div>
   )
 }

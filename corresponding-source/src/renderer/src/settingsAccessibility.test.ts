@@ -1,3 +1,5 @@
+import { NamedSlider } from './components/NamedSlider'
+import { SCALES } from '@core/logfields'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -42,4 +44,15 @@ it('uses the selected language for explicit and inherited setting names', () => 
       expect(translate(id,key)).not.toBe(key)
     }
   }
+})
+
+it('shows a suggested rating as unanswered until it is confirmed', () => {
+  const props = {label:'Recall', scale:SCALES.recall, value:SCALES.recall.min, onChange:vi.fn()}
+  const pending = renderToStaticMarkup(createElement(NamedSlider, {...props, suggested:true, onConfirm:vi.fn()}))
+  expect(pending).toContain('named-slider-empty')
+  expect(pending).toContain('Suggested · not answered')
+  expect(pending).not.toContain('aria-pressed="true"')
+  const answered = renderToStaticMarkup(createElement(NamedSlider,props))
+  expect(answered).not.toContain('named-slider-empty')
+  expect(answered).toContain('aria-pressed="true"')
 })

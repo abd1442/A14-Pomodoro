@@ -1,5 +1,6 @@
+import { dictionaries } from './initialCatalogs'
 import { useSyncExternalStore } from 'react'
-import { normalizeLanguage, translate, type AppLanguage } from '@core/localization'
+import { normalizeLanguage, registerCatalog, translate, type AppLanguage } from '@core/localization'
 import { fieldDisplay, groupDisplayName, scaleDisplay } from '@core/localizedFields'
 import type { LogField, LogGroup, ScaleConfig } from '@core/logfields'
 import { localizedDuration } from '@core/localizedDuration'
@@ -31,8 +32,45 @@ export const displayField = (field: LogField): LogField => fieldDisplay(language
 export const displayGroup = (group: LogGroup): string => groupDisplayName(language, group)
 export const displayScale = (scale: ScaleConfig): ScaleConfig => scaleDisplay(language, scale)
 // The existing settings event synchronizes every app and floating window.
-let received = false
-if (typeof window !== 'undefined' && window.api) {
-  window.api.on('settings:changed', settings => { received = true; applyLanguage(settings.language) })
-  void window.api.invoke('settings:getAll').then(settings => { if (!received) applyLanguage(settings.language) }).catch(() => {})
+let requested: AppLanguage | undefined
+let loading = Promise.resolve()
+function requestLanguage(value: unknown): Promise<void> {
+  const next = normalizeLanguage(value)
+  if (requested === next) return loading
+  requested = next
+  if (next === 'en' || next === language) {
+    applyLanguage(next)
+    return loading = Promise.resolve()
+  }
+  loading = dictionaries[next]().then(module => {
+    if (requested !== next) return
+    registerCatalog(next,module.default)
+    applyLanguage(next)
+  }).catch(error => {
+    if (requested !== next) return
+    console.error('Could not load offline language',error)
+    requested = undefined
+    applyLanguage('en')
+  })
+  return loading
+}
+
+import type { AppSettings } from '@core/settings'
+
+let initialSettings: Promise<AppSettings | null> | null = null
+
+export function fetchInitialSettings(): Promise<AppSettings | null> {
+  return (initialSettings ??= window.api.invoke('settings:getAll').catch(() => null))
+}
+
+export async function initializeLanguage(): Promise<void> {
+  window.api.on('settings:changed', settings => { void requestLanguage(settings.language) })
+  const settings = await fetchInitialSettings()
+  if (!requested) await requestLanguage(settings?.language)
+  // A settings event may supersede the original request while it loads.
+  while (true) {
+    const current = loading
+    await current
+    if (current === loading) return
+  }
 }

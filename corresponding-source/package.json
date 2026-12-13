@@ -1,7 +1,7 @@
 {
   "name": "a14-pomodoro",
   "productName": "A14 Pomodoro",
-  "version": "0.2.0",
+  "version": "0.3.4",
   "license": "GPL-3.0-only",
   "author": {
     "name": "abd1442"
@@ -31,8 +31,7 @@
   "dependencies": {
     "@electron-toolkit/preload": "3.0.2",
     "@electron-toolkit/utils": "4.0.0",
-    "better-sqlite3": "13.0.3",
-    "recharts": "3.10.1"
+    "better-sqlite3": "13.0.3"
   },
   "devDependencies": {
     "@electron-toolkit/tsconfig": "2.0.0",

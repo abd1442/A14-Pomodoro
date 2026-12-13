@@ -1,6 +1,5 @@
-import { DailyStudyGoal } from '../components/DailyStudyGoal'
 import { t as uiText, formatTime, count } from '../i18n'
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { HeatMap } from '../components/HeatMap'
 import { DayCheckinCard, useDay } from '../components/DayCheckin'
 import { ItemPicker } from '../components/ItemPicker'
@@ -15,9 +14,12 @@ import { useToday } from '../store/studyDay'
 import { useLocalCalendarDay } from '../hooks/useLocalCalendarDay'
 import { showTodayCheck } from '@core/homePreferences'
 import type { PickerItem } from '@core/types'
+import './home.css'
+
+const DailyStudyGoal = lazy(() => import('../components/DailyStudyGoal').then(m=>({default:m.DailyStudyGoal})))
 
 /**
- * Scrollable subjects and session setup above a reserved activity-calendar footer.
+ * A single launch plan across window sizes, followed by optional daily tools.
  */
 export function HomeTab(): React.JSX.Element {
   const plan = useNextBlockPlan()
@@ -29,81 +31,56 @@ export function HomeTab(): React.JSX.Element {
   const { answers: checkin, reload: reloadCheckin } = useDay(today)
   const checkVisible = showTodayCheck(settings.showTodayCheck,settings.todayCheckSkippedDate,calendarDay)
     && !(checkin?.day === today && checkin.done)
-  const subjects=useLibrary(s=>s.items).filter(i=>!i.archived)
+  const libraryReady = useLibrary(s=>s.loaded)
+  const allItems = useLibrary(s=>s.items)
+  const subjects = useMemo(() => allItems.filter(i=>!i.archived), [allItems])
   const [orderedSubjects,setOrderedSubjects]=useState<PickerItem[]>([])
-  const [createRequest,setCreateRequest]=useState(0)
-  const [timerOptionsOpen,setTimerOptionsOpen]=useState(false)
-  const quickStart=useRef<HTMLElement>(null),optionsButton=useRef<HTMLButtonElement>(null)
-  useEffect(()=>{
-    if(!timerOptionsOpen)return
-    const outside=(e:PointerEvent):void=>{if(e.target instanceof Node&&!quickStart.current?.contains(e.target)&&!document.querySelector('dialog[open], [role=dialog][aria-modal=true]'))setTimerOptionsOpen(false)}
-    const escape=(e:KeyboardEvent):void=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open], [role=dialog][aria-modal=true]')){e.preventDefault();setTimerOptionsOpen(false);optionsButton.current?.focus()}}
-    document.addEventListener('pointerdown',outside);document.addEventListener('keydown',escape)
-    return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)}
-  },[timerOptionsOpen])
-
-  const start = async (): Promise<void> => {
-    if (!plan.subject) return
+  const start = async (itemId = plan.subject?.id): Promise<void> => {
+    if (!itemId) return
     await sessionCommand(() =>
-      window.api.invoke('preparation:begin', { itemId: plan.subject!.id, timerMode: plan.mode, targetSeconds: plan.targetSeconds, goal: goal.trim() || null })
+      window.api.invoke('preparation:begin', { itemId, timerMode: plan.mode, targetSeconds: plan.targetSeconds, goal: goal.trim() || null })
     )
   }
 
+  const tools = subjects.length > 0
+  const notices = (sitting || (tools && checkVisible)) && <div className="home-notices">{sitting && (
+    <div className="home-sitting">
+      <span className="size-2 shrink-0 rounded-full bg-rest" />
+      <span className="min-w-0 flex-1">{uiText("Sitting in progress since ")}{formatTime(new Date(sitting.startedAt), { hour: '2-digit', minute: '2-digit' })} ·{' '}
+        {count(sitting.blockCount,'session')}{uiText(". Start continues it.")}</span>
+      <Button variant="ghost" size="sm" onClick={() => sessionCommand(() => window.api.invoke('session:endSitting'))}>{uiText("End sitting")}</Button>
+    </div>
+  )}
+  {tools && checkVisible && <div className="home-checkin" data-today-check><p className="text-sm text-muted">{uiText("Optional daily check-in")}</p><DayCheckinCard answers={checkin} reload={reloadCheckin}/></div>}
+  </div>
+
   return (
-    <div className="home-root flex h-full min-h-0 flex-col overflow-hidden" style={{containerType:'inline-size',containerName:'home'}}>
-      <section ref={quickStart} aria-label={uiText("Quick start")} className="home-quick-start sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur">{subjects.length?<select aria-label={uiText("Quick start subject")} className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3" value={plan.subject?.id??''} onChange={e=>plan.setSubject(Number(e.target.value))}><option value="" disabled>{uiText("Choose a subject")}</option>{(orderedSubjects.length?orderedSubjects:subjects).map(i=><option key={i.id} value={i.id}>{i.name}</option>)}</select>:<Button variant="primary" onClick={()=>setCreateRequest(n=>n+1)}>{uiText("Add your first subject")}</Button>}<Button variant="primary" disabled={!plan.subject} onClick={start}>{sitting?uiText("Start next session"):uiText("Start")}</Button><button ref={optionsButton} type="button" aria-expanded={timerOptionsOpen} aria-controls="home-timer-options" className="min-h-11 rounded-lg px-3 text-sm text-focus" onClick={()=>setTimerOptionsOpen(v=>!v)}>{uiText("Timer options ")}<span aria-hidden="true">{timerOptionsOpen?'▴':'▾'}</span></button>{timerOptionsOpen&&<div id="home-timer-options" role="region" aria-label={uiText("Timer options")} className="absolute top-full right-4 left-4 mt-2 ml-auto w-auto max-w-lg shadow-xl"><SetupCard compact plan={plan} goal={goal} setGoal={setGoal} onStart={start} startLabel={sitting?'Start next session':'Start'}/></div>}</section>
-      <div className="home-full-layout">
-      <div className="home-scroll min-h-0 flex-1 overflow-y-auto">
-      <div className="home-layout flex flex-col gap-6 px-8 py-6">
-        <div className="home-notices">{sitting && (
-          <div className="flex shrink-0 items-center gap-3 text-base text-muted">
-            <span className="size-2 rounded-full bg-rest" />
-            <span className="flex-1">{uiText("Sitting in progress since ")}{formatTime(new Date(sitting.startedAt), { hour: '2-digit', minute: '2-digit' })} ·{' '}
-              {count(sitting.blockCount,'session')}{uiText(". Start continues it.")}</span>
-            <Button variant="ghost" size="sm" onClick={() => sessionCommand(() => window.api.invoke('session:endSitting'))}>{uiText("End sitting")}</Button>
-          </div>
-        )}
-        {checkVisible&&<div className="shrink-0" data-today-check>{subjects.length?<DayCheckinCard answers={checkin} reload={reloadCheckin}/>:<details><summary className="cursor-pointer text-sm text-muted">{uiText("Optional daily check-in")}</summary><DayCheckinCard answers={checkin} reload={reloadCheckin}/></details>}</div>}
-
+    <div className="home-root">
+      <div className="study-desk" data-tools={tools || undefined}>
+        <div className="home-col home-col-start">
+          <SetupCard plan={plan} goal={goal} setGoal={setGoal}
+            subjects={orderedSubjects.length ? orderedSubjects : subjects}
+            onStart={()=>void start()} startLabel={sitting?'Start next session':'Start'}/>
+          {tools && <div className="home-goal"><Suspense fallback={null}><DailyStudyGoal/></Suspense></div>}
         </div>
-        <div className="home-workspace grid items-start gap-5">
-          <div className="home-subjects flex min-w-0 flex-col gap-4">
-            <h1 className="text-3xl font-semibold tracking-tight">{subjects.length?uiText("What are you studying?"):uiText("Add your first subject")}</h1>{!subjects.length&&<p className="text-muted">{uiText("A course, book, skill or anything you want to learn.")}</p>}
-            <ItemPicker
-              homeOrdering
-              onOrder={setOrderedSubjects}
-              createRequest={createRequest}
-              layout="tiles"
-              autoFocus
-              selectedId={plan.subject?.id ?? null}
-              onSelect={(i) => plan.setSubject(i.id)}
-              onConfirm={start}
-            />
-          </div>
-
-          <aside id="home-launcher" className="home-launcher flex scroll-mt-24 flex-col gap-6">
-            <SetupCard
-              plan={plan}
-              goal={goal}
-              setGoal={setGoal}
-              onStart={start}
-              startLabel={sitting ? 'Start next session' : 'Start'}
-            />
-            <DailyStudyGoal />
-          </aside>
+        <div className="home-col home-col-main">
+          {notices}
+          <section className="home-subjects">
+            {subjects.length ? <h2>{uiText("Subjects")}</h2> :
+              <><h2>{uiText("Add your first subject")}</h2>
+              <p className="text-muted">{uiText("A course, book, skill or anything you want to learn.")}</p></>}
+            <ItemPicker firstStart={libraryReady && !subjects.length && settings.starterGuideCompleted}
+              homeOrdering onOrder={setOrderedSubjects} layout="tiles"
+              selectedId={plan.subject?.id ?? null} onSelect={i=>plan.setSubject(i.id)}
+              onConfirm={id=>void start(id)}/>
+          </section>
+          {tools && <section className="home-activity" aria-label={uiText("Activity")}><h2>{uiText("Activity")}</h2><div className="home-bottom"><YearCard/></div></section>}
         </div>
-
-      </div>
-      </div>
-      <div className="home-calendar shrink-0 bg-bg px-8 py-3">
-        <div className="home-bottom"><YearCard /></div>
-      </div>
       </div>
     </div>
   )
 }
 
-/** Full-width footer outside the subject scroller; never covers its content. */
 function YearCard(): React.JSX.Element {
   const blocks = useBlocks((s) => s.blocks)
   return <HeatMap blocks={blocks} minimal fillWidth />

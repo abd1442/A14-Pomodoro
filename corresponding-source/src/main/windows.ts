@@ -45,7 +45,15 @@ function restoredBounds(saved: SavedBounds | null): Rectangle | null {
     const overlapH = Math.min(a.y + a.height, saved.y + saved.height) - Math.max(a.y, saved.y)
     return overlapW > 200 && overlapH > 150
   })
-  return visible ? saved : null
+  if (!visible) return null
+  const work = screen.getDisplayMatching(saved).workArea
+  const width = Math.min(saved.width,work.width)
+  const height = Math.min(saved.height,work.height)
+  return {
+    width, height,
+    x: Math.max(work.x, Math.min(saved.x,work.x + work.width - width)),
+    y: Math.max(work.y, Math.min(saved.y,work.y + work.height - height))
+  }
 }
 
 export function createMainWindow(opts: {
@@ -55,10 +63,11 @@ export function createMainWindow(opts: {
   onBoundsChanged: (b: SavedBounds) => void
 }): BrowserWindow {
   const bounds = restoredBounds(opts.saved) ?? defaultBounds()
+  const work = screen.getDisplayMatching(bounds).workArea
   const win = new BrowserWindow({
     ...bounds,
-    minWidth: 900,
-    minHeight: 620,
+    minWidth: Math.min(760, work.width),
+    minHeight: Math.min(520, work.height),
     show: false,
     autoHideMenuBar: true,
     title: 'A14 Pomodoro',

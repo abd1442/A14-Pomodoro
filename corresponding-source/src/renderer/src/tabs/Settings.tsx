@@ -167,7 +167,7 @@ function GeneralPage(): React.JSX.Element {
           <LengthChips label={uiText("Fixed countdown")} value={settings.fixedMinutes} onChange={(v) => set('fixedMinutes', v)} />
         </Row>
         <Row label="Default timer mode" hint={uiText("Used until you pick another mode on Home.")}>
-          <div className="w-96">
+          <div className="w-96 max-w-full">
             <ModeControl value={settings.defaultTimerMode} onChange={(m) => set('defaultTimerMode', m)} />
           </div>
         </Row>
@@ -277,14 +277,14 @@ function RestSection(): React.JSX.Element {
         <NumberField value={r.minutesPerFive} min={0.5} max={5} step={0.5} unit="min" onCommit={rule('minutesPerFive')} />
       </Row>
       <Row label="Shortest and longest rest">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <NumberField label="Shortest rest" value={r.minMinutes} min={1} max={60} step={1} unit="min" onCommit={rule('minMinutes')} />
           <span className="text-muted">{uiText("to")}</span>
           <NumberField label="Longest rest" value={r.maxMinutes} min={1} max={90} step={1} unit="min" onCommit={rule('maxMinutes')} />
         </div>
       </Row>
       <Row label="Long rest" hint={uiText("Every n-th rest in a sitting, and how long it is.")}>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="text-muted">{uiText("every")}</span>
           <NumberField label="Rests before long rest" value={r.longEvery} min={0} max={12} step={1} unit="" onCommit={rule('longEvery')} />
           <NumberField label="Long rest duration" value={r.longMinutes} min={5} max={90} step={1} unit="min" onCommit={rule('longMinutes')} />
@@ -293,7 +293,7 @@ function RestSection(): React.JSX.Element {
       <Row label="Rest playlist" hint={uiText("Spotify playlist link.")}>
         <div className="flex flex-col items-end gap-1.5">
           <input
-            className={`${inputBase} w-96 ${valid ? '' : 'border-overtime'}`}
+            className={`${inputBase} w-96 max-w-full ${valid ? '' : 'border-overtime'}`}
             aria-label={uiText("Rest playlist")}
             placeholder={uiText("https://open.spotify.com/playlist/…")}
             value={playlist}
@@ -709,7 +709,7 @@ function StagesEditor({ value, onChange }: { value: StageStep[]; onChange: (v: S
     onChange(normalizeStages(next))
   }
   return (
-    <div className="flex w-[30rem] flex-col gap-2">
+    <div className="flex w-[30rem] max-w-full flex-col gap-2">
       {draft.map((st, i) => (
         <div key={i} className="flex items-center gap-2">
           <input

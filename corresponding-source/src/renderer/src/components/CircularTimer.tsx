@@ -40,7 +40,7 @@ export function CircularTimer({ value, caption, progress, tone = 'focus', dim = 
       {marker && <circle cx={60 + R * Math.cos(angle)} cy={60 + R * Math.sin(angle)} r="4.6" className="fr-ring-marker" style={{ fill: colour }} />}
     </svg>
     <div className="fr-ring-face">
-      <TimerValue value={value} fit={!timed} className={`fr-ring-value font-timer tabular-nums ${timed ? '' : 'fr-ring-word'}`} style={{ color: ink }} />
+      <TimerValue value={value} fit={!timed || value.length > 6} className={`fr-ring-value font-timer tabular-nums ${timed ? '' : 'fr-ring-word'}`} style={{ color: ink }} />
       {caption && <span dir="auto" className="fr-ring-caption">{caption}</span>}
     </div>
   </div>

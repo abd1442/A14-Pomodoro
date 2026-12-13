@@ -62,15 +62,15 @@ export function BetweenBlocksScreen(): React.JSX.Element | null {
   const since = formatTime(new Date(sitting.startedAt), { hour: '2-digit', minute: '2-digit' })
 
   return (
-    <div className="h-full overflow-y-auto">
-      <div className="mx-auto flex min-h-full max-w-[110rem] flex-col justify-center gap-8 px-10 py-9 sm:pr-44">
+    <div className="@container h-full overflow-y-auto">
+      <div className="mx-auto flex min-h-full max-w-[110rem] flex-col justify-center gap-6 px-6 py-6">
         <header className="flex flex-wrap items-center gap-4">
           <h1 className="flex-1 text-4xl font-light tracking-tight">{uiText("Next session")}</h1>
           <Button variant="ghost" onClick={exitToHome}>{uiText("Exit to Home")}</Button>
           <Button variant="ghost" onClick={() => sessionCommand(() => window.api.invoke('session:endSitting'))}>{uiText("Finish studying")}</Button>
         </header>
 
-        <div className="grid content-start gap-8 pb-[10vh] xl:grid-cols-[minmax(0,1fr)_26rem]">
+        <div className="grid content-start gap-6 @5xl:grid-cols-[minmax(0,1fr)_26rem]">
           <section style={subjectPanelStyle(subject?.color??'var(--tf-border)')} className="subject-colour-frame relative self-start overflow-hidden rounded-2xl border bg-surface p-8 pl-10">
             <div className="flex flex-wrap items-start gap-x-4 gap-y-2">
               <div className="min-w-0 flex-1">

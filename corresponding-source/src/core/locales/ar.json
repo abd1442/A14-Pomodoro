@@ -2973,5 +2973,12 @@
   "Setup applied.": "تم تطبيق الإعداد.",
   "Appearance reset.": "تمت إعادة تعيين المظهر.",
   "Sets its own length from your good sessions, on this subject and across all your subjects.": "يحدد مدته بنفسه من جلساتك الجيدة، في هذه المادة وفي جميع موادك.",
-  "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration.": "يحدد مدته بنفسه من جلساتك الأخيرة ذات التركيز العالي، في هذه المادة وفي جميع موادك. هذه مدة افتراضية للتخطيط، وليست المدة المثلى للتعلّم."
+  "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration.": "يحدد مدته بنفسه من جلساتك الأخيرة ذات التركيز العالي، في هذه المادة وفي جميع موادك. هذه مدة افتراضية للتخطيط، وليست المدة المثلى للتعلّم.",
+  "What do you remember about {value0}?": "ماذا تتذكر عن {value0}؟",
+  "Pause logs time as distracted.": "يُسجّل وقت التوقف المؤقت كوقت تشتّت.",
+  "Add to review list": "أضف إلى قائمة المراجعة",
+  "Floating timer": "المؤقّت العائم",
+  "Finish review later": "أكمل المراجعة لاحقًا",
+  "Pause if interrupted. Paused time counts as distracted. Use Switch to change subjects or Finish session to review.": "أوقف المؤقّت مؤقتًا عند المقاطعة. يُحسب التوقف ضمن وقت التشتّت. بدّل المادة أو أنهِ الجلسة للمراجعة.",
+  "Recall from memory. Type, draw or use paper. Open the session log for more details, or save and take a break.": "استرجع ما تعلمته من الذاكرة. اكتب أو ارسم أو استخدم الورق. افتح سجل الجلسة لمزيد من التفاصيل أو احفظ وخذ استراحة."
 }

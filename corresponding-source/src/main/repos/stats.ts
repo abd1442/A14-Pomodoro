@@ -73,9 +73,24 @@ export class StatsRepo {
     // Time per program or site in front during focus, and whether screens were used during the rest.
     const appSeconds = new Map<number, Record<string, number>>()
     const restScreen = new Set<number>()
-    const owners=new Map((this.db.prepare('SELECT id,session_id FROM blocks').all() as {id:number;session_id:number|null}[]).map(b=>[b.id,b.session_id]))
-    const partsBySession=new Map<number,Record<string,unknown>[]>()
-    for(const b of blockRows){const id=b.session_id as number,list=partsBySession.get(id)??[];list.push(b);partsBySession.set(id,list)}
+    const owners = new Map<number, number>()
+    for (const b of this.db.prepare('SELECT id, session_id FROM blocks WHERE session_id IS NOT NULL').all() as { id: number; session_id: number }[]) {
+      owners.set(b.id, b.session_id)
+    }
+    const blockStarts = new Map<number, number>()
+    const blockEnds = new Map<number, number>()
+    const partsBySession = new Map<number, { id: number; start: number; end: number }[]>()
+    for (const b of blockRows) {
+      const id = b.id as number
+      const start = ms(b.focus_started_at as string)
+      const end = ms(b.focus_ended_at as string)
+      blockStarts.set(id, start)
+      blockEnds.set(id, end)
+      const sid = b.session_id as number
+      let list = partsBySession.get(sid)
+      if (!list) partsBySession.set(sid, (list = []))
+      list.push({ id, start, end })
+    }
     for (const r of this.db.prepare('SELECT block_id, stage, started_at, ended_at, process_name, window_title FROM window_activity').all() as {
       block_id: number
       stage: 'focus' | 'rest'
@@ -88,13 +103,19 @@ export class StatsRepo {
         restScreen.add(r.block_id)
         continue
       }
-      if (!r.process_name || (isOwnAppProcess(r.process_name)||/^(electron|lockapp)$/i.test(r.process_name))) continue
+      if (!r.process_name || (isOwnAppProcess(r.process_name) || /^(electron|lockapp)$/i.test(r.process_name))) continue
+      const sid = owners.get(r.block_id)
+      const parts = sid !== undefined ? partsBySession.get(sid) : undefined
+      if (!parts) continue
       const label = siteOf(r.process_name, r.window_title ?? '').label
-      for(const b of partsBySession.get(owners.get(r.block_id)??-1)??[]){
-        const seconds=Math.max(0,(Math.min(ms(r.ended_at),ms(b.focus_ended_at as string))-Math.max(ms(r.started_at),ms(b.focus_started_at as string)))/1000)
-        if(!seconds)continue
-        const id=b.id as number,m=appSeconds.get(id)??{}
-        m[label]=(m[label]??0)+seconds;appSeconds.set(id,m)
+      const rStart = ms(r.started_at)
+      const rEnd = ms(r.ended_at)
+      for (const b of parts) {
+        const seconds = Math.max(0, (Math.min(rEnd, b.end) - Math.max(rStart, b.start)) / 1000)
+        if (!seconds) continue
+        let m = appSeconds.get(b.id)
+        if (!m) appSeconds.set(b.id, (m = {}))
+        m[label] = (m[label] ?? 0) + seconds
       }
     }
 
@@ -105,8 +126,8 @@ export class StatsRepo {
         sessionId: b.session_id as number,
         sittingId: b.sitting_id as number,
         itemId: b.item_id as number,
-        start: ms(b.focus_started_at as string),
-        end: ms(b.focus_ended_at as string),
+        start: blockStarts.get(id)!,
+        end: blockEnds.get(id)!,
         focusSeconds: (b.focus_seconds as number | null) ?? 0,
         targetSeconds: b.target_seconds as number,
         timerMode: b.timer_mode as RawBlock['timerMode'],

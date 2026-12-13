@@ -2973,5 +2973,12 @@
   "Setup applied.": "已应用设置。",
   "Appearance reset.": "外观已重置。",
   "Sets its own length from your good sessions, on this subject and across all your subjects.": "根据你的优质学习时段自行设定时长，参考本科目以及你所有科目的数据。",
-  "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration.": "根据你近期专注度高的学习时段自行设定时长，参考本科目以及你所有科目的数据。这是计划用的默认值，并非最佳学习时长。"
+  "Sets its own length from your recent well-focused sessions, on this subject and across all your subjects. A planning default, not an optimal learning duration.": "根据你近期专注度高的学习时段自行设定时长，参考本科目以及你所有科目的数据。这是计划用的默认值，并非最佳学习时长。",
+  "What do you remember about {value0}?": "关于{value0}，你还记得什么？",
+  "Pause logs time as distracted.": "暂停时间会计为分心时间。",
+  "Add to review list": "加入复习列表",
+  "Floating timer": "悬浮计时器",
+  "Finish review later": "稍后完成复习",
+  "Pause if interrupted. Paused time counts as distracted. Use Switch to change subjects or Finish session to review.": "被打断时可暂停，暂停时间会计为分心时间。可切换科目或结束学习并复习。",
+  "Recall from memory. Type, draw or use paper. Open the session log for more details, or save and take a break.": "尝试回忆所学内容。你可以打字、画图或用纸笔记录。打开学习日志补充细节，或保存后休息。"
 }

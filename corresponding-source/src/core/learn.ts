@@ -1,4 +1,4 @@
-import { EXPANDED_LESSONS } from './learnExpansion'
+import { EXPANDED_LESSONS } from './learnExpansionCatalog'
 import { ADVICE_CATALOG } from './adviceCatalog'
 import { parseDayStart, studyDayKey, studyDayRange } from './studyDay'
 export const LEGACY_LESSONS = [

@@ -92,7 +92,7 @@ export function DistractionSettings({
 
       <Section title="Session quality">
         <Row label="Clean" hint={uiText("Less than this share of the session lost, and at most this many distractions.")}>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <SmallNumber label="Clean lost-time threshold" value={q.cleanMaxShare} min={0} max={100} unit="%" onCommit={(v) => setQ({ cleanMaxShare: v })} />
             <SmallNumber label="Clean distraction-count limit" value={q.cleanMaxCount} min={0} max={50} unit="" onCommit={(v) => setQ({ cleanMaxCount: Math.round(v) })} />
           </div>

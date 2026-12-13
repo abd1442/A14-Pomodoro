@@ -1,14 +1,12 @@
 import { t as uiText, displayField } from '../i18n'
-import { subjectPanelStyle } from './SubjectPanel'
 import { useEffect, useMemo, useState } from 'react'
 import { FirstHoursBadge, useSubjectStage } from './Stage'
 import { stageLine } from '@core/learning'
-import { categoryPathLabel } from '@core/library'
+
 import { fieldByKey, fieldsIn, setupDefault, setupSummary, type FieldValue, type LogValues } from '@core/logfields'
 import { useBlocks } from '../store/blocks'
-import { useLibrary } from '../store/library'
 import { useLogSchema } from '../store/logSchema'
-import type { NextBlockPlan } from '../store/plan'
+import { MODES, type NextBlockPlan } from '../store/plan'
 import { GoalField, LengthForMode, ModeControl } from './TimerControls'
 import { useSettings } from '../store/session'
 import { FieldInput } from './log/FieldInput'
@@ -26,69 +24,70 @@ export function SetupCard({
   setGoal,
   onStart,
   startLabel,
-  compact = false
+  subjects
 }: {
   plan: NextBlockPlan
   goal: string
   setGoal: (v: string) => void
   onStart: () => void
   startLabel: string
-  compact?: boolean
+  subjects: {id:number; name:string}[]
 }): React.JSX.Element {
   const { settings, set } = useSettings()
   const firstSession=useBlocks(s=>s.blocks.length===0)
-  const categories = useLibrary((s) => s.categories)
   const schema = useLogSchema((s) => s.schema)
   const activityField = fieldByKey(schema, 'activity')
   const activities = activityField ? displayField(activityField).options.filter(option => !option.archived) : []
   const [editingSetup, setEditingSetup] = useState(false)
   const [more, setMore] = useState(false)
-  const setup = useStudySetup()
+  const setup = useStudySetup(more || editingSetup)
   const s = plan.subject
   const planned = activities.find((a) => a.id === settings.plannedActivity)
 
+  const mode = MODES.find(m => m.value === plan.mode)!
   return (
-    <section
-      data-session-launch-panel
-      className="subject-colour-frame relative flex flex-col overflow-hidden rounded-2xl border bg-surface"
-      style={{...subjectPanelStyle(s?.color??'var(--tf-border)'), maxHeight: compact?'min(28rem, calc(100dvh / var(--tf-zoom, 1) - 6rem))':'calc(100vh / var(--tf-zoom, 1) - 4.5rem)' }}
-    >
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5">
-        {!compact && (s ? (
-          <div className="flex items-start gap-4">
-            <div className="min-w-0">
-              <div dir="auto" className="text-xl leading-snug font-semibold">
-                {s.name}
-              </div>
-              <div className="mt-1 text-base text-muted">{categoryPathLabel(categories, s.categoryId)}</div>
-              <SubjectStageLine itemId={s.id} />
-            </div>
+    <section data-session-launch-panel className="study-plan" aria-label={uiText("Quick start")}>
+      <h1>{uiText("Quick start")}</h1>
+      <div className="home-launcher">
+        {subjects.length > 0 && <label className="home-choice">
+          <span aria-hidden="true" style={{background:s?.color ?? 'var(--tf-muted)'}}/>
+          <select aria-label={uiText("Quick start subject")} value={s?.id??''}
+            title={s?.name} onChange={e=>plan.setSubject(Number(e.target.value))}>
+            <option value="" disabled>{uiText("Choose a subject")}</option>
+            {subjects.map(i=><option key={i.id} value={i.id}>{i.name}</option>)}
+          </select>
+        </label>}
+        <div className="home-duration">
+          <div className="flex items-baseline gap-2 tabular-nums">
+            <strong>{Math.round(plan.targetSeconds/60)}</strong>
+            <span className="text-lg text-muted">{uiText("min")}</span>
           </div>
-        ) : (
-          <p className="text-lg text-muted">{uiText("Pick a subject from the tiles.")}</p>
-        ))}
-
-        <div className="flex flex-col gap-3">
-          <ModeControl compact={compact} value={plan.mode} onChange={plan.setMode} itemId={plan.subject?.id ?? null} targetSeconds={plan.targetSeconds} />
-          <LengthForMode plan={plan} />
+          {subjects.length > 0 && <Button variant="primary" size="lg" disabled={!s} onClick={onStart}>
+            <svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M2 1L14 8L2 15Z"/></svg>
+            {uiText(startLabel)}
+          </Button>}
         </div>
-
+        <div className="home-mode">
+          <ModeControl value={plan.mode} onChange={plan.setMode} itemId={s?.id ?? null} targetSeconds={plan.targetSeconds} />
+          <p className="text-sm text-muted"> {plan.mode==='adaptive' && !plan.suggestion?.basedOn ? uiText("Needs 5 sessions for an estimate") : uiText(mode.hint)}</p>
+          <LengthForMode plan={plan}/>
+        </div>
         {firstSession&&settings.panelAutoShow&&<div className="rounded-xl bg-focus/10 p-3 text-sm"><p>{uiText("Start opens your floating timer. You can return to A14 Pomodoro at any time.")}</p><label className="mt-2 flex items-center gap-2"><input type="checkbox" checked={!settings.minimizeOnStart} onChange={e=>void set('minimizeOnStart',!e.target.checked)}/>{uiText("Keep this window open")}</label></div>}
-        {!compact&&<GoalField value={goal} onChange={setGoal} />}
 
-        <div className="border-t border-line pt-3">
-          <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="flex w-full items-center gap-2 py-1 text-left text-base font-medium">
+
+        <div className="home-advanced border-t border-line pt-3">
+          <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="flex w-full items-center gap-2 py-1 text-start text-base font-medium">
             <span className="text-muted">{more ? '▾' : '▸'}</span>{uiText("More options")}{!more && (
-              <span className="min-w-0 flex-1 truncate text-right text-sm font-normal text-muted">
+              <span className="min-w-0 flex-1 truncate text-end text-sm font-normal text-muted">
                 {[planned?.label, settings.restMusic ? uiText('rest music') : null, settings.panelAutoShow ? uiText('panel') : null].filter(Boolean).join(' · ')}
               </span>
             )}
           </button>
           {more && (
             <div className="mt-2 flex flex-col divide-y divide-line">
-              {compact&&<div className="py-3"><GoalField value={goal} onChange={setGoal}/></div>}
+              <div className="py-3"><GoalField value={goal} onChange={setGoal}/>{s && <SubjectStageLine itemId={s.id}/>}</div>
               <OptionRow label={uiText("Planned activity")} hint={uiText("Pre-selects the activity in the log.")}>
-                <select className={`${inputBase} w-56`} value={settings.plannedActivity ?? ''} onChange={(e) => set('plannedActivity', e.target.value || null)}>
+                <select className={`${inputBase} w-44 max-w-full`} value={settings.plannedActivity ?? ''} onChange={(e) => set('plannedActivity', e.target.value || null)}>
                   <option value="">{uiText("Not planned")}</option>
                   {activities.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -113,12 +112,6 @@ export function SetupCard({
           )}
         </div>
       </div>
-      {!compact&&<div className="border-t border-line p-5">
-        <Button variant="primary" size="md" className="min-h-14 w-full text-lg" disabled={!s} onClick={onStart}>
-          {uiText(startLabel)}
-        </Button>
-      </div>}
-
       {editingSetup && <SetupDialog initial={setup.values} onClose={() => setEditingSetup(false)} />}
     </section>
   )
@@ -126,7 +119,7 @@ export function SetupCard({
 
 function OptionRow({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }): React.JSX.Element {
   return (
-    <div className="flex min-h-14 items-center gap-4 py-2.5">
+    <div className="flex min-h-14 flex-wrap items-center gap-3 py-2.5">
       <div className="min-w-0 flex-1">
         <div className="text-base">{label}</div>
         {hint && <div className="truncate text-sm text-muted">{hint}</div>}
@@ -142,15 +135,16 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 }
 
 /** The study setup the next log starts from: a setup chosen here, or the default. */
-function useStudySetup(): { values: LogValues; summary: string } {
+function useStudySetup(needed: boolean): { values: LogValues; summary: string } {
   const schema = useLogSchema((s) => s.schema)
   const { setupOverride, setupDefaultMode } = useSettings((s) => s.settings)
-  const [history, setHistory] = useState<LogValues[]>([])
+  const [history, setHistory] = useState<LogValues[] | null>(null)
   useEffect(() => {
+    if (!needed || history !== null) return
     void window.api.invoke('log:setupHistory').then(setHistory)
-  }, [])
+  }, [needed, history])
   return useMemo(() => {
-    const values = setupOverride ?? setupDefault(schema, history, setupDefaultMode)
+    const values = setupOverride ?? setupDefault(schema, history ?? [], setupDefaultMode)
     return { values, summary: setupSummary(schema, values) }
   }, [schema, history, setupOverride, setupDefaultMode])
 }

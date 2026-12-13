@@ -44,12 +44,11 @@ export function RecallScreen({ blocks }: { blocks: FinishedBlock[] }): React.JSX
   const [clock,setClock]=useState({seconds:0,running:false})
   useEffect(()=>{
     const tick=():void=>setClock(reviewTimer.current.sample())
-    const id=setInterval(tick,1000)
+    const id=clock.running ? setInterval(tick,1000) : undefined
     const off=window.api.on('clock:changed',()=>{reviewTimer.current.interrupt();tick()})
     return ()=>{clearInterval(id);off()}
-  },[])
+  },[clock.running])
   const [reviewMinutes,setReviewMinutes]=useState(3)
-  const [notesMode,setNotesMode]=useState<'type'|'draw'|null>(null)
   const elapsed=Math.min(clock.seconds,reviewMinutes*60)
   const bucket=Math.floor(elapsed/5)
   const [busy,setBusy]=useState(false)
@@ -95,16 +94,17 @@ export function RecallScreen({ blocks }: { blocks: FinishedBlock[] }): React.JSX
         if(n)ink[s.itemId]={strokes:n.strokes,image:n.image,note:n}
       }
       if(Array.isArray(draft?.added))setAdded(draft.added)
-      if(draft?.added?.length||rows.some(r=>r.saved?.recallText||r.n?.strokes.length||r.n?.text))setNotesMode('type')
       setDrafts(d=>({...d,...restored}));setDrawing(ink)
       setReady(true);setExtraReady(true)
     }).catch(e=>{if(alive)setNoteError(String(e))})
     return ()=>{alive=false}
   }, [])
+  // Existing subjects persist through recall:save and notes:save. Only
+  // additional subjects need their text and ink copied into the draft.
   useEffect(()=>{
     if(!ready || !extraReady || finishing.current)return
     void persistDraft().catch(e=>setNoteError(String(e)))
-  },[added,drafts,drawing,ready,extraReady,bucket,clock.running])
+  },[added,added.length ? drafts : null,added.length ? drawing : null,ready,extraReady,bucket,clock.running])
 
   // A stuck marker during the session adds the subject to Review later (it can be unticked here).
   useEffect(() => {
@@ -164,7 +164,7 @@ export function RecallScreen({ blocks }: { blocks: FinishedBlock[] }): React.JSX
     if(s.blockId!==null)void save(s.blockId,next).catch(e=>setNoteError(String(e)))
   }
 
-  async function done(): Promise<void> {
+  async function done(destination: 'log' | 'break' | 'finish' = 'log'): Promise<void> {
     if(!ready || !extraReady)return
     if(finishing.current)return
     finishing.current=true;setBusy(true)
@@ -190,7 +190,14 @@ export function RecallScreen({ blocks }: { blocks: FinishedBlock[] }): React.JSX
       const ink=drawing[s.itemId]
       if(ink){await window.api.invoke('notes:save',{id:ink.note?.id??`recall-${s.blockIds[s.blockIds.length-1]}`,itemId:s.itemId,blockId:s.blockIds[s.blockIds.length-1],title:ink.note?.title??s.itemName,text:(drafts[s.itemId]??emptyDraft()).recallText,strokes:ink.strokes,image:ink.image,destination:ink.note?.destination??EMPTY_DESTINATION},false)}
     }
-    await sessionCommand(() => window.api.invoke('session:completeRecall'))
+    if (destination === 'log') {
+      await window.api.invoke('session:completeRecall')
+    } else {
+      // Added subjects have now been split and their text and ink saved.
+      if (extra.length) await window.api.invoke('session:completeRecall')
+      const entries = parts.map(({id}) => ({blockId:id, values:{}, notes:{}}))
+      await window.api.invoke('session:finishWrapUp', entries, destination)
+    }
     }catch(error){setNoteError(error instanceof Error?error.message:String(error))}finally{finishing.current=false;setBusy(false)}
   }
 
@@ -205,47 +212,48 @@ export function RecallScreen({ blocks }: { blocks: FinishedBlock[] }): React.JSX
     [drafts, added, picking, blocks, notesFor, drawing, clock, ready, extraReady]
   )
 
-  const single = subjects.length === 1
   if(!ready || !extraReady)return <div className="p-8" role="status">{noteError ? uiText("Could not load saved recall: {value0}", {value0: (noteError)}) : uiText("Loading saved recall…")}</div>
 
   return (
-    <div className="relative flex h-full flex-col overflow-y-auto">
-      <div className="h-1 shrink-0 bg-recall/70" />
-      <fieldset disabled={busy} inert={busy} className="mx-auto flex w-full min-w-0 max-w-5xl flex-1 flex-col gap-8 px-10 pt-12 pb-10">
-        <header className="pr-20"><h1 className="text-3xl font-light">{uiText("Review & connect")}</h1><p className="mt-3 max-w-prose text-muted">{uiText("Hide the material. Recall what you can, then check and correct any gaps.")}</p></header>
-        <AdviceCard surface="recall"/>
+    <div className="recall-workspace flex h-full flex-col">
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <fieldset disabled={busy} inert={busy} className="mx-auto flex w-full min-w-0 max-w-4xl flex-col gap-4 px-6 pt-5 pb-8">
+          <header className="min-w-0">
+            <h1 className="text-2xl font-semibold">{uiText("Review & connect")}</h1>
+            <p className="mt-2 text-muted">{uiText("Hide the material. Recall what you can, then check and correct any gaps.")}</p>
+          </header>
+          {subjects.map(s => (
+            <section key={s.itemId} className="flex min-w-0 flex-col gap-4">
+              <RecallPage subject={s} draft={draftOf(s.itemId)} onChange={p => update(s,p)}
+                onRemove={s.blockId === null ? () => setAdded(a => a.filter(x => x.id !== s.itemId)) : undefined}
+                drawing={drawing[s.itemId]??{strokes:[],image:null}}
+                onDrawing={(strokes,image)=>updateDrawing(s,strokes,image)}
+                onNotes={()=>setNotesFor(s)}
+              />
+              <div className="py-1">
+                <NamedSlider label={uiText("How much could you recall?")} scale={displayScale(SCALES.recall)} value={draftOf(s.itemId).recallRating} suggested={!draftOf(s.itemId).ratingTouched&&draftOf(s.itemId).recallRating!==null} onConfirm={()=>update(s,{ratingTouched:true})} onChange={v=>update(s,{recallRating:v,ratingTouched:true})} accent="var(--tf-recall)"/>
+                <ReviewLater draft={draftOf(s.itemId)} onChange={p=>update(s,p)}/>
+              </div>
+            </section>
+          ))}
+          <section aria-label={uiText("Review timer")} className="flex flex-wrap items-center gap-4 border-t border-line pt-4">
+            <span className="text-muted">{uiText("Review timer")}</span>
+          <div role="timer" aria-label={uiText("Review time remaining")} className="font-timer text-xl font-medium tabular-nums text-recall">{formatClock(Math.max(0,reviewMinutes*60-elapsed))}</div>
+          <div className="flex flex-wrap items-center justify-center gap-3"><label className="text-sm text-muted">{uiText("Minutes ")}<select aria-label={uiText("Review length")} disabled={clock.running} className="ms-2 min-h-11 rounded-lg border border-line bg-surface px-3" value={reviewMinutes} onChange={e=>setReviewMinutes(Number(e.target.value))}>{[1,3,5].map(m=><option key={m} value={m}>{m}</option>)}</select></label><Button disabled={busy||elapsed>=reviewMinutes*60} onClick={()=>{if(reviewTimer.current.sample().running)reviewTimer.current.pause();else reviewTimer.current.start();setClock(reviewTimer.current.sample())}}>{clock.running?uiText("Pause review"):elapsed>=reviewMinutes*60?uiText("Review complete"):elapsed>0?uiText("Resume review"):uiText("Start review")}</Button></div>
+          </section>
+          <details><summary className="cursor-pointer py-2 text-muted">{uiText("Another suggestion")}</summary><AdviceCard surface="recall"/></details>
+          <button type="button" onClick={() => setPicking(true)} className="self-start text-muted hover:underline">{uiText("Studied more than one thing? Add subject")}</button>
+        </fieldset>
+      </div>
+      <footer className="shrink-0 border-t border-line bg-bg px-5 py-3">
         {noteError&&<p role="alert" className="text-status-error">{uiText("Could not save: ")}{noteError}{uiText(". Keep this screen open and try again.")}</p>}
-        <section aria-label={uiText("Review timer")} className="flex flex-col items-center gap-4 rounded-2xl border border-recall/30 bg-surface p-6">
-          <div role="timer" aria-label={uiText("Review time remaining")} className="font-timer text-6xl font-light tabular-nums text-recall">{formatClock(Math.max(0,reviewMinutes*60-elapsed))}</div>
-          <div className="flex flex-wrap items-center justify-center gap-3"><label className="text-sm text-muted">{uiText("Minutes ")}<select aria-label={uiText("Review length")} disabled={clock.running} className="ml-2 min-h-11 rounded-lg border border-line bg-surface px-3" value={reviewMinutes} onChange={e=>setReviewMinutes(Number(e.target.value))}>{[1,3,5].map(m=><option key={m} value={m}>{m}</option>)}</select></label><Button disabled={busy||elapsed>=reviewMinutes*60} onClick={()=>{if(reviewTimer.current.sample().running)reviewTimer.current.pause();else reviewTimer.current.start();setClock(reviewTimer.current.sample())}}>{clock.running?uiText("Pause review"):elapsed>=reviewMinutes*60?uiText("Review complete"):elapsed>0?uiText("Resume review"):uiText("Start review")}</Button></div>
-          <p className="text-center text-sm text-muted">{uiText("Think it through, use paper, or review in another app. Writing here is optional.")}</p>
-          <div className="flex flex-wrap justify-center gap-3"><Button aria-pressed={notesMode==='type'} onClick={()=>setNotesMode('type')}>{uiText("Type notes")}</Button><Button aria-pressed={notesMode==='draw'} onClick={()=>setNotesMode('draw')}>{uiText("Draw notes")}</Button>{notesMode&&<Button onClick={()=>setNotesMode(null)}>{uiText("Hide notes")}</Button>}</div>
-        </section>
-        {subjects.map(s=><div key={'rating-'+s.itemId} className="rounded-xl border border-line bg-surface p-5">{!single&&<h2 className="mb-3 font-medium">{s.itemName}</h2>}<NamedSlider label={uiText("How much could you recall?")} scale={displayScale(SCALES.recall)} value={draftOf(s.itemId).recallRating} suggested={!draftOf(s.itemId).ratingTouched&&draftOf(s.itemId).recallRating!==null} onConfirm={()=>update(s,{ratingTouched:true})} onChange={v=>update(s,{recallRating:v,ratingTouched:true})} accent="var(--tf-recall)"/><ReviewLater draft={draftOf(s.itemId)} onChange={p=>update(s,p)}/></div>)}
-        <div hidden={!notesMode}>{subjects.map((s) => (
-          <RecallPage
-            key={s.itemId}
-            subject={s}
-            showLabel={!single}
-            autoFocus={false}
-            initialMode={notesMode??'type'}
-            draft={draftOf(s.itemId)}
-            onChange={(p) => update(s, p)}
-            elapsed={null}
-            onRemove={s.blockId === null ? () => setAdded((a) => a.filter((x) => x.id !== s.itemId)) : undefined}
-            onDone={undefined}
-            drawing={drawing[s.itemId]??{strokes:[],image:null}}
-            onDrawing={(strokes,image)=>updateDrawing(s,strokes,image)}
-            onNotes={()=>setNotesFor(s)}
-          />
-        ))}</div>
-
-        <button type="button" onClick={() => setPicking(true)} className="self-start text-base text-muted underline-offset-4 hover:text-ink hover:underline">{uiText("Studied more than one thing? Add subject")}</button>
-
-
-      </fieldset>
-
-      <footer className="sticky bottom-0 flex shrink-0 flex-wrap justify-end gap-3 border-t border-line bg-bg/95 px-6 py-4"><Button variant="ghost" className="me-auto" disabled={busy} onClick={()=>void saveForLater()}>{uiText("Save for later")}</Button><Button variant="ghost" disabled={busy} onClick={()=>void done()}>{uiText("Skip review")}</Button><Button variant="primary" disabled={busy} onClick={()=>void done()}>{busy?uiText("Saving…"):uiText("Continue to session log")}</Button></footer>
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-end gap-2">
+          <Button variant="ghost" className="me-auto" disabled={busy} onClick={()=>void saveForLater()}>{uiText("Finish review later")}</Button>
+          <Button variant="ghost" title={uiText("Ctrl + Enter")} disabled={busy} onClick={()=>void done()}>{uiText("Continue to session log")}</Button>
+          <Button disabled={busy} onClick={()=>void done('finish')}>{uiText("Finish studying")}</Button>
+          <Button variant="primary" disabled={busy} onClick={()=>void done('break')}>{busy?uiText("Saving…"):uiText("Save and take a break")}</Button>
+        </div>
+      </footer>
       {picking && (
         <Dialog title={uiText("Add a subject you also studied")} onClose={() => setPicking(false)}>
           <ItemPicker
@@ -265,101 +273,56 @@ export function RecallScreen({ blocks }: { blocks: FinishedBlock[] }): React.JSX
   )
 }
 
-function RecallPage({
-  subject,
-  showLabel,
-  autoFocus,
-  initialMode,
-  draft,
-  onChange,
-  elapsed,
-  onRemove,
-  onDone
-  ,drawing,onDrawing,onNotes
-}: {
+function RecallPage({subject,draft,onChange,onRemove,drawing,onDrawing,onNotes}: {
   subject: Subject
-  showLabel: boolean
-  autoFocus: boolean
-  initialMode:'type'|'draw'
   draft: Draft
   onChange: (p: Partial<Draft>) => void
-  /** Shown on the first page only. */
-  elapsed: number | null
-  /** Only for subjects added on this screen. */
   onRemove?: () => void
-  /** With one subject, Done sits in this page's button row. */
-  onDone?: () => void
   drawing: {strokes:Stroke[];image:string|null}
   onDrawing: (strokes:Stroke[],image:string|null)=>void
   onNotes: ()=>void
 }): React.JSX.Element {
-  const ref = useRef<HTMLTextAreaElement>(null)
-  useEffect(() => {
-    if (autoFocus) ref.current?.focus()
-  }, [autoFocus])
-  const inSuggestion = false
-  const [mode,setMode]=useState<'type'|'draw'>(initialMode)
-  useEffect(()=>setMode(initialMode),[initialMode])
-
+  const editor = useRef<HTMLDivElement>(null)
+  const [mode,setMode] = useState<'type'|'draw'>(drawing.strokes.length && !draft.recallText ? 'draw' : 'type')
+  const [drawOpened,setDrawOpened] = useState(mode === 'draw')
+  function choose(next:'type'|'draw'):void {
+    if (next === 'draw') setDrawOpened(true)
+    setMode(next)
+    requestAnimationFrame(()=>{
+      const target = editor.current?.querySelector<HTMLElement>(next==='type'?'textarea':'canvas') ?? editor.current
+      if (!target) return
+      if (next==='draw') target.tabIndex = -1
+      target.focus({preventScroll:true})
+      target.scrollIntoView({block:'nearest'})
+    })
+  }
   return (
-    <section className="flex flex-col gap-7">
-      <div className="relative flex min-h-[22rem] flex-col rounded-2xl border border-line bg-writing transition-[border-color,box-shadow] focus-within:border-recall focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--tf-recall)_18%,transparent)]">
-        <div className="flex flex-wrap items-start gap-4 px-8 pt-6">
-          <div className={`flex min-w-0 flex-1 flex-wrap items-center gap-2.5 text-base ${showLabel ? 'text-ink' : 'text-muted'}`}>
-            <span className="size-2.5 shrink-0 rounded-full" style={{ background: subject.itemColor }} />
-            <span dir="auto" className="min-w-0 break-words">{subject.itemName}</span>
-            <span className="text-muted">· {subject.focusSeconds !== null ? uiText("{value0} of focus", {value0: (formatDuration(subject.focusSeconds))}) : uiText("added now")}</span>
-            {onRemove && (
-              <button type="button" onClick={onRemove} className="ml-2 rounded-md px-2 text-sm text-muted hover:bg-surface-2 hover:text-ink">{uiText("Remove")}</button>
-            )}
-          </div>
-          {elapsed !== null && (
-            // Fixed width and tabular digits: the timer never jumps when it changes colour.
-            <div className="w-40 shrink-0 text-right" aria-live="off">
-              <div className={`font-timer text-3xl leading-none font-light tabular-nums transition-colors duration-1000 ${inSuggestion ? 'text-recall' : 'text-muted'}`}>
-                {formatClock(elapsed)}
-              </div>
-              <div className="mt-1.5 text-sm text-muted">{uiText("suggested 3 to 5 min")}</div>
-            </div>
-          )}
-        </div>
-
-        <div className="mx-8 mt-4 flex flex-wrap gap-2"><Button size="sm" aria-pressed={mode==='type'} onClick={()=>setMode('type')}>{uiText("Type")}</Button><Button size="sm" aria-pressed={mode==='draw'} onClick={()=>setMode('draw')}>{uiText("Draw")}</Button><Button size="sm" onClick={onNotes}>{uiText("Obsidian / save note")}</Button></div>
-        {mode==='draw'?<div className="mx-8 mt-4 mb-6"><Whiteboard strokes={drawing.strokes} onChange={onDrawing}/></div>:<textarea
-          ref={ref}
-          dir="auto"
-          aria-label={uiText("What you remember about {value0}", {value0: (subject.itemName)})}
-          value={draft.recallText}
-          onChange={(e) => onChange({ recallText: e.target.value })}
-          className="mx-8 mt-4 mb-2 min-h-[16rem] max-w-[72ch] flex-1 resize-none bg-transparent font-writing leading-[1.65] text-writing-ink caret-[var(--tf-recall)] focus:outline-none"
-          style={{ fontSize: 'var(--tf-writing-size)' }}
-        />}
-        <p className="px-8 pb-5 text-base text-muted select-none">{uiText("main ideas · what was unclear · what to look at next")}</p>
+    <div className="recall-paper rounded-xl border border-line bg-writing">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2">
+        <span className="size-2.5 shrink-0 rounded-full" style={{background:subject.itemColor}} />
+        <h2 className="min-w-24 flex-1 break-words font-semibold" dir="auto">{subject.itemName}</h2>
+        <span className="text-sm text-muted">{subject.focusSeconds !== null ? uiText("{value0} of focus",{value0:formatDuration(subject.focusSeconds)}) : uiText("added now")}</span>
+        {onRemove && <Button size="sm" onClick={onRemove}>{uiText("Remove")}</Button>}
+        <Button size="sm" aria-pressed={mode==='type'} onClick={()=>choose('type')}>{uiText("Type")}</Button>
+        <Button size="sm" aria-pressed={mode==='draw'} onClick={()=>choose('draw')}>{uiText("Draw")}</Button>
+        <Button size="sm" variant="ghost" onClick={onNotes}>{uiText("Obsidian / save note")}</Button>
       </div>
-
-      <div className={`flex flex-wrap items-center gap-4 ${onDone ? 'border-t border-line pt-6' : ''}`}>
-        {onDone && (
-          <>
-            <span className="flex-1" />
-            <DoneButton onClick={onDone} />
-          </>
-        )}
+      <div ref={editor} className="p-4">
+        {drawOpened && <div hidden={mode!=='draw'}><Whiteboard strokes={drawing.strokes} onChange={onDrawing}/></div>}
+        {mode==='type' &&
+          <textarea dir="auto" aria-label={uiText("What you remember about {value0}",{value0:subject.itemName})}
+            placeholder={uiText("What do you remember about {value0}?",{value0:subject.itemName})}
+            value={draft.recallText} onChange={e=>onChange({recallText:e.target.value})}
+            className="block w-full resize-y bg-transparent font-writing leading-relaxed text-writing-ink focus:outline-none"
+            style={{fontSize:'var(--tf-writing-size)',minHeight:'8rem',height:'clamp(8rem,22vh,17rem)'}}/>
+        }
       </div>
-    </section>
+    </div>
   )
 }
 
 /** The flag is independent of writing mode, including recall done on paper. */
 function ReviewLater({draft,onChange}:{draft:Draft;onChange:(patch:Partial<Draft>)=>void}):React.JSX.Element {
   const noteRef=useRef<HTMLInputElement>(null)
-  return <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4"><Button aria-pressed={draft.reviewMarked} onClick={()=>{onChange({reviewMarked:!draft.reviewMarked});if(!draft.reviewMarked)setTimeout(()=>noteRef.current?.focus(),0)}}>{draft.reviewMarked?uiText("✓ Marked for review"):uiText("Review later")}</Button>{draft.reviewMarked&&<input ref={noteRef} dir="auto" aria-label={uiText("Note for the review (optional)")} placeholder={uiText("What to look at again (optional)")} className={`${inputClass} min-w-0 flex-1 basis-64 font-writing focus:border-recall`} value={draft.toReviewText} onChange={e=>onChange({toReviewText:e.target.value})}/>}</div>
-}
-
-function DoneButton({ onClick }: { onClick: () => void }): React.JSX.Element {
-  return (
-    <>
-      <span className="text-sm text-muted">{uiText("Ctrl + Enter")}</span>
-      <button type="button" onClick={onClick} className="min-h-16 rounded-lg bg-recall px-10 text-xl font-semibold text-on-accent transition hover:brightness-110">{uiText("Done")}</button>
-    </>
-  )
+  return <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4"><Button aria-pressed={draft.reviewMarked} onClick={()=>{onChange({reviewMarked:!draft.reviewMarked});if(!draft.reviewMarked)setTimeout(()=>noteRef.current?.focus(),0)}}>{draft.reviewMarked?uiText("✓ Marked for review"):uiText("Add to review list")}</Button>{draft.reviewMarked&&<input ref={noteRef} dir="auto" aria-label={uiText("Note for the review (optional)")} placeholder={uiText("What to look at again (optional)")} className={`${inputClass} min-w-0 flex-1 basis-64 font-writing focus:border-recall`} value={draft.toReviewText} onChange={e=>onChange({toReviewText:e.target.value})}/>}</div>
 }

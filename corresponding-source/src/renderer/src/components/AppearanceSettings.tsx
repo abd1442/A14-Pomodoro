@@ -197,12 +197,12 @@ export function PanelPreview(): React.JSX.Element {
   return <div aria-hidden="true" className="flex items-center justify-center overflow-hidden rounded-xl border border-line p-4" style={{ minHeight: Math.round(base.height * k) + 32, background: 'repeating-linear-gradient(135deg, var(--fr-bg-sunken) 0 12px, var(--fr-bg-canvas) 12px 24px)' }}>
     <div style={{ width: base.width * k, height: base.height * k, opacity: a.panelOpacity }} className="transition-opacity">
       <div className={`floating-panel rounded-2xl border border-line bg-surface shadow-[var(--fr-shadow-raised)] ${circular ? 'fp-circular' : 'fp-digital'}`} data-expanded="true" data-tone="focus" style={{ width: base.width, height: base.height, transform: `scale(${k})`, transformOrigin: 'top left' }}>
-        {circular ? <div className="fp-stage"><CircularTimer value="06:18" caption={uiText('of {value0}', { value0: '25:00' })} progress={1122 / 1500} label="06:18" />
-          <div className="fp-subject"><span className="fp-dot" style={{ background: 'var(--fr-stage-focus)' }} /><span className="fp-subject-text">{uiText('Focus')}</span></div></div>
-          : <div className="fp-stage"><div className="fp-head"><div className="fp-subject"><span className="fp-dot" style={{ background: 'var(--fr-stage-focus)' }} /><span className="fp-subject-text">{uiText('Focus')}</span></div></div>
+        <div className="fp-head"><div className="fp-subject"><span className="fp-dot" style={{ background: 'var(--fr-stage-focus)' }} /><span className="fp-subject-text">{uiText('Focus')}</span></div></div>
+        {circular ? <div className="fp-stage"><CircularTimer value="06:18" caption={uiText('of {value0}', { value0: '25:00' })} progress={1122 / 1500} label="06:18" /></div>
+          : <div className="fp-stage">
             <div className="fp-readout" dir="ltr"><span className="fp-digits font-timer tabular-nums">18:42</span><span className="fp-aside">{uiText('of {value0}', { value0: '25:00' })}</span></div>
             <div className="fp-line fp-line-track"><div className="fp-line-fill" style={{ width: '75%', background: 'var(--fr-stage-focus)' }} /></div></div>}
-        <div className="fp-actions">{button('Distracted')}{button('Switch')}{button('Finish', true)}</div>
+        <div className="fp-actions">{button('Pause', true)}{button('Switch')}{button('Finish')}</div>
       </div>
     </div>
   </div>

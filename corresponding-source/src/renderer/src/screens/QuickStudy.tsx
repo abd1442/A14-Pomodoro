@@ -22,13 +22,13 @@ export function QuickStudy():React.JSX.Element {
  const plan=useNextBlockPlan(),paused=state.running&&distractedSince(state.running)!==null
  const action=(destination:'break'|'finish'):void=>{if(state.running)void sessionCommand(()=>window.api.invoke('session:quickAction',destination,state.running!.id))}
  const showTimer=<Button variant="ghost" className="ql-show-timer" onClick={()=>void sessionCommand(()=>window.api.invoke('settings:set','panelOpen',true))}>{t('Show timer')}</Button>
- const header=<header className="ql-head"><h1>{t('Quick Mode')}</h1><p>{t('Choose a subject and start. Finish saves and stops.')}</p></header>
+ const header=<header className="ql-head"><h1>{t('Quick Mode')}</h1><p>{t(state.running?'Pause logs time as distracted.':'Choose a subject and start. Finish saves and stops.')}</p></header>
  if(state.running)return <div className="quick-launcher" data-state="running"><div className="ql-frame ql-frame-single">{header}
   <section className="ql-card ql-live" aria-labelledby="ql-live-subject" style={{'--ql-tint':state.running.itemColor} as React.CSSProperties}>
    <p className="ql-eyebrow" role="status"><span className="ql-dot" data-paused={paused||undefined} aria-hidden/>{t(paused?'Paused':'Studying')}</p>
    <h2 id="ql-live-subject" dir="auto" className="ql-subject">{state.running.itemName}</h2>
    {clock&&<p role="timer" aria-label={t('Focus')} aria-live="off" className="font-timer my-4 text-3xl tabular-nums"><span>{clock.main}</span> <span className="text-base text-muted">{t('Target: ')}{formatClock(state.running.targetSeconds)}</span></p>}
-   <div className="ql-actions"><Button variant="primary" onClick={()=>void sessionCommand(()=>window.api.invoke('session:toggleDistracted'))}>{t(paused?'Resume':'Distracted')}</Button>{paused?<Button onClick={()=>action('break')}>{t('Break')}</Button>:<Button onClick={()=>void window.api.invoke('ui:openSwitch')}>{t('Switch')}</Button>}<Button onClick={()=>action('finish')}>{t('Finish')}</Button></div>
+   <div className="ql-actions"><Button variant="primary" title={t(paused?'Back to studying':'Pause logs time as distracted.')} onClick={()=>void sessionCommand(()=>window.api.invoke('session:toggleDistracted'))}>{t(paused?'Resume':'Pause')}</Button><Button onClick={()=>action('break')}>{t('Break')}</Button>{!paused&&<Button onClick={()=>void window.api.invoke('ui:openSwitch')}>{t('Switch')}</Button>}<Button onClick={()=>action('finish')}>{t('Finish')}</Button></div>
    {showTimer}
   </section></div></div>
  if(state.rest)return <div className="quick-launcher" data-state="rest"><div className="ql-frame ql-frame-single">{header}

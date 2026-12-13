@@ -22,7 +22,8 @@ import { SessionEngine } from './session'
 import { broadcast, registerIpc } from './ipc'
 import { windowsMusic } from './music'
 import { windowsNotifier,sendStudyReminder } from './notify'
-import { translate } from '@core/localization'
+import { setCatalogLoader, translate } from '@core/localization'
+import { loadMainCatalog } from './lazyCatalogs'
 import { StudyReminderService } from './studyReminders'
 import { PanelController } from './panel'
 import { NativeForegroundWatcher } from './foreground'
@@ -147,6 +148,7 @@ function openMainWindow(): void {
 }
 
 function start(): void {
+  setCatalogLoader(loadMainCatalog)
   electronApp.setAppUserModelId(runtimeAppId(__FOCUSRECALL_QA__))
   // No application menu: it only carried zoom and reload shortcuts.
   Menu.setApplicationMenu(null)
@@ -397,14 +399,12 @@ function start(): void {
 
   openMainWindow()
   Notification.handleActivation(openFromReminder)
-  // Load the absence confirmation and stuck-note windows hidden.
-  reasons.prepare()
-  captureBox.prepare()
+  // Popups (reasons, captureBox) and a closed floating panel create their
+  // Chromium windows lazily on first use, avoiding 3 idle renderer processes at startup.
   const all = settings.getAll()
   tray.update(engine.get())
   tracker.sync(engine.get())
   tray.setPanelOpen(all.panelOpen)
-  if (all.preparationEnabled || all.panelAutoShow || all.panelOpen) panel.prepare(all, settings.getAppearance())
   panel.sync(all, settings.getAppearance())
   reminders.start()
 

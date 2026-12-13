@@ -185,15 +185,6 @@ export function StatsTab(): React.JSX.Element {
     }
   }, [built, sessions, options, filter, settings, items, categories, itemStats, blocks, activityField])
 
-  useEffect(() => {
-    const bar = document.getElementById('stats-bar'), root = document.getElementById('stats-scroll')
-    if (!bar || !root) return
-    const observer = new ResizeObserver(() => root.style.setProperty('--stats-bar-height', `${bar.getBoundingClientRect().height / settingsZoom() + 20}px`))
-    const settingsZoom = (): number => Number(document.documentElement.style.zoom) || 1
-    observer.observe(bar)
-    return () => observer.disconnect()
-  }, [])
-
   const tree = categoryTree(categories.filter((c) => !c.archived))
   const filtering = filter.itemId !== null || filter.categoryId !== null || filter.activity !== null
 
@@ -207,7 +198,7 @@ export function StatsTab(): React.JSX.Element {
   const groups=[{label:'Your insights',ids:['insights']},{label:'Activity',ids:['weekly','overview','subjects','rhythm','stage']},{label:'Comparisons',ids:['factors','setup','time','distractions','rest','methods','modes']},{label:'Report',ids:['report']}]
   return (
     <div style={{containerType:'inline-size',containerName:'stats'}} className={`stats-workspace h-full ${toolsOpen?'stats-workspace-open':''}`}><div id="stats-scroll" className="h-full overflow-y-auto">
-      <div id="stats-bar" className="sticky top-0 z-10 border-b border-line bg-bg/95 px-6 py-4 backdrop-blur">
+      {built?.sessions.length !== 0 && <div id="stats-bar" className="border-b border-line bg-bg px-6 py-4">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="mr-auto text-3xl font-semibold tracking-tight">{uiText("Stats ")}<span className="text-base font-normal text-muted">/ {uiText(SECTIONS.find((s) => s.id === active)?.label ?? '')}</span></h1>
           {exploring && <button type="button" onClick={backToInsights} className="min-h-11 rounded-xl border border-focus/40 bg-surface px-4 text-focus">{uiText("← Back to your insights")}</button>}
@@ -232,7 +223,7 @@ export function StatsTab(): React.JSX.Element {
         <nav aria-label={uiText("Stats sections")} className="stats-primary-nav">{groups.map(group=><button key={group.label} type="button" aria-current={group.ids.includes(active)?'page':undefined} onClick={()=>jump(group.ids[0])}>{uiText(group.label)}</button>)}</nav>
         {active!=='insights'&&active!=='report'&&<nav className="stats-secondary-nav" aria-label={uiText('Go to Stats section')}>{SECTIONS.filter(s=>groups.find(g=>g.ids.includes(active))?.ids.includes(s.id)).map(s=><button key={s.id} type="button" aria-current={active===s.id?'page':undefined} onClick={()=>jump(s.id)}>{uiText(s.label)}</button>)}</nav>}
 
-      </div>
+      </div>}
       <div className="stats-content flex flex-col gap-6 px-6 pt-3 pb-16">
         {error ? <div role="alert" className="rounded-2xl border border-line bg-surface p-6"><p>{error}</p><button type="button" onClick={() => void load()} className="mt-3 text-focus">{uiText("Try again")}</button></div> : !ctx ? <p className="text-lg text-muted">{uiText("Reading your sessions…")}</p> : <><StatsPanel ctx={ctx} exploring={exploring} restoredOutcome={restoredOutcome} onFilters={()=>{setFiltersOpen(true);document.getElementById("stats-scroll")?.scrollTo({top:0})}} active={active==='insights'}><RecordedDashboard ctx={ctx} today={today} hasHistory={!!built?.sessions.length} onFilters={()=>{setFiltersOpen(true);document.getElementById("stats-scroll")?.scrollTo({top:0})}}/><AnalysisAnnouncement pending={!personal&&!analysisFailed} failed={analysisFailed}/><div className="mt-6" data-stats-analysis aria-busy={!personal&&!analysisFailed}>{personal?<PersonalOverview onRestoreScope={restoreDiscoveryScope} scope={JSON.stringify({range,custom:range==='custom'?custom:null,filter,options})} scopeLabel={range+' · '+(items.find(i=>i.id===filter.itemId)?.name??'All selected subjects')+' · '+(filter.activity??'All selected activities')+(filter.categoryId?' · category '+filter.categoryId:'')+(options.includeUntouched?' · includes suggested answers':' · confirmed answers')} today={today} result={personal} onJump={jump} onExperiment={experiment}/>:<AnalysisStatus failed={analysisFailed} retry={retryAnalysis}/>}</div></StatsPanel>
           <StatsPanel ctx={ctx} exploring={exploring} restoredOutcome={restoredOutcome} onFilters={()=>{setFiltersOpen(true);document.getElementById("stats-scroll")?.scrollTo({top:0})}} active={active==='weekly'}><WeeklyStats reviewSessions={anyDate} scope="Current subject/category/activity filters" all={built!.sessions} factors={built!.factors} today={today} weekStartsOn={settings.weekStartsOn} onExperiments={()=>openTool('experiments')}/></StatsPanel>

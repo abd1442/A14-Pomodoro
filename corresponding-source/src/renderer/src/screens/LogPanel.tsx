@@ -177,7 +177,7 @@ export function LogPanel({ blocks }: { blocks: FinishedBlock[] }): React.JSX.Ele
   const focusSlot = (key: string | null): void => {
     if (!key) {
       setActive(null)
-      const button = saveRef.current?.querySelector('button')
+      const button = saveRef.current?.querySelector<HTMLButtonElement>('button:last-of-type')
       button?.focus()
       button?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       return
@@ -259,14 +259,14 @@ perSubject &&
                   </div>
                 )}
                 {/* Two columns on a wide window; the long activity list takes the full width. */}
-                <div className="grid items-start gap-4 md:grid-cols-2">
+                <div className="log-questions grid items-start gap-4">
                 {shownCards.map((c) => {
                   const slot = { key: `${s.itemId}:${c.field.id}`, itemId: s.itemId, card: c }
                   const pending = (a?.untouched ?? []).includes(c.field.id) && values[c.field.id] != null
                   return (
                     <QuestionCardView
                       key={slot.key}
-                      className={c.field.key === 'activity' ? 'md:col-span-2' : ''}
+                      className={c.field.key === 'activity' ? 'col-span-full' : ''}
                       compact={primaryCards.includes(c)}
                       slotKey={slot.key}
                       question={c.question}
@@ -323,10 +323,11 @@ perSubject &&
   )
 
   return (
-    <div className="h-full overflow-y-auto">
-      <div inert={busy} aria-busy={busy} className="mx-auto flex max-w-7xl flex-col gap-6 px-10 pt-10">
+    <div className="log-workspace flex h-full min-h-0 flex-col" inert={busy} aria-busy={busy}>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-6">
         {draftError && <p role="alert" className="text-status-error">{uiText("Could not preserve the log draft: ")}{draftError}{uiText(". Keep this screen open and try again.")}</p>}
-        <header className="mb-2 flex flex-col gap-4 pr-40">
+        <header className="mb-2 flex flex-col gap-3">
           <h1 className="text-3xl font-medium tracking-tight" dir="auto">{uiText("How did it go?")}</h1>
           <p className="text-muted">{formatDuration(total)} · {name}</p><p className="text-sm text-muted">{uiText("Previous answers are suggestions. Keep or change what applies.")}</p>
         </header>
@@ -433,14 +434,17 @@ perSubject &&
 
         </div>}
 
-        <div ref={saveRef} className="sticky bottom-0 -mx-10 mt-2 flex flex-wrap items-center justify-end gap-5 border-t border-line bg-bg/95 px-10 py-4 backdrop-blur">
-          <span className="mr-auto text-sm text-muted">{uiText("Enter: next question · Ctrl + Enter: continue to rest")}</span>
+      </div>
+      </div>
+      <footer className="shrink-0 border-t border-line bg-bg">
+        <div ref={saveRef} className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-3 px-5 py-3">
+          <span className="log-keys me-auto text-sm text-muted">{uiText("Enter: next question · Ctrl + Enter: continue to rest")}</span>
           <span className="text-base text-muted tabular-nums">
             {answeredCount}{uiText(" recorded answers")}</span>
           <Button variant="ghost" disabled={busy||!perSubject} onClick={()=>void saveForLater()}>{uiText("Save for later")}</Button>
           <Button variant="primary" disabled={busy||!perSubject} onClick={()=>void save()}>{busy?uiText("Saving…"):uiText("Continue to rest")}</Button>
         </div>
-      </div>
+      </footer>
     </div>
   )
 }
@@ -481,14 +485,14 @@ function QuestionCardView({
       tabIndex={-1}
       onFocusCapture={onActive}
       onPointerDownCapture={onActive}
-      className={`relative flex flex-col ${compact?'gap-3 p-5':'gap-5 py-7 pr-8 pl-9'} overflow-hidden rounded-2xl border bg-surface outline-none transition-[border-color,box-shadow] ${className} ${
+      className={`relative flex flex-col ${compact?'gap-3 p-5':'gap-5 py-7 pr-8 pl-9'} overflow-hidden rounded-xl border bg-surface outline-none transition-[border-color,box-shadow] ${className} ${
         active ? 'border-focus shadow-[0_0_0_1px_var(--tf-focus)]' : 'border-line'
       }`}
     >
       {/* The accent edge of an answered card. */}
-      <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1.5 transition-colors ${answered ? 'bg-focus' : 'bg-transparent'}`} />
+      <span aria-hidden="true" className={`absolute inset-y-0 start-0 w-1 transition-colors ${answered ? 'bg-focus' : 'bg-transparent'}`} />
       <div className="flex items-center gap-4">
-        <h2 className={`flex-1 ${compact?'text-xl':'text-2xl'} font-medium tracking-tight`}>{question}</h2>
+        <h2 className={`flex-1 ${compact?'text-lg':'text-xl'} font-medium tracking-tight`}>{question}</h2>
         {onKeep && (
           <Button variant="quiet" size="sm" onClick={onKeep}>{uiText("Keep")}</Button>
         )}

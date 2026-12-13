@@ -1,4 +1,5 @@
 import { showMessage } from '../components/appDialogs'
+import { fetchInitialSettings } from '../i18n'
 import { create } from 'zustand'
 import { IDLE_STATE, type SessionState } from '@core/session'
 import { DEFAULT_SETTINGS, type AppSettings, type SettingKey } from '@core/settings'
@@ -44,4 +45,4 @@ export const useSettings = create<SettingsState>(() => ({
 }))
 
 api.on('settings:changed', (settings) => useSettings.setState({ settings }))
-void api.invoke('settings:getAll').then((settings) => useSettings.setState({ settings }))
+void fetchInitialSettings().then((settings) => { if (settings) useSettings.setState({ settings }) })

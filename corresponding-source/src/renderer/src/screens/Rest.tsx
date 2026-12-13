@@ -14,15 +14,17 @@ import { AdviceCard } from '../components/AdviceCard'
 /** The rest stage: a real break away from screens. */
 export function RestScreen({ rest }: { rest: RestState }): React.JSX.Element {
   return (
-    <div className="relative flex h-full flex-col overflow-y-auto">
+    <div className="rest-workspace flex h-full min-h-0 flex-col">
       <div className="h-1 shrink-0 bg-rest/70" />
-      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center gap-10 px-10 py-12 pb-[12vh]">
+      <div key={rest.phase} className="min-h-0 flex-1 overflow-y-auto">
+      <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col justify-center gap-6 px-6 py-6">
         {rest.phase === 'plan' && <Plan rest={rest} />}
         {rest.phase === 'running' && <Running rest={rest} />}
         {rest.phase === 'over' && <Over rest={rest} />}
         <RestMusicControls />
       </div>
-      <footer className="sticky bottom-0 flex justify-end border-t border-line bg-bg/95 px-6 py-3"><Button onClick={()=>sessionCommand(()=>window.api.invoke('session:finishStudying'))}>{uiText("Finish studying")}</Button></footer>
+      </div>
+      <footer className="flex shrink-0 justify-end border-t border-line bg-bg px-6 py-3"><Button onClick={()=>sessionCommand(()=>window.api.invoke('session:finishStudying'))}>{uiText("Finish studying")}</Button></footer>
     </div>
   )
 }
@@ -74,8 +76,8 @@ function Plan({ rest }: { rest: RestState }): React.JSX.Element {
           <Button variant="quiet" size="lg" aria-label={uiText("One minute less")} onClick={() => chooseMinutes(Math.max(1, minutes - 1))}>
             −
           </Button>
-          <div className="w-44 text-center">
-            <div className="font-timer text-7xl leading-none font-extralight text-rest tabular-nums">{minutes}</div>
+          <div className="w-28 text-center">
+            <div className="font-timer text-7xl leading-none font-normal text-rest tabular-nums">{minutes}</div>
             <div className="mt-1 text-base text-muted">{uiText("minutes")}</div>
           </div>
           <Button variant="quiet" size="lg" aria-label={uiText("One minute more")} onClick={() => chooseMinutes(Math.min(60, minutes + 1))}>
@@ -90,11 +92,11 @@ function Plan({ rest }: { rest: RestState }): React.JSX.Element {
       <Suggestion />
       <AdviceCard surface="rest"/>
 
-      <label className="flex items-center gap-3 text-base">
+      <label className="flex flex-wrap items-center gap-3 text-base">
         <input type="checkbox" className="size-5 accent-[var(--tf-rest)]" checked={settings.restMusic} disabled={!hasPlaylist} onChange={(e) => set('restMusic', e.target.checked)} />{uiText("Play my rest playlist")}{!hasPlaylist && <span className="text-muted">{uiText("(add a Spotify playlist link in Settings first)")}</span>}
       </label>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <button
           type="button"
           onClick={start}
@@ -107,7 +109,7 @@ function Plan({ rest }: { rest: RestState }): React.JSX.Element {
 }
 
 function Running({ rest }: { rest: RestState }): React.JSX.Element {
-  const now = useNow(true, 500)
+  const now = useNow(true, 1000)
   const [nudge, setNudge] = useState<string | null>(null)
   // A distraction app held the front for a while: one gentle line, no alarm.
   useEffect(() => window.api.on('rest:nudge', ({ app }) => setNudge(app)), [])
@@ -117,7 +119,7 @@ function Running({ rest }: { rest: RestState }): React.JSX.Element {
     <>
       <div className="flex flex-col items-center gap-5">
         <h1 className="text-lg text-muted">{uiText("Resting")}</h1>
-        <div role="timer" aria-label={uiText("Resting")} className="font-timer text-[8.5rem] leading-none font-extralight text-rest tabular-nums">{formatClock(left)}</div>
+        <div role="timer" aria-label={uiText("Resting")} className="font-timer text-[clamp(3rem,15vw,8rem)] leading-none font-normal text-rest tabular-nums">{formatClock(left)}</div>
         <div className="h-1.5 w-full max-w-xl overflow-hidden rounded-full bg-surface-2">
           <div className="h-full rounded-full bg-rest transition-[width] duration-500" style={{ width: `${progress * 100}%` }} />
         </div>

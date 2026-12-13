@@ -71,7 +71,7 @@ export function Segmented<T extends string>({
   size?: 'md' | 'lg'
 }): React.JSX.Element {
   return (
-    <div className="inline-flex rounded-lg bg-surface-2 p-1">
+    <div className="inline-flex max-w-full flex-wrap rounded-lg bg-surface-2 p-1">
       {options.map((o) => (
         <button
           key={o.value}

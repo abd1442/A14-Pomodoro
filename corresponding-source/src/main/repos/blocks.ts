@@ -36,15 +36,18 @@ export class BlocksRepo {
 
   /** Every finished block, reduced for the overview cards. */
   summaries(): BlockSummary[] {
+    const focusField = this.db.prepare("SELECT id FROM log_fields WHERE key = 'focus' LIMIT 1").get() as { id: number } | undefined
     const rows = this.db
       .prepare(
         `SELECT b.id, b.sitting_id, b.session_id, b.item_id, b.focus_started_at, COALESCE(b.focus_seconds, 0) AS focus_seconds,
                 b.recall_text, b.review_marked, b.to_review_text, b.to_review_done, b.notes_link, b.log_status,
-                b.origin, b.timer_mode, CASE WHEN EXISTS (SELECT 1 FROM block_log_values v JOIN log_fields f ON f.id=v.field_id WHERE v.block_id=b.id AND f.key='focus' AND v.touched=1) THEN l.focus_rating ELSE NULL END AS focus_rating, l.progress_to, l.progress_unit, l.activity_id
-         FROM blocks b LEFT JOIN block_log_core l ON l.block_id = b.id
+                b.origin, b.timer_mode, CASE WHEN v.block_id IS NOT NULL THEN l.focus_rating ELSE NULL END AS focus_rating, l.progress_to, l.progress_unit, l.activity_id
+         FROM blocks b
+         LEFT JOIN block_log_core l ON l.block_id = b.id
+         LEFT JOIN block_log_values v ON v.block_id = b.id AND v.field_id = ? AND v.touched = 1
          WHERE b.focus_ended_at IS NOT NULL`
       )
-      .all() as Record<string, unknown>[]
+      .all(focusField?.id ?? -1) as Record<string, unknown>[]
     return rows.map((r) => ({
       id: r.id as number,
       sittingId: r.sitting_id as number,
