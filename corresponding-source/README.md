@@ -1,4 +1,4 @@
-> Current release: **A14 Pomodoro v0.3.4**. See [current source](docs/CURRENT_SOURCE.md).
+> Current release: **A14 Pomodoro v0.3.0**. See [current source](docs/CURRENT_SOURCE.md).
 
 # A14 Pomodoro
 

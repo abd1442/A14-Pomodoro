@@ -1,13 +1,11 @@
 {
   "productName": "A14 Pomodoro",
-  "version": "0.3.4",
+  "version": "0.3.0",
   "platform": "windows-x64",
   "date": "2026-12-13",
-  "sourceTreeRef": "v0.3.4:corresponding-source",
+  "sourceTreeRef": "v0.3.0:corresponding-source",
   "normalization": "Exact working-source bytes; public source attributes preserve bytes. Release metadata is UTF-8.",
   "scope": "Curated current application sources. Private development history, profiles and local QA artifacts excluded.",
-  "status": "published-prerelease",
-  "sourceCommit": "df3471706b5f82a1479e63442aa16b12c2154fb4",
   "files": [
     {
       "file": ".gitattributes",
@@ -52,7 +50,7 @@
     {
       "file": "README.md",
       "bytes": 3928,
-      "sha256": "20965c4ed2bf7432cf221a9bac118a05b6945607777c0ad09b449382ce8760f4"
+      "sha256": "b4469f21ddfd3062f0778753a53c46f8507f6938cec579bff514759ea9119db4"
     },
     {
       "file": "SECURITY.md",
@@ -97,7 +95,7 @@
     {
       "file": "docs/CURRENT_SOURCE.md",
       "bytes": 547,
-      "sha256": "49d4ed6a40ce0d7186555e46865cef845a94b28259a0ae998d4582f5479d4d68"
+      "sha256": "9008a9ac43d2d76fefa29fddc1d10375f37b54a912506d2f84ea562639445b27"
     },
     {
       "file": "docs/HOME_CALENDAR_CHANGE_20261021.md",
@@ -122,7 +120,7 @@
     {
       "file": "docs/RELEASE_STATUS.md",
       "bytes": 547,
-      "sha256": "49d4ed6a40ce0d7186555e46865cef845a94b28259a0ae998d4582f5479d4d68"
+      "sha256": "9008a9ac43d2d76fefa29fddc1d10375f37b54a912506d2f84ea562639445b27"
     },
     {
       "file": "docs/THEME_ACCENT_CONSISTENCY_20261019.md",
@@ -282,12 +280,12 @@
     {
       "file": "package-lock.json",
       "bytes": 237241,
-      "sha256": "be1e845ccf4ad1beb62420cd277ec340a7dc00acfaf372e2e662a70f82658690"
+      "sha256": "e0063bb01ba0b4cde80b525478b75e4b653c47aa111d8b0f4e9f070c1cd57f64"
     },
     {
       "file": "package.json",
       "bytes": 2317,
-      "sha256": "ff98be857c04b399f2e15ec9f86fd2be3fc0418df46df40b841d28cc4113163b"
+      "sha256": "a350230796d4d5696266ac0c0540179f144dfc7c5ff8a781b5794694785fc3b9"
     },
     {
       "file": "resources/a14-pomodoro-icon.png",
