@@ -1,11 +1,11 @@
-# A14 Pomodoro v0.3.4
+# A14 Pomodoro v0.3.0
 
 **Website:** https://abd1442.github.io/A14-Pomodoro/
-**Windows x64 · v0.3.4 · Unsigned prerelease**
+**Windows x64 · v0.3.0 · Unsigned prerelease**
 
 A14 Pomodoro is a study timer with recall notes and a private record of your study. Your records stay on your computer.
 
-## What's new in v0.3.4
+## What's new in v0.3.0
 
 - **A new Home that fits on one screen:** Quick start and your daily goal tree on the left, Subjects and Activity on the right. Nothing is hidden behind arrows, nothing overlaps, and at a normal window size you don't need to scroll.
 - **Faster and lighter:** the app's own files are about 5 times smaller (35.5 MB → 7.2 MB) and the installer is 8 MB smaller. It opens one window at startup instead of four. Charts are now built in, and saving and loading your records is quicker.
@@ -15,10 +15,10 @@ A14 Pomodoro is a study timer with recall notes and a private record of your stu
 
 ## Downloads
 
-- [Windows x64 installer](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.4/A14-Pomodoro-0.3.4-setup.exe)
-- [Matching source and dependency materials](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.4/A14-Pomodoro-0.3.4-Source.zip)
-- [Licenses and notices](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.4/A14-Pomodoro-0.3.4-Notices.zip)
-- [Checksums](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.4/SHA256SUMS.txt) · [Release manifest](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.4/RELEASE-MANIFEST.json)
+- [Windows x64 installer](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.0/A14-Pomodoro-0.3.0-setup.exe)
+- [Matching source and dependency materials](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.0/A14-Pomodoro-0.3.0-Source.zip)
+- [Licenses and notices](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.0/A14-Pomodoro-0.3.0-Notices.zip)
+- [Checksums](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.0/SHA256SUMS.txt) · [Release manifest](https://github.com/abd1442/A14-Pomodoro/releases/download/v0.3.0/RELEASE-MANIFEST.json)
 
 ## Installing
 
