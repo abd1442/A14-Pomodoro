@@ -1,194 +1,86 @@
-{
-  "version": "0.1.0-beta.29-rc.3",
-  "captured": "2026-10-19T21:13:31.715Z",
-  "fictionalOnly": true,
-  "demoMode": false,
-  "artworkRightsCleared": false,
-  "qaAppAsarSha256": "b971f859338714f524cdc77e3d3f7f1dd1478f401f52a492167e487986f327d9",
-  "rendererPreloadMatchesVerifiedCandidate": true,
-  "outputPixelsPerCssPixel": 2,
-  "uiScale": 1,
-  "language": "en",
-  "method": "Direct packaged compositor captures, normal UI scaling. No image retouching, DOM edits, clock mocking, seeded study hours or invented timer values. Rest-countdown is a direct viewport crop.",
-  "workflow": {
-    "records": [
-      {
-        "focus_seconds": 126.0888818359375,
-        "recall_seconds": null,
-        "rest_actual_seconds": null
-      },
-      {
-        "focus_seconds": 125.4814541015625,
-        "recall_seconds": 32,
-        "rest_actual_seconds": 63
-      }
-    ],
-    "activityRecords": 0
-  },
-  "images": [
-    {
-      "file": "quick-launcher.png",
-      "description": "RC3 Quick launcher with fictional subjects and current instructions.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 186384,
-      "sha256": "1c937d43727f2d05900b48b0c1b879a5804b0bc2bec7ef11c0695afd78007d77",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "quick-digital.png",
-      "description": "RC3 Digital Quick timer after actual elapsed Biology study; Distracted, Switch and Finish.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 23367,
-      "sha256": "fbad264362f7ac1e8ce4fb018b81b5111d3f49850de910c473eaa533d2c2453e",
-      "pixelWidth": 504,
-      "pixelHeight": 296
-    },
-    {
-      "file": "quick-circular.png",
-      "description": "RC3 Circular Quick timer from the same actual session.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 31960,
-      "sha256": "c9a17b876c6f2e8f7c2dc34c6ca4f91143c5f55362a63ca62593eb40cbe61708",
-      "pixelWidth": 444,
-      "pixelHeight": 588
-    },
-    {
-      "file": "home.png",
-      "description": "RC3 Full Home with an optional goal and fictional subjects.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 351214,
-      "sha256": "5da25450e0cd2ca79b21f45dcdedb79326790eb412b322c2ae06adc732a28019",
-      "pixelWidth": 2880,
-      "pixelHeight": 2200
-    },
-    {
-      "file": "home-dark.png",
-      "description": "The same Full Home in Deep Sea; seven fictional subjects, without invented prior study hours.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 309783,
-      "sha256": "1d33bb7a097cdec63bffea2e605351657f82fd607c234d1c70f38c29f7f5d9b9",
-      "pixelWidth": 2880,
-      "pixelHeight": 2200
-    },
-    {
-      "file": "focus-panel.png",
-      "description": "RC3 Full Focus panel during the actual Biology session.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 31723,
-      "sha256": "8837913eea14bb5ceb5ee0910ce79b381aa9946a6a1dff80efbbeda7b19cdb90",
-      "pixelWidth": 472,
-      "pixelHeight": 568
-    },
-    {
-      "file": "recall.png",
-      "description": "RC3 Review & connect with meaningful fictional recall and a follow-up question.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 243440,
-      "sha256": "0a68a44caf920928bb83cd2b0005c6617b658ce5b85c250fae897cfb175ba15b",
-      "pixelWidth": 2880,
-      "pixelHeight": 2600
-    },
-    {
-      "file": "rest.png",
-      "description": "RC3 Full rest; a five-minute plan, later ended early after an actual break.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 53983,
-      "sha256": "fb37fed60011bf3441b24fe3e4f1c0798d0a98d6ca0a6dfe9462d00b8f229c0f",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "rest-countdown.png",
-      "description": "Direct compositor crop of the actual RC3 rest countdown and End rest early control.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 30920,
-      "sha256": "7fdb4aaae3e01e0f03fb0179848b3545dcf69149c83d2bb86160f72893633e5f",
-      "pixelWidth": 1696,
-      "pixelHeight": 740
-    },
-    {
-      "file": "history.png",
-      "description": "Actual RC3 Quick and Full records from this fictional workflow.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 243378,
-      "sha256": "9a8264be4616d75576867330fd0c7a50ee1d08b70acea0b639403b91ddf97ad8",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "stats.png",
-      "description": "RC3 Stats from the two actual fictional sessions, not a fabricated multi-month history.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 192047,
-      "sha256": "cb2d6576e043452fd1f930a38fca70f065b8d7e5beb5d4ef9e50828361930609",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "learn.png",
-      "description": "RC3 Today with a foundational idea and its New idea label.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 187448,
-      "sha256": "472ecd7e7345cdbb52c5c163b62817b214dd340d8ac619be27ca7341d804681c",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "learn-revisit.png",
-      "description": "RC3 cycles through all 27 ideas and labels previously shown content.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 189182,
-      "sha256": "13c4c287d2b2975e11a071c9cea64b2973c4d6c2ba581fff70dcd2b0ceaabe12",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "appearance-theme.png",
-      "description": "RC3 Light mode: one light gallery and the separately saved dark palette.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 346966,
-      "sha256": "4bffe867436654ee087ea06626165a254983b001aaacee38a1e881db89dabb25",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "appearance-theme-dark.png",
-      "description": "RC3 Follow Windows: saved light/dark tabs, one dark gallery.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 338456,
-      "sha256": "7cdf428704fa467575b75ec3b5366c63cd1d25874f8a45653ba379cf14c3fc92",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "appearance.png",
-      "description": "RC3 floating-panel preferences, including Digital/Circular display.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 294512,
-      "sha256": "322026dd857dd533b333c886cd1c73199bb7fc92d0b1383d80fa58678dd4d8c1",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "privacy.png",
-      "description": "RC3 tracking settings, off with separate title opt-in.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 319439,
-      "sha256": "b0376233b0c5a2e5d8cbc20e2993fd2a7de0324938a2e2aedac5a0eef2f4741b",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    },
-    {
-      "file": "backup.png",
-      "description": "RC3 backup and restore controls; no real file paths or records.",
-      "version": "0.1.0-beta.29-rc.3",
-      "bytes": 252151,
-      "sha256": "81894771c8b3fe72e4ebcaf7af91c5c5e1c681c02ae1c2d5fb6bcd25ba7273a6",
-      "pixelWidth": 2880,
-      "pixelHeight": 2000
-    }
-  ],
-  "rendererErrors": [],
-  "observedPageNetworkRequests": []
+﻿{
+    "productName":  "A14 Pomodoro",
+    "version":  "0.4.0",
+    "captured":  "2026-12-20",
+    "fictionalOnly":  true,
+    "themeDefaults":  [
+                          "t3-light Neutral Pro Light",
+                          "t3-dark Neutral Pro Dark"
+                      ],
+    "accent":  "#F43F5E",
+    "method":  "Off-screen Electron windows at x=-6000, skipTaskbar, focusable false, showInactive, backgroundThrottling false, CDP capture",
+    "images":  [
+                   {
+                       "file":  "appearance-theme-dark.png",
+                       "sha256":  "105a5433e307b9e972bea3a165d19fd7c6eb83215bb02ad04692fcf053b262dd"
+                   },
+                   {
+                       "file":  "appearance-theme.png",
+                       "sha256":  "dbc8a623260d7c554c0aac01d8c013e0e42be008380867ed58e96888b03145fe"
+                   },
+                   {
+                       "file":  "appearance.png",
+                       "sha256":  "67f92f2e5f5ed9300b0cdd16e3b0542110ac133aaaaa73d47f17a4c07f9caa6c"
+                   },
+                   {
+                       "file":  "backup.png",
+                       "sha256":  "8fefbf536b418ebad4456c550c956b2e8fe64eaf8e9d1974ab1925b07d5cb3e9"
+                   },
+                   {
+                       "file":  "focus-panel.png",
+                       "sha256":  "2b5080eaebc661d9e3d92d8da8c743b42c49ccfa442ac15518c360ea5ce9dae4"
+                   },
+                   {
+                       "file":  "history.png",
+                       "sha256":  "6ebded6565303f4c1c48f60df538570aafcd2ae70131bf22bf6737ee27445b1a"
+                   },
+                   {
+                       "file":  "home-dark.png",
+                       "sha256":  "7159832db2bc463dadcc00111fc2d7bbf5cbb30ca002e57201885eeb8ad6e6bc"
+                   },
+                   {
+                       "file":  "home.png",
+                       "sha256":  "d230e68aaeec54384c31750aee62d65a643863ffc9c0e186569300b69ba523c5"
+                   },
+                   {
+                       "file":  "learn-revisit.png",
+                       "sha256":  "54169d3be1e499299b9cefcee93accc6d0bb73ecac6552937971cf346c1334c7"
+                   },
+                   {
+                       "file":  "learn.png",
+                       "sha256":  "7e8a243de97a440b4f6b5df5b272c2dd6c06cde9818f2af6dd3d4edcc2622534"
+                   },
+                   {
+                       "file":  "privacy.png",
+                       "sha256":  "8fefbf536b418ebad4456c550c956b2e8fe64eaf8e9d1974ab1925b07d5cb3e9"
+                   },
+                   {
+                       "file":  "quick-circular.png",
+                       "sha256":  "0c5440c737e632f766845c72db4b7bbe803bb7e60d77c8afc0b4c1e91adc2c7c"
+                   },
+                   {
+                       "file":  "quick-digital.png",
+                       "sha256":  "96459a1a4b1dcafe07b45297fc369db8e7c5d152217a9b6441e58d3041ea3fc6"
+                   },
+                   {
+                       "file":  "quick-launcher.png",
+                       "sha256":  "364ef9629b30032e3dcf741627fe7f85224208d80e2898fe42e7c51c4f55698c"
+                   },
+                   {
+                       "file":  "recall.png",
+                       "sha256":  "c4d9aeaea47de91b0e26628d9ed9dc1cf21f60a9f6f06f2f75b67d290dca08a3"
+                   },
+                   {
+                       "file":  "rest-countdown.png",
+                       "sha256":  "5cd62d0d011379dd4672b7fc33c325ae630d912b32b4ac6e50d99f4f542cd50f"
+                   },
+                   {
+                       "file":  "rest.png",
+                       "sha256":  "fcb8d1728e708aeb16236a650b44b2c21e74cbc723d6af6597c05e0f7ebb0e5e"
+                   },
+                   {
+                       "file":  "stats.png",
+                       "sha256":  "41d67abc8a1a150393e0888e5ae1c40c29f862b8eb8eaadb2114f2a2c0eedb58"
+                   }
+               ]
 }

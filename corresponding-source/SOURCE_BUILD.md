@@ -1,4 +1,4 @@
-# Building the unsigned Windows release candidate
+﻿# Building the unsigned Windows release candidate
 
 License: GPL-3.0-only for A14 Pomodoro original code; preserve the supplied component notices. This source snapshot contains the preferred editable application/native/theme sources, assets, lockfile and build/install scripts. SOURCE_MANIFEST.json in the exported snapshot identifies its exact Git commit and file hashes. The private Git history and fictional/personal profiles are excluded.
 
@@ -38,4 +38,6 @@ package-lock.json pins build/runtime npm tarballs and integrity hashes. `node sc
 
 Electron/Chromium/native runtime source provision must accompany the eventual distribution as appropriate. Electron's source is [electron/electron at v44.7.2](https://github.com/electron/electron/tree/v44.7.2); its DEPS pins Chromium and dependent revisions. Follow [Electron's source build instructions](https://www.electronjs.org/docs/latest/development/build-instructions-gn) using that tag, not the moving main branch. SQLite's bundled C source and native binding build inputs are in the verified better-sqlite3 npm source tarball. React, Recharts and other packages identify upstream repositories in their package.json files.
 
-Before public binary distribution, finish the preferred-source and third-party source availability review, provide clear matching source download directions beside the binary under GPLv3 section 6(d), and retain access for as long as required. Do not describe an npm cache or list of URLs as a completed legal compliance review. No source has been published by this preparation step. See [the Windows test plan](docs/RC_WINDOWS_TEST_PLAN.md) for outstanding tests.
+Before public binary distribution, finish the preferred-source and third-party source availability review, provide clear matching source download directions beside the binary under GPLv3 section 6(d), and retain access for as long as required. Do not describe an npm cache or list of URLs as a completed legal compliance review. No source has been published by this preparation step. See this guide for the supported Windows build checks.
+
+

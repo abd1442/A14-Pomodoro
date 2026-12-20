@@ -1,10 +1,11 @@
 import { Menu, Tray, nativeImage, nativeTheme, type NativeImage } from 'electron'
-import { join } from 'node:path'
 import { paletteFor, type Appearance } from '@core/appearance'
 import { sessionFocusSeconds, type SessionState } from '@core/session'
 import { clockDisplay } from '@core/modes'
 import { formatClock } from '@core/timer'
 import { translate, type AppLanguage } from '@core/localization'
+import { appIconPath } from './brand'
+import { appIconThemeById, type AppIconTheme } from '@core/brand'
 
 /** Draw a filled, anti-aliased circle (or a ring when idle) as a BGRA bitmap. */
 function circleBitmap(size: number, hex: string, ring: boolean): Buffer {
@@ -55,18 +56,29 @@ export class TrayController {
   private pending: NodeJS.Immediate | null = null
   private forceIcon = false
   private disposed = false
+  private appIconTheme: AppIconTheme
 
   constructor(
     private appearance: () => Appearance,
     private actions: { onShow: () => void; onTogglePanel: () => void; onQuit: () => void },
     private language: () => AppLanguage = () => 'en'
   ) {
-    this.brandIcon = nativeImage.createFromPath(join(__dirname,'../../resources/a14-pomodoro-icon.png')).resize({width:16,height:16})
+    this.appIconTheme = appIconThemeById(this.appearance().appIconTheme).id
+    this.brandIcon = nativeImage.createFromPath(appIconPath(this.appIconTheme)).resize({width:16,height:16})
     this.tray = new Tray(this.brandIcon)
     this.tray.setToolTip('A14 Pomodoro')
     this.tray.on('click', actions.onShow)
     this.setPanelOpen(false)
     nativeTheme.on('updated', this.themeChanged)
+  }
+
+  setIconTheme(theme: AppIconTheme): void {
+    if (this.disposed) return
+    this.appIconTheme = appIconThemeById(theme).id
+    this.brandIcon = nativeImage.createFromPath(appIconPath(this.appIconTheme)).resize({width:16,height:16})
+    this.iconKey = ''
+    this.tray.setImage(this.brandIcon)
+    this.schedule(true)
   }
 
   /** Rebuild the menu so the panel checkbox matches its state. */

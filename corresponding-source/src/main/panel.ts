@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { BrowserWindow, screen } from 'electron'
 import { is } from '@electron-toolkit/utils'
 import { lockPageZoom } from './windows'
+import { appIconPath } from './brand'
 import { DEFAULT_APPEARANCE, PANEL_SIZES, type Appearance } from '@core/appearance'
 import type { AppSettings } from '@core/settings'
 import { floatingPanelSize } from '@core/floatingTimer'
@@ -39,10 +40,15 @@ export class PanelController {
 
   constructor(private onMoved: (pos: { x: number; y: number }) => void) {}
 
+  setIconTheme(theme: Appearance['appIconTheme']): void {
+    if (this.win && !this.win.isDestroyed() && typeof this.win.setIcon === 'function') this.win.setIcon(appIconPath(theme))
+  }
+
   /** Load the panel hidden ahead of Start, without changing the saved open state. */
   prepare(settings: AppSettings, appearance: Appearance): void {
     this.quick=settings.studyExperience==='quick'
     this.appearance = appearance
+    this.setIconTheme(appearance.appIconTheme)
     this.expanded = settings.panelExpanded
     if (!this.win || this.win.isDestroyed()) this.create(settings.panelPosition)
   }
@@ -79,6 +85,7 @@ export class PanelController {
     this.quick=settings.studyExperience==='quick'
     this.wanted = settings.panelOpen || this.preparing
     this.appearance = appearance
+    this.setIconTheme(appearance.appIconTheme)
     this.expanded = settings.panelExpanded
     if (!this.wanted) {
       this.close()
@@ -130,7 +137,7 @@ export class PanelController {
       position && onScreen(position) ? position : { x: work.x + work.width - size.width - 24, y: work.y + 24 }
     if(this.preparing&&!this.timerPosition)this.timerPosition={x:pos.x,y:pos.y}
     const win = new BrowserWindow({
-      icon: join(__dirname, '../../resources/a14-pomodoro.ico'),
+      icon: appIconPath(this.appearance.appIconTheme),
       ...size,
       ...pos,
       type: 'toolbar',

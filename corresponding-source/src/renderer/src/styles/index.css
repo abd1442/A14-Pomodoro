@@ -207,15 +207,10 @@ body {
 .focusrecall-sidebar{width:var(--tf-sidebar-width,224px);flex-shrink:0;display:flex;flex-direction:column;gap:0;padding:28px 16px 16px;background:var(--tf-nav-bg,var(--tf-surface));color:var(--tf-nav-text,var(--tf-text));border-inline-end:3px solid var(--tf-nav-border,var(--tf-border));overflow-y:auto;overflow-x:hidden}
 .sidebar-brand{display:flex;align-items:center;gap:12px;padding:0 8px;flex-shrink:0;text-align:start;white-space:nowrap}
 .sidebar-brand img{width:36px;height:36px}.sidebar-brand{gap:10px}.sidebar-brand>span{font-size:20px;letter-spacing:-.5px;font-weight:600}
-.sidebar-brand{min-height:48px;direction:ltr}.sidebar-brand>.brand-lockup{display:block;width:174px;max-width:100%;line-height:0}.brand-lockup svg{display:block;width:100%;height:auto}.sidebar-brand>img{display:none}.focusrecall-sidebar[data-collapsed=true] .sidebar-brand>img{display:block}
+.sidebar-brand{min-height:48px;direction:ltr}.sidebar-brand>.brand-name{display:block;max-width:100%;font-size:20px;letter-spacing:-.5px;font-weight:600}.sidebar-brand>img{display:block}
 /* Owner-selected Chrome-style palette: flat circles, selection ring and check. */
 /* In Black, the in-app brand artwork follows the white/gray identity too. */
 /* Monochrome: the countdown arc moves just inside the tile's corner so it reads as part of the mark, not a tab on its edge. */
-html:is([data-fr-theme='black'],[data-fr-theme='t3-light'],[data-fr-theme='t3-dark']) .brand-lockup path[stroke='#F0B35B']{stroke:var(--tf-nav-muted);stroke-width:5;d:path('M52 16H71A17 17 0 0 1 88 33V52')}
-html:is([data-fr-theme='black'],[data-fr-theme='t3-light'],[data-fr-theme='t3-dark']) img[src*='a14-pomodoro-icon'],html:is([data-fr-theme='black'],[data-fr-theme='t3-light'],[data-fr-theme='t3-dark']) img[src*='support-cup']{filter:grayscale(1)}
-/* Dark monochrome: every app-icon copy becomes a light tile so it stays visible on black chrome; an Opposite (light) sidebar keeps the dark tile, and vice versa in White. */
-html:is([data-fr-theme='black'],[data-fr-theme='t3-dark']) img[src*='a14-pomodoro-icon'],html[data-fr-theme='t3-light'] .focusrecall-sidebar[data-nav-tone=inverse] .sidebar-brand>img{filter:grayscale(1) invert(1)}
-html:is([data-fr-theme='black'],[data-fr-theme='t3-dark']) .focusrecall-sidebar[data-nav-tone=inverse] .sidebar-brand>img{filter:grayscale(1)}
 .appearance-swatch{border:1px solid var(--fr-border-strong,var(--fr-border-default))}
 .theme-colour-option:hover .theme-colour-swatch{outline:2px solid var(--fr-border-strong);outline-offset:4px}
 .theme-colour-option[aria-checked=true] .theme-colour-swatch{outline:2px solid var(--fr-state-selected-border);outline-offset:4px}

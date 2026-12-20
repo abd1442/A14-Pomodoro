@@ -2,6 +2,8 @@ import { join } from 'node:path'
 import { BrowserWindow, Menu, screen, type Rectangle, type WebContents } from 'electron'
 import { is } from '@electron-toolkit/utils'
 import { protectRenderer, rendererDevToolsAllowed } from './security'
+import { appIconPath } from './brand'
+import type { AppIconTheme } from '@core/brand'
 
 const preload = join(__dirname, '../preload/index.js')
 
@@ -60,19 +62,23 @@ export function createMainWindow(opts: {
   saved: SavedBounds | null
   background: string
   foreground: string
+  iconTheme: AppIconTheme
   onBoundsChanged: (b: SavedBounds) => void
 }): BrowserWindow {
+  const capture = process.env.A14_BRAND_CAPTURE === '1'
   const bounds = restoredBounds(opts.saved) ?? defaultBounds()
   const work = screen.getDisplayMatching(bounds).workArea
   const win = new BrowserWindow({
     ...bounds,
+    ...(capture ? { x: -32000, y: -32000 } : {}),
     minWidth: Math.min(760, work.width),
     minHeight: Math.min(520, work.height),
     show: false,
+    ...(capture ? { offscreen: true, skipTaskbar: true } : {}),
     autoHideMenuBar: true,
     title: 'A14 Pomodoro',
     ...(process.platform === 'win32' ? { titleBarStyle: 'hidden' as const, titleBarOverlay: { color: opts.background, symbolColor: opts.foreground, height: 36 } } : {}),
-    icon: join(__dirname, '../../resources/a14-pomodoro.ico'),
+    icon: appIconPath(opts.iconTheme),
     backgroundColor: opts.background,
     webPreferences: {
         devTools: rendererDevToolsAllowed(),
@@ -88,7 +94,7 @@ export function createMainWindow(opts: {
 
   win.on('ready-to-show', () => {
     if (opts.saved?.maximized) win.maximize()
-    win.show()
+    if (!capture) win.show()
   })
   lockPageZoom(win)
 

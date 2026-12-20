@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/a14-pomodoro-lockup-dark.svg">
     <img src="assets/a14-pomodoro-lockup.svg" alt="A14 Pomodoro" width="320">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <sub><b>Windows</b> &nbsp;·&nbsp; <b>v0.3.0</b> &nbsp;·&nbsp; <b>7 languages</b> &nbsp;·&nbsp; <b>GPL-3.0-only</b></sub>
+  <sub><b>Windows x64</b> &nbsp;·&nbsp; <b>v0.4.0</b> &nbsp;·&nbsp; <b>English</b> &nbsp;·&nbsp; <b>GPL-3.0-only</b></sub>
 </p>
 
 <p align="center">
@@ -59,9 +59,9 @@ Use as much or as little of it as you like. Notes, ratings, rest timers and auto
 
 ## Downloads
 
-[**Download A14 Pomodoro v0.3.0 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.3.0)
+[**Download A14 Pomodoro v0.4.0 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.4.0)
 
-**0.3.0 · Windows x64 · Unsigned prerelease.** [Release notes and limitations](RELEASE_NOTES.md) · [Matching source](SOURCE_NOTICE.md) · [Checksums](SHA256SUMS.txt).
+**0.4.0 · Windows x64 · Unsigned release.** [Release notes and limitations](RELEASE_NOTES.md) · [Matching source](SOURCE_NOTICE.md) · [Checksums](SHA256SUMS.txt).
 
 If you already use A14 Pomodoro, back up your records in Settings and quit through the tray icon before installing. Your study data is kept.
 
@@ -212,20 +212,21 @@ To judge learning, test yourself on the material later. A timer and a self-ratin
 ## Themes, text and language
 
 <p align="center">
-  <img src="assets/readme/themes.png" alt="A14 Pomodoro Home shown half in the light Ivory and Ink theme and half in the dark Ink Dim theme">
+  <img src="assets/readme/themes.png" alt="A14 Pomodoro Home shown in the Neutral Pro Light and Neutral Pro Dark themes with Rose accents">
 </p>
 
-Open **Settings → Appearance** and choose **Light**, **Dark** or **Follow Windows**. A14 Pomodoro remembers one light and one dark theme, so following Windows switches between your two choices. There are **26 themes**: 11 light and 15 dark. A theme applies immediately, with a brief **Undo**.
+Open **Settings → Appearance** and choose **Light**, **Dark** or **Follow Windows**. A14 Pomodoro remembers one light and one dark theme, so following Windows switches between your two choices. There are **28 themes**, with **Neutral Pro Light** and **Neutral Pro Dark** as the new defaults. The Rose accent keeps focus controls clear. **Ivory & Ink** remains available as an optional classic choice. A theme applies immediately, with a brief **Undo**.
 
 - **Text & size** adjusts interface and writing text separately. **High contrast** works with any theme.
 - **Floating panel** sets the timer style, size and opacity.
-- **Languages:** English, العربية, Español, Français, 简体中文, Português (Brasil) and Deutsch. Arabic uses a right-to-left layout.
+- **App Icon** lets you choose the Carbon Pro mark or another bundled icon theme for the sidebar, title bar, tray and Windows shell.
+- **Public release language:** English.
 
 <details>
 <summary><b>See the theme gallery</b></summary>
 <br>
 <p align="center">
-  <img src="assets/readme/theme-gallery.png" alt="Theme settings: Follow Windows selected with the eleven light themes and Ivory and Ink in use, then the fifteen dark themes with Ink Dim in use" width="760">
+  <img src="assets/readme/theme-gallery.png" alt="Theme settings with Neutral Pro Light and Neutral Pro Dark first, followed by the optional Ivory & Ink theme" width="760">
 </p>
 </details>
 
@@ -291,10 +292,14 @@ The [user guide](docs/USER_GUIDE.md) has every screen in detail and more trouble
 
 A14 Pomodoro's original code is licensed **GPL-3.0-only**. [License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Source package information](SOURCE_NOTICE.md) · [Application source and build guide](corresponding-source/SOURCE_BUILD.md)
 
-The source on `main` and in the release's source package matches A14 Pomodoro v0.3.0, as explained in [SOURCE_NOTICE.md](SOURCE_NOTICE.md).
+The source on `main` and in the release's source package matches A14 Pomodoro v0.4.0, as explained in [SOURCE_NOTICE.md](SOURCE_NOTICE.md).
 
 Screenshots show a development capture running with a fictional profile: made-up subjects, sessions and notes. They are unedited captures, cropped and arranged for this page. [How they were made](screenshots/readme-captures/manifest.json).
 
 ---
 
 <br>
+
+
+
+

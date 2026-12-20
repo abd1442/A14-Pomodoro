@@ -10,6 +10,8 @@ import { Button, Segmented } from './ui'
 import { ColourField } from './ColourField'
 import { CircularTimer } from './CircularTimer'
 import { floatingPanelSize } from '@core/floatingTimer'
+import { APP_ICON_THEMES, type AppIconTheme } from '@core/brand'
+import { appIconUrl } from './AppBrandMark'
 import '../screens/floatingPanel.css'
 
 type Side = 'light' | 'dark'
@@ -158,6 +160,25 @@ export function ThemeGallery(): React.JSX.Element {
       <ThemeSwatch id={otherId} side={other} />
       {uiText(other === 'dark' ? "Dark mode uses {name}. Select Dark above to change it." : "Light mode uses {name}. Select Light above to change it.", { name: themeLabel(themeById(otherId)!) })}
     </p>}
+  </div>
+}
+
+/** The shell icon is a persistent appearance choice and updates every mark live. */
+export function AppIconSettings(): React.JSX.Element {
+  const { appearance: a, update } = useAppearance()
+  const selected = a.appIconTheme
+  return <div className="rounded-2xl border border-line bg-surface p-4">
+    <p className="mb-4 text-sm text-muted">{uiText('Choose the F04b Pomodoro mark used in the sidebar, title bar, tray and Windows taskbar.')}</p>
+    <RadioGroup label={uiText('App Icon')} className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3" value={selected} values={APP_ICON_THEMES.map((theme) => theme.id)} onChange={(appIconTheme) => void update({ appIconTheme })}>
+      {(id: AppIconTheme, props) => {
+        const theme = APP_ICON_THEMES.find((item) => item.id === id)!
+        const on = id === selected
+        return <button {...props} key={id} aria-label={uiText(theme.name)} className={`flex min-w-0 items-center gap-3 rounded-xl border p-3 text-start transition ${on ? selectedClass : 'border-line bg-surface hover:bg-surface-2'}`}>
+          <img src={appIconUrl(id)} alt="" aria-hidden="true" className="size-12 shrink-0 rounded-xl" />
+          <span className="min-w-0"><span className="block font-semibold">{theme.name}</span><span className="block text-xs text-muted">{theme.description}</span></span>
+        </button>
+      }}
+    </RadioGroup>
   </div>
 }
 

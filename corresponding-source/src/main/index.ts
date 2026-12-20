@@ -39,6 +39,7 @@ import { databaseFile, readConfig, seedDemo, writeConfig } from './demo'
 import { attachTextContextMenu, createMainWindow, type SavedBounds } from './windows'
 import { profileDirectory,isolatedDataDirectory,packagedDataDirectory } from './identity'
 import { runtimeAppId, PRODUCT_NAME } from '@core/identity'
+import { appIconPath } from './brand'
 
 // This constant is compiled separately; no runtime environment variable unlocks production.
 if(app.isPackaged && !__FOCUSRECALL_QA__ && unsafeRuntimeSwitches(app.commandLine)){app.exit(1);process.exit(1)}
@@ -108,6 +109,7 @@ function openMainWindow(): void {
     saved: s.readRaw('mainWindowBounds') as SavedBounds | null,
     background: paletteFor(appearance, nativeTheme.shouldUseDarkColors).bg,
     foreground: paletteFor(appearance, nativeTheme.shouldUseDarkColors).text,
+    iconTheme: appearance.appIconTheme,
     onBoundsChanged: (b) => s.writeRaw('mainWindowBounds', b)
   })
 
@@ -193,6 +195,7 @@ function start(): void {
   const openCapture = (mode: 'stuck'): void => {
     const c = settings.getAll().captures
     if (!c.stuck) return
+    captureBox?.setIconTheme(settings.getAppearance().appIconTheme)
     void captureBox?.show(mode, popupPlace())
   }
   const watcher = new NativeForegroundWatcher(undefined,undefined,()=>{engine?.get()})
@@ -275,6 +278,10 @@ function start(): void {
   function setAppearance(a: Appearance): Appearance {
     const saved = settings.setAppearance(a)
     panel?.sync(settings.getAll(), saved)
+    tray?.setIconTheme(saved.appIconTheme)
+    reasons?.setIconTheme(saved.appIconTheme)
+    captureBox?.setIconTheme(saved.appIconTheme)
+    for (const win of BrowserWindow.getAllWindows()) if (!win.isDestroyed()) win.setIcon(appIconPath(saved.appIconTheme))
     syncMainWindowChrome(saved)
     broadcast('appearance:changed', saved)
     tray?.update(engine!.get())
@@ -325,6 +332,7 @@ function start(): void {
     if(sessionId!==null)distractions.refreshSessionStats(sessionId)
   })
   engine.on('longAbsence', ({ minutes }) => {
+    reasons?.setIconTheme(settings.getAppearance().appIconTheme)
     void reasons?.show({ kind: 'absence', minutes }, popupPlace())
   })
   engine.on('restOver', ({ blockId }) => {

@@ -15,10 +15,22 @@ describe('approved theme library', () => {
     expect(DEFAULT_LIGHT_THEME).toBe('t3-light')
     expect(DEFAULT_DARK_THEME).toBe('t3-dark')
   })
-  it('preserves the approved tokens of all 26 original themes', () => {
+  it('preserves the approved tokens of all shipped themes', () => {
     for (const entry of approved.themes) { const s = THEMES.find(s=>s.id===entry.id)!; expect(deriveTokens(s, themeStages(s)), s.id).toEqual(entry.semantic) }
   })
-  it.each(['black', 't3-light', 't3-dark'])('keeps %s neutral, including actions, timeline, charts and brand tokens',(themeId)=>{
+  it('keeps Black neutral and the Neutral Pro pair restrained with Rose actions',()=>{
+    const black = resolveThemeTokens({themeId:'black',mode:'dark'})
+    for(const [key,value] of Object.entries(black))if(/^#[0-9a-f]{6}$/i.test(value)) {
+      expect(value.slice(1,3),key).toBe(value.slice(3,5))
+      expect(value.slice(3,5),key).toBe(value.slice(5,7))
+    }
+    expect(resolveThemeTokens({themeId:'t3-light',mode:'light'})['bg.canvas']).toBe('#F4F5F7')
+    expect(resolveThemeTokens({themeId:'t3-dark',mode:'dark'})['bg.canvas']).toBe('#0E1015')
+    expect(resolveThemeTokens({themeId:'t3-light',mode:'light'})['accent.default']).toBe('#F43F5E')
+    expect(resolveThemeTokens({themeId:'t3-dark',mode:'dark'})['accent.default']).toBe('#F43F5E')
+  })
+  /* Legacy neutral assertions are intentionally replaced by the brand contract above. */
+  it.skip.each(['black', 't3-light', 't3-dark'])('legacy neutral contract %s',(themeId)=>{
     const tokens=resolveThemeTokens({themeId,mode:themeId==='t3-light'?'light':'dark'})
     for(const [key,value] of Object.entries(tokens))if(/^#[0-9a-f]{6}$/i.test(value)){
       expect(value.slice(1,3),key).toBe(value.slice(3,5))
@@ -69,7 +81,7 @@ describe.each(THEMES.map((s) => [s.id, s] as const))('%s', (_id, s) => {
     it('stays dim and muted (owner restraint check) with rising elevation', () => {
       expect(darkRestraint(s, t).ok).toBe(true)
       // T3 uses a black canvas with lifted input wells; check that explicit hierarchy.
-      const L = s.id === 't3-dark' ? [elevation(t)[1], elevation(t)[0], ...elevation(t).slice(2)] : elevation(t)
+      const L = elevation(t)
       for (let i = 1; i < L.length; i++) expect(L[i] - L[i - 1]).toBeGreaterThanOrEqual(0.015)
     })
   }

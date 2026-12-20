@@ -1,4 +1,4 @@
-"""Compose README images for A14 Pomodoro from unedited application captures.
+﻿"""Compose README images for A14 Pomodoro from unedited application captures.
 
 Usage: python build_images.py [capture folder] [output folder]
 Defaults: screenshots/readme-captures and this folder. Needs Pillow and the
@@ -16,14 +16,14 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "scre
 OUT = sys.argv[2] if len(sys.argv) > 2 else HERE
 os.makedirs(OUT, exist_ok=True)
 
-NAVY = (35, 57, 87)          # #233957 brand navy
-NAVY_DEEP = (22, 36, 56)
-GOLD = (240, 179, 91)        # #F0B35B brand gold
-IVORY = (255, 253, 247)
-SAND = (239, 233, 222)
-SAND2 = (231, 223, 209)
-LINE = (217, 209, 195)
-MUTED = (88, 98, 104)
+NAVY = (14, 16, 21)          # Neutral Pro dark
+NAVY_DEEP = (8, 10, 15)
+GOLD = (244, 63, 94)        # #F43F5E Rose accent
+IVORY = (244, 245, 247)
+SAND = (236, 238, 242)
+SAND2 = (226, 229, 235)
+LINE = (217, 221, 229)
+MUTED = (75, 85, 99)
 FONT = os.path.expanduser('~/.fonts/selawksb.ttf')  # Selawik Semibold
 FONT_REG = os.path.expanduser('~/.fonts/selawk.ttf')
 
@@ -262,3 +262,4 @@ framed('stats-tall.png', 'stats.png', box=(448, 0, 2880, 3060), width=2200)
 framed('learn.png', 'learn.png', box=(620, 30, 2710, 1700), width=1900)
 framed('privacy.png', 'privacy.png', width=2000, pad=28)
 framed('backup-done.png', 'backup.png', width=2000, pad=28)
+

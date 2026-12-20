@@ -12,9 +12,6 @@ files:
   - out/preload/**
   - out/renderer/**
   - resources/**
-  - '!resources/learnalyt*'
-  - '!resources/focusrecall*'
-  - '!resources/support-learnalyt.svg'
   - '!resources/legal/**'
   - package.json
   - '!node_modules/better-sqlite3/build/**'
@@ -37,7 +34,7 @@ asarUnpack:
   - resources/**
   - node_modules/better-sqlite3/**
 win:
-  icon: resources/a14-pomodoro.ico
+  icon: resources/icons/pomodoro/carbon-pro/pomodoro.ico
   executableName: A14Pomodoro
   target: nsis
 nsis:
@@ -50,9 +47,9 @@ nsis:
   selectPerMachineByDefault: false
   allowElevation: true
   allowToChangeInstallationDirectory: true
-  installerIcon: resources/a14-pomodoro.ico
-  uninstallerIcon: resources/a14-pomodoro.ico
-  installerHeaderIcon: resources/a14-pomodoro.ico
+  installerIcon: resources/icons/pomodoro/carbon-pro/pomodoro.ico
+  uninstallerIcon: resources/icons/pomodoro/carbon-pro/pomodoro.ico
+  installerHeaderIcon: resources/icons/pomodoro/carbon-pro/pomodoro.ico
   artifactName: A14-Pomodoro-${version}-setup.${ext}
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}

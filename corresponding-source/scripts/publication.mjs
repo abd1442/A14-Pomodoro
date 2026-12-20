@@ -5,19 +5,13 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 const root=process.cwd()
 // Git-tracked files only: generated files and historical evidence stay local.
-const fixed=['SOURCE_BUILD.md','docs/RC_WINDOWS_TEST_PLAN.md','scripts/windows-install-check.ps1','scripts/prepare-dependency-sources.cjs','.gitattributes','.gitignore','LICENSE','README.md','CONTRIBUTING.md','SECURITY.md','package.json','package-lock.json','electron-builder.yml','electron-builder.qa.cjs','electron-builder.signing.cjs','electron.vite.config.ts','vitest.config.ts','tsconfig.json','tsconfig.node.json','tsconfig.web.json','docs/ASSETS.md','docs/LEGAL_REVIEW.md','docs/RELEASE_SECURITY.md','scripts/build-foreground.cjs','scripts/check-production-build.cjs','scripts/build-qa.cjs','scripts/publication.mjs','scripts/prepare-legal.cjs','scripts/generate-ipc-schema.cjs','scripts/make-chime.mjs','scripts/generate-themes.mjs','docs/design/theme-system-2026/tools/seeds.mjs','docs/design/theme-system-2026/tools/darks.mjs','docs/design/theme-system-2026/tools/color.mjs','docs/design/theme-system-2026/tokens/migration.json','docs/design/theme-system-2026/tokens/themes.json','scripts/sanitize-electron-runtime.cjs','scripts/check-packaged-runtime.cjs','scripts/verify-production-security.cjs','scripts/verify-asar-integrity.cjs','scripts/verify-release-hygiene.cjs'];
+const fixed=['SOURCE_BUILD.md','scripts/windows-install-check.ps1','scripts/prepare-dependency-sources.cjs','.gitattributes','.gitignore','LICENSE','README.md','CONTRIBUTING.md','SECURITY.md','package.json','package-lock.json','electron-builder.yml','electron-builder.qa.cjs','electron-builder.signing.cjs','electron.vite.config.ts','vitest.config.ts','tsconfig.json','tsconfig.node.json','tsconfig.web.json','docs/RELEASE_SECURITY.md','scripts/build-foreground.cjs','scripts/check-production-build.cjs','scripts/build-qa.cjs','scripts/publication.mjs','scripts/prepare-legal.cjs','scripts/generate-ipc-schema.cjs','scripts/make-chime.mjs','scripts/generate-themes.mjs','docs/design/theme-system-2026/tools/seeds.mjs','docs/design/theme-system-2026/tools/darks.mjs','docs/design/theme-system-2026/tools/color.mjs','docs/design/theme-system-2026/tokens/migration.json','docs/design/theme-system-2026/tokens/themes.json','scripts/sanitize-electron-runtime.cjs','scripts/check-packaged-runtime.cjs','scripts/verify-production-security.cjs','scripts/verify-asar-integrity.cjs','scripts/verify-release-hygiene.cjs'];
 // Public-safe provenance receipts support the asset document's local links.
 // Never broadly include verification/ (it also contains private/local evidence).
-fixed.push('docs/ASSET_RIGHTS_AUDIT_20261018.md','docs/WORKSPACE.md','docs/USER_GUIDE.md','docs/RELEASE_STATUS.md','scripts/inventory-workspace.cjs',
- 'docs/CURRENT_SOURCE.md',
- 'docs/screenshots/current/manifest.json','docs/screenshots/current/home.png','docs/screenshots/current/appearance.png','docs/screenshots/current/stats.png','docs/screenshots/current/learn.png',
- 'docs/verification/asset-rights-20261018/packaged-media.json',
- 'docs/verification/asset-rights-20261018/inline-graphics.json',
- 'docs/verification/asset-rights-20261018/library-comparison.json',
- 'docs/verification/asset-rights-20261018/upstream/manifest.json',
- 'docs/verification/asset-rights-20261018/chime.json');
+fixed.push('scripts/inventory-workspace.cjs');
 const tracked=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
-const files=tracked.filter(file=>fixed.includes(file)||['src/','native/','build/','scripts/','.github/'].some(prefix=>file.startsWith(prefix))||file.startsWith('resources/')&&!file.startsWith('resources/native/')).sort();
+const excluded=new Set(['scripts/plan-obsolete-builds-20261114.ps1','scripts/remove-obsolete-builds-20261114.ps1']);
+const files=tracked.filter(file=>!excluded.has(file)&&(fixed.includes(file)||['src/','native/','build/','scripts/','.github/'].some(prefix=>file.startsWith(prefix))||file.startsWith('resources/')&&!file.startsWith('resources/native/'))).sort();
 for(const required of fixed)if(!files.includes(required))throw Error('Required source file must be tracked before exporting: '+required);
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const secrets=/(?:AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{24,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY)/

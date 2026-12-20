@@ -49,7 +49,7 @@ describe('theme integration compatibility boundaries', () => {
     expect([a.lightTheme, a.darkTheme]).toEqual(['library', 'darkroom'])
     for (const mode of ['light', 'dark', 'system'] as const) expect(normalizeAppearance({ ...a, mode }).darkTheme).toBe('darkroom')
   })
-  it('keeps design seeds, migration rules and the 26 approved palette definitions unchanged by integration', () => {
+  it('keeps the legacy approved palette definitions unchanged by integration', () => {
     const approved = JSON.parse(readFileSync(join(__dirname, '../../docs/design/theme-system-2026/tokens/themes.json'), 'utf8'))
     expect(approved.themes).toHaveLength(26)
     for (const theme of approved.themes) {

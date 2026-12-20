@@ -1,4 +1,5 @@
 import { COMPAT_MAP, cssName, DEFAULT_DARK_THEME, DEFAULT_LIGHT_THEME, resolveThemeTokens, STAGE_KEYS, themeById, type NavTone, type Tokens } from './themes'
+import { DEFAULT_APP_ICON_THEME, isAppIconTheme, type AppIconTheme } from './brand'
 import MIGRATION from './themeMigration.json'
 // Colours come from the theme system (themes.ts): one light theme and one dark
 // theme, chosen independently, with the mode deciding which is on screen. The
@@ -109,6 +110,8 @@ export interface AccentSet {
 export type PanelSize = 'small' | 'medium' | 'large'
 
 export interface Appearance {
+  /** The F04b Pomodoro icon variant used by the shell and in-app brand mark. */
+  appIconTheme: AppIconTheme
   sidebarStyle: 'journal' | 'simple'
   /** Legacy sidebar background (beta.27); replaced by navTone. */
   sidebarTone: 'theme' | 'paper' | 'matched'
@@ -269,6 +272,7 @@ export const ACCENT_SETS: AccentSet[] = [
 export const PANEL_SIZES: Record<PanelSize, number> = { small: 0.62, medium: 0.78, large: 0.92 }
 
 export const DEFAULT_APPEARANCE: Appearance = {
+  appIconTheme: DEFAULT_APP_ICON_THEME,
   sidebarStyle:'journal', sidebarTone:'theme', sidebarCollapsed:false, sidebarWidth:224,
   density: 'comfortable',
   customLight: {},
@@ -384,6 +388,7 @@ export function normalizeAppearance(stored: (Partial<Appearance> & { themeId?: s
   if(stored && !s.colourId)a.colourId='original'
   if(stored && !s.accentId)a.accentId='calm'
   a.sidebarStyle=a.sidebarStyle==='simple'?'simple':'journal'
+  a.appIconTheme = isAppIconTheme(a.appIconTheme) ? a.appIconTheme : DEFAULT_APP_ICON_THEME
   a.sidebarTone=['theme','matched','paper'].includes(a.sidebarTone)?a.sidebarTone:'theme'
   a.sidebarCollapsed=a.sidebarCollapsed===true
   a.sidebarWidth=clamp(Number(a.sidebarWidth)||224,184,280)

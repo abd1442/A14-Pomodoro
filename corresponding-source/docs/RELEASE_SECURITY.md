@@ -1,4 +1,4 @@
-> Current RC decision (18 October 2026): GPL-3.0-only; initial installer unsigned; lock interrupts observed timing. Any older signing prerequisite below is superseded. See [controlled Windows test plan](RC_WINDOWS_TEST_PLAN.md).
+﻿> Current RC decision (18 October 2026): GPL-3.0-only; initial installer unsigned; lock interrupts observed timing. Any older signing prerequisite below is superseded. See SOURCE_BUILD.md for the supported Windows build checks.
 
 # Release security and privacy — 18 October 2026
 
@@ -27,3 +27,5 @@ Packaged QA now requires an existing absolute FOCUSRECALL_DATA_DIR with an exact
 Schema 14 adds durable window-title redaction provenance. Automatic derivation and observed switch-counter refresh respect it across rule edits, recovery and session splits. Migration protects earlier NULL-evidence records without reconstructing titles or rewriting their stored results. Individual distraction edits remain available. Already-lost detections cannot be reconstructed; old backups/exports remain independent.
 
 The theme generator and its seed/colour/migration inputs are included in curated Corresponding Source. Copied Electron runtime logs are removed from owned package output and rejected by packaging gates; app/ASAR logs are excluded. The cached development runtime is not modified.
+
+

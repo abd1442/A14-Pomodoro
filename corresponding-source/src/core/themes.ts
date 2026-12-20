@@ -56,8 +56,8 @@ export function deriveTokens(s: ThemeSeed, stages: Stages): Tokens {
   set('text.disabled', mix(s.text2, s.base, dark ? 0.55 : 0.58))
   set('text.onAccent', s.onAccent)
   set('accent.default', s.accent)
-  set('accent.hover', shiftL(s.accent, dark ? 0.045 : -0.05))
-  set('accent.pressed', shiftL(s.accent, dark ? 0.085 : -0.09))
+  set('accent.hover', ensureContrast(shiftL(s.accent, dark ? 0.045 : -0.05), s.onAccent, 4.5))
+  set('accent.pressed', ensureContrast(shiftL(s.accent, dark ? 0.085 : s.id === 't3-light' ? -0.14 : -0.09), s.onAccent, 4.5))
   set('accent.text', ensureContrast(ensureContrast(s.accent, s.base, 4.5), s.canvas, 4.5))
   set('accent.subtle', mix(s.base, s.accent, dark ? 0.16 : 0.1))
   set('accent.subtleText', ensureContrast(t['accent.text'], t['accent.subtle'], 4.5))
@@ -404,7 +404,9 @@ export function darkRestraint(s: ThemeSeed, t: Tokens): { canvasL: number; accen
   // Black is explicitly deeper than the original dim-dark family. All contrast,
   // chroma, accent-glow and elevation checks still apply to it.
   const minimumCanvasL = s.id === 't3-dark' ? 0 : s.id === 'black' ? 0.17 : 0.22
-  return { canvasL, accentC, stageC, accentGlow, ok: canvasL >= minimumCanvasL && canvasL <= 0.31 && accentC <= 0.12 && stageC <= Math.max(0.09, accentC + 0.005) && accentGlow <= (s.id==='t3-dark'?17:s.id==='black'?13:8) }
+  const maxAccentC = s.id === 't3-dark' ? 0.24 : 0.12
+  const maxStageC = s.id === 't3-dark' ? 0.22 : Math.max(0.09, accentC + 0.005)
+  return { canvasL, accentC, stageC, accentGlow, ok: canvasL >= minimumCanvasL && canvasL <= 0.31 && accentC <= maxAccentC && stageC <= maxStageC && accentGlow <= (s.id==='t3-dark'?17:s.id==='black'?13:8) }
 }
 
 /** OKLab lightness of sunken, canvas, card and raised: dark elevation must rise at every step. */

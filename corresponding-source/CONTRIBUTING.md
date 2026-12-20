@@ -1,6 +1,6 @@
-# Contributing to A14 Pomodoro
+﻿# Contributing to A14 Pomodoro
 
-The project is in controlled Windows pre-release testing. Keep changes focused. Nothing here authorizes distribution while the [release gates](docs/RELEASE_STATUS.md) remain open.
+The project is in controlled Windows pre-release testing. Keep changes focused. Nothing here authorizes distribution while the release gates remain open.
 
 ## Windows development
 
@@ -46,3 +46,5 @@ Some historical benchmarks require the maintainer's historical checkpoints; ordi
 Describe the problem, resulting behavior, relevant checks and data/privacy/external-file implications in a pull request. Distinguish simulated from physical Windows checks.
 
 Original source is GPL-3.0-only. Identify licences and input sources for contributed code/artwork; generated or traced assets are not automatically cleared. Preserve upstream notices. No contribution agreement or ownership transfer is introduced. See [SECURITY.md](SECURITY.md) for sensitive reports.
+
+

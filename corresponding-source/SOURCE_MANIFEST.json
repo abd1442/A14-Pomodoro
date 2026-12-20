@@ -1,18 +1,12 @@
 {
-  "productName": "A14 Pomodoro",
-  "version": "0.3.0",
-  "platform": "windows-x64",
-  "date": "2026-12-13",
-  "sourceTreeRef": "v0.3.0:corresponding-source",
-  "normalization": "Exact working-source bytes; public source attributes preserve bytes. Release metadata is UTF-8.",
-  "scope": "Curated current application sources. Private development history, profiles and local QA artifacts excluded.",
-  "status": "published-prerelease",
-  "sourceCommit": "6435301c71bfee00b0dc9b56984b4a17b702d1b6",
+  "date": "2026-12-20",
+  "sourceCommit": "ff3ecea3c986f887f307e766d137978b80e9fa9d",
+  "scope": "Local GPL source review export. Existing Git history, verification archives, profiles, generated binaries and untracked files excluded. Not authorization to publish; verify corresponding-source obligations and asset provenance.",
   "files": [
     {
       "file": ".gitattributes",
-      "bytes": 8,
-      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+      "bytes": 58,
+      "sha256": "6092c048b6c7f110e9b57622c2e1f65470da6516bd728a8171317c2266c59e84"
     },
     {
       "file": ".github/ISSUE_TEMPLATE/bug.yml",
@@ -41,8 +35,8 @@
     },
     {
       "file": "CONTRIBUTING.md",
-      "bytes": 3120,
-      "sha256": "8efdb2514be1192cfe301678cd5b03233fb6f11f5c17bfb7886237e6988fe199"
+      "bytes": 3101,
+      "sha256": "4cdb551bdafd741a60a57d81e3aca1ce6bf9bbbacd58e6840e6f8e6c1e88e50a"
     },
     {
       "file": "LICENSE",
@@ -51,8 +45,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 3928,
-      "sha256": "b4469f21ddfd3062f0778753a53c46f8507f6938cec579bff514759ea9119db4"
+      "bytes": 4047,
+      "sha256": "bc427f4c7b1e2f1d05034fb353098c115fa8a034b74eb9cabda6bc244069333f"
     },
     {
       "file": "SECURITY.md",
@@ -61,13 +55,8 @@
     },
     {
       "file": "SOURCE_BUILD.md",
-      "bytes": 4405,
-      "sha256": "3993b5bf9c4939c3cdd699160084e1977c6061276419eb47480be2ebf182df7a"
-    },
-    {
-      "file": "Start A14 Pomodoro.vbs",
-      "bytes": 285,
-      "sha256": "ddbcf6f8daf2826bb7ee9f3ffc9064f509e64359b7a934a9610d149c5ef0aee3"
+      "bytes": 4386,
+      "sha256": "1eacecb3a58057ec93cbe74f18eca76773590db12ae76c6b77206218857cbcc8"
     },
     {
       "file": "build/installer-locales.nsh",
@@ -80,84 +69,9 @@
       "sha256": "c5e8801b92de28546b48c41fa8c4a053ac7cc26a836e1f082f66307b5a9c9aaa"
     },
     {
-      "file": "docs/ASSETS.md",
-      "bytes": 5072,
-      "sha256": "5ae09b3a80fc939c0101afc7b9402a17d179db55ba37a2a0d2cb248fca1478fb"
-    },
-    {
-      "file": "docs/ASSET_RIGHTS_AUDIT_20261018.md",
-      "bytes": 13463,
-      "sha256": "52a6b252bf4141e985fd3fa979504fc274d7da28453ef71060687314a4e396bb"
-    },
-    {
-      "file": "docs/BETA29_RC2_TEST_PLAN_20261019.md",
-      "bytes": 7143,
-      "sha256": "99fac59857736ab548a0be8ca5f41232fa1a1ed3d3998ec787d4fba91ad60d2c"
-    },
-    {
-      "file": "docs/CURRENT_SOURCE.md",
-      "bytes": 547,
-      "sha256": "9008a9ac43d2d76fefa29fddc1d10375f37b54a912506d2f84ea562639445b27"
-    },
-    {
-      "file": "docs/HOME_CALENDAR_CHANGE_20261021.md",
-      "bytes": 1512,
-      "sha256": "f9f6ec2c84373eb54c982ae68b028b1a7cc60448457d7d2e77d09b74c54bd191"
-    },
-    {
-      "file": "docs/LEGAL_REVIEW.md",
-      "bytes": 1791,
-      "sha256": "1f625dd49b10f3580f64bb4ef355fa1cbb18ec2d0b561a846cb3bc64ec038a9c"
-    },
-    {
-      "file": "docs/RC_WINDOWS_TEST_PLAN.md",
-      "bytes": 6850,
-      "sha256": "8e9bb26a011257a8a12ead5ab260d9bc2fb76619d1b0b39ef99ec92f4b5d3e50"
-    },
-    {
       "file": "docs/RELEASE_SECURITY.md",
-      "bytes": 5237,
-      "sha256": "938bac3bb1e521fb540481aa207c281545c11e31fc985fec2fe16e13c0cba42a"
-    },
-    {
-      "file": "docs/RELEASE_STATUS.md",
-      "bytes": 547,
-      "sha256": "9008a9ac43d2d76fefa29fddc1d10375f37b54a912506d2f84ea562639445b27"
-    },
-    {
-      "file": "docs/THEME_ACCENT_CONSISTENCY_20261019.md",
-      "bytes": 4475,
-      "sha256": "44c550a0037773589deea8a19a7ae1dee8f1b9ddc500f98539edc357b3c2ae0d"
-    },
-    {
-      "file": "docs/USER_GUIDE.md",
-      "bytes": 5063,
-      "sha256": "30b3d1805e385f41394e95dfdf2c7f37ebebabc898d0f21d5eb5b1332a52b3c9"
-    },
-    {
-      "file": "docs/WORKSPACE.md",
-      "bytes": 5382,
-      "sha256": "c59003f7ccea614cea8b9a3642b1a34633b52c468ee29d7646fc2bfecaf4be9b"
-    },
-    {
-      "file": "docs/branding/a14-pomodoro/README.md",
-      "bytes": 2002,
-      "sha256": "79ca1878eec499953bcbcd05d70d9d65e7e272ef9fea0ba02297b8ba9f582d47"
-    },
-    {
-      "file": "docs/branding/a14-pomodoro/simple-badges/1-dark.svg",
-      "bytes": 6799,
-      "sha256": "ff60b54fa1f05da05ca4d3296c4a834e63e03ce605a579e1214cbef2974b42bd"
-    },
-    {
-      "file": "docs/branding/a14-pomodoro/simple-badges/1-icon.svg",
-      "bytes": 769,
-      "sha256": "0ccc323d46d3cbf426248f238739ebcc0a372e8130a2b825d1cf2f7342442ced"
-    },
-    {
-      "file": "docs/branding/a14-pomodoro/simple-badges/1-light.svg",
-      "bytes": 6799,
-      "sha256": "007b45cec93ec17c7086d145c99a688cfdc116ec439853abac007c3d58526909"
+      "bytes": 5243,
+      "sha256": "d87f3d5758d9550f1022d85f669d20fa95e78b8b6df6ed63b24610fc0348dc8f"
     },
     {
       "file": "docs/design/theme-system-2026/tokens/migration.json",
@@ -168,11 +82,6 @@
       "file": "docs/design/theme-system-2026/tokens/themes.json",
       "bytes": 232627,
       "sha256": "1f796bec4e7ee1bba105c8d02480bfea1c86f5231dedff85080f940cf3bd2623"
-    },
-    {
-      "file": "docs/design/theme-system-2026/tools/black.mjs",
-      "bytes": 683,
-      "sha256": "4bdc23fbb237b9f2aa782dccab02d1f7e8006445b0abc5ff467648892eeebf36"
     },
     {
       "file": "docs/design/theme-system-2026/tools/color.mjs",
@@ -190,66 +99,6 @@
       "sha256": "5dd4f5ffdd8dbacb5ae76f2b1fb51f1f99acdc1047c30c6451be736fffa81408"
     },
     {
-      "file": "docs/design/theme-system-2026/tools/t3.mjs",
-      "bytes": 1164,
-      "sha256": "cb69db2835758d2be1f7816c7b6306467fecbb8f499f65a133091d04c725dfa6"
-    },
-    {
-      "file": "docs/reviews/2026-10-30-a14-rebrand.md",
-      "bytes": 4203,
-      "sha256": "1d3bcca7fe20cbec19e2e818e7725bbb71a7c8490b3d1e8c2dd711a5859e46cd"
-    },
-    {
-      "file": "docs/screenshots/current/appearance.png",
-      "bytes": 196783,
-      "sha256": "a3dbb5bf8643f52cd3ca8d319419a77a63bb8ab04f437c6da13666e0afae318e"
-    },
-    {
-      "file": "docs/screenshots/current/home.png",
-      "bytes": 200868,
-      "sha256": "44b94347e67699e638fb8049079564e6b48c54dadcb9d0bbebed909ffbcc5a79"
-    },
-    {
-      "file": "docs/screenshots/current/learn.png",
-      "bytes": 111715,
-      "sha256": "89dc19177fedd8a481732c8ed0d6b2c1dad6c1cdbe6a91bc08fd707b794028d2"
-    },
-    {
-      "file": "docs/screenshots/current/manifest.json",
-      "bytes": 1734,
-      "sha256": "f8018a4f29b872f42f6814ea983a11d8b987c3414ce7200fd9227480fe2c1fd7"
-    },
-    {
-      "file": "docs/screenshots/current/stats.png",
-      "bytes": 133859,
-      "sha256": "caa3f5a7219035b9af3648b99e9287a76a31045979fda691bbe85f03354233a5"
-    },
-    {
-      "file": "docs/verification/asset-rights-20261018/chime.json",
-      "bytes": 265,
-      "sha256": "9d1690a7cdbac67bd598fefc40c1324eb643780f120a771ed40ea9706b9bcc65"
-    },
-    {
-      "file": "docs/verification/asset-rights-20261018/inline-graphics.json",
-      "bytes": 86278,
-      "sha256": "e364328dd8b711bbbedfd1ac466dda15b257adbebde36e66add82fe44fd2b905"
-    },
-    {
-      "file": "docs/verification/asset-rights-20261018/library-comparison.json",
-      "bytes": 11637,
-      "sha256": "0a35184df84c33adf7654cf607a820dbfdb2c474190b24d2811912e52b55a8d0"
-    },
-    {
-      "file": "docs/verification/asset-rights-20261018/packaged-media.json",
-      "bytes": 1086,
-      "sha256": "481315c17874af6519758f74a7b838497a31baeaf57881d8b4a54dc809dd5040"
-    },
-    {
-      "file": "docs/verification/asset-rights-20261018/upstream/manifest.json",
-      "bytes": 1257,
-      "sha256": "fa4ef548153a3f8a341415264ac761b888298e09b3f657e51170a7f0f56c6f94"
-    },
-    {
       "file": "electron-builder.qa.cjs",
       "bytes": 717,
       "sha256": "4a0c7ae0c0697858b1856e430f703bea81a7403ba82c74b0d1b2bc043cb0f25f"
@@ -261,8 +110,8 @@
     },
     {
       "file": "electron-builder.yml",
-      "bytes": 2497,
-      "sha256": "6fd1ed45ad572d48dd4329a6e5f17de9617eaa5a5b17971cfcb5516ff1a2b8aa"
+      "bytes": 2485,
+      "sha256": "be47f96abd1143fdd6dc828e0a5ccf3d1fec9c2bf4858a5d1c5094e2e6b672f5"
     },
     {
       "file": "electron.vite.config.ts",
@@ -282,37 +131,412 @@
     {
       "file": "package-lock.json",
       "bytes": 237241,
-      "sha256": "e0063bb01ba0b4cde80b525478b75e4b653c47aa111d8b0f4e9f070c1cd57f64"
+      "sha256": "b8da704772324d6e3943961835a8362f763abf49f383d4226ee6c3a1edf0137a"
     },
     {
       "file": "package.json",
       "bytes": 2317,
-      "sha256": "a350230796d4d5696266ac0c0540179f144dfc7c5ff8a781b5794694785fc3b9"
+      "sha256": "7c6cf0443d4a2fae654ea3a666f2a7729c084435fde5e587107ace69730be229"
     },
     {
-      "file": "resources/a14-pomodoro-icon.png",
-      "bytes": 33494,
-      "sha256": "343068c26a366fa2a7cd956108ba1c4400e65561c2ee7ccc849fed2d603e6e74"
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro-1024.png",
+      "bytes": 203641,
+      "sha256": "0bbebdd4fce9ba2b134737346f1cfd8a3f21a73af922c5fb3b37221874068e5d"
     },
     {
-      "file": "resources/a14-pomodoro-icon.svg",
-      "bytes": 745,
-      "sha256": "b04c394cce4baddf2ab4563fda7d703c2d9db7d377014b097c8f4c493506d7eb"
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro-128.png",
+      "bytes": 7452,
+      "sha256": "07ecaba398fe031285a7cb9d9a274360bc38fb68b1915eaef05f133166235333"
     },
     {
-      "file": "resources/a14-pomodoro-lockup-dark.svg",
-      "bytes": 6778,
-      "sha256": "edea923c157517e3b7926fb36ead7f74e84b4637b26ac2719c3ca4fcefc0f9df"
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro-16.png",
+      "bytes": 663,
+      "sha256": "9ed6db3f2b2f68e421a9b4eb3bcc7844b535a70ed7260c25324c462774015a69"
     },
     {
-      "file": "resources/a14-pomodoro-lockup.svg",
-      "bytes": 6778,
-      "sha256": "65d3e207bea4dca127d8dad2b9f90ffcc6b583c90e0ec022464e3fed9f299dd3"
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro-24.png",
+      "bytes": 1037,
+      "sha256": "7b90d6e85fc7c74b251643fc623ab950e5fb72374c81da89419a08701936f685"
     },
     {
-      "file": "resources/a14-pomodoro.ico",
-      "bytes": 27059,
-      "sha256": "95cc0de8eb25f8bc138b2e9c67790041e106bd0bb2f032ac2779ff5c4c4b9eb4"
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro-256.png",
+      "bytes": 18188,
+      "sha256": "a6efabf54270c454f0665568fa8f31677a58a40866156dbc5e78f14a54e1df13"
+    },
+    {
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro-32.png",
+      "bytes": 1474,
+      "sha256": "42636731f080d13f3ef379b5e4732dd160630debd00b4ca5fb97b1b3ae024bd6"
+    },
+    {
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro-48.png",
+      "bytes": 2450,
+      "sha256": "2d3709ea61f9481407dabe7be370ea8fcfa09325c07dc074bd7e6a146cc1f88e"
+    },
+    {
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro-64.png",
+      "bytes": 3246,
+      "sha256": "48847ee28f63178f22a2ac435e26cc191076f58d90a86a0010632a5d24a4993d"
+    },
+    {
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro.ico",
+      "bytes": 34628,
+      "sha256": "82424a60dbfde2c17720c9c09d8b834d799b27f5f6ef68fb8551ec037476eb27"
+    },
+    {
+      "file": "resources/icons/pomodoro/carbon-pro/pomodoro.svg",
+      "bytes": 1156,
+      "sha256": "2b107c89f0ab6d80a25ee6c7a05b4aede1df7cacf2eb05465546dcb9af12cdbc"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro-1024.png",
+      "bytes": 270876,
+      "sha256": "c69fe8bb6637bcfceb22ef6dee7588733a47b16066e915e01b944cba2ee47ab2"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro-128.png",
+      "bytes": 7437,
+      "sha256": "7accc46aa2c84c3d6417e54b2e5ef64c37008ca5d80328343b7bb844b96b640f"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro-16.png",
+      "bytes": 657,
+      "sha256": "46f55e53547f0be023d9f207a12c6d1fc0bca8af341be84021b90c2d1f232fa0"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro-24.png",
+      "bytes": 1018,
+      "sha256": "8851ebd8e826d4dfd53a4776544dae8090364d03f9b663629bc761e3997efce8"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro-256.png",
+      "bytes": 18374,
+      "sha256": "59f49fd43361a5dd9f0ccf8cb25b6b2a677f4fb87316cd8bff48efd988a3e201"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro-32.png",
+      "bytes": 1476,
+      "sha256": "5b48eab7c257fcdb8c1ca1e22e61f8b64942e50f020fa4611e3ad890816f106e"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro-48.png",
+      "bytes": 2381,
+      "sha256": "9e6d192de737192a7e8256e38056f55780a58b4a93a8245cd09d91917b82fdb9"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro-64.png",
+      "bytes": 3177,
+      "sha256": "fafd738e0c9c3c77f6bee051daddf3e852239308d969b302e41349143088e217"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro.ico",
+      "bytes": 34638,
+      "sha256": "010ca842619d66ccb089c68ec5faf0ff86f67866cf19fb087f446d22c6bcd122"
+    },
+    {
+      "file": "resources/icons/pomodoro/cobalt-electric/pomodoro.svg",
+      "bytes": 1156,
+      "sha256": "0333d32f9b1331fc3e0686df8649e1fdd9ad63e235af025741e1ac6b253052ef"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro-1024.png",
+      "bytes": 202091,
+      "sha256": "f18c02f208125f0cb9347b861135ee89d92ee8219642c7cf828eb6bdbad61117"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro-128.png",
+      "bytes": 7032,
+      "sha256": "e1d3dc8d2185e0b69172d7635efa2995599bcae13148e1c117ad4533f4dd8bb5"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro-16.png",
+      "bytes": 637,
+      "sha256": "e1c8e8df8b24c3ca92a68ab56d5b8f5f8dcee5545d580b82776913ed0421a819"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro-24.png",
+      "bytes": 1023,
+      "sha256": "e5a47f08ca98d63fc89e5c95219d3f73e38fb4796611a57b58af7cff29b92412"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro-256.png",
+      "bytes": 17329,
+      "sha256": "08a7d40facf60acc7440ffdb2ae89a4af74e62ac0688d0c1a941978cc10fd915"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro-32.png",
+      "bytes": 1391,
+      "sha256": "9f03bcc22f648d5067c666d96359a4226c00873b6e23bb6bf176de56925484bb"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro-48.png",
+      "bytes": 2285,
+      "sha256": "69b1f4feb00dba2ee28562c91067b16fbb1bcf80f250d822d17756ad991c05cc"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro-64.png",
+      "bytes": 2923,
+      "sha256": "f2a63aaceb4ea58eeb66a735f7c10390ea4a72f13f805c41686e946b63f50218"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro.ico",
+      "bytes": 32738,
+      "sha256": "9efac4529554891994373be94b07bd7aab88bc2f526a48a0aa81096a1b3f48f5"
+    },
+    {
+      "file": "resources/icons/pomodoro/emerald-terminal/pomodoro.svg",
+      "bytes": 1156,
+      "sha256": "23ebae49327e7acc5e74f3dd61340c43765662a79c56becd142d67f83808afc1"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro-1024.png",
+      "bytes": 210861,
+      "sha256": "49a5f6f71a260017a34d0251184efbf245321b8b1c09b2d2743412331711e173"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro-128.png",
+      "bytes": 7326,
+      "sha256": "2d4defb1803d280e87bf17ee9a55fdde7c6d4d12e381d23d1f3dc14134796e3a"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro-16.png",
+      "bytes": 654,
+      "sha256": "bc65d57820893d464a20dcb93816e1914b0a5def5622ec322c042bcb3086afe1"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro-24.png",
+      "bytes": 1045,
+      "sha256": "dc1edce7d525f3734622125a5ed0af5c2528685262a9dc797fc73b8f2b4ae1eb"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro-256.png",
+      "bytes": 17763,
+      "sha256": "da68650c8b7a904290f65483fa5c45b6e78906c166a7960a73b69ad814e8b548"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro-32.png",
+      "bytes": 1484,
+      "sha256": "74dcec699d3180d43e262a04f64b4c62082a086326eddd5559d0041ce85968b9"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro-48.png",
+      "bytes": 2436,
+      "sha256": "35d10c9e05f8e2892dd49e20c2d491df4233df1729c7da1bb562fd4177f04fd3"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro-64.png",
+      "bytes": 3191,
+      "sha256": "bde8e67e000ada6c9da9adb37e837b31186ab381bab7ebcd4a245857da9c783c"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro.ico",
+      "bytes": 34017,
+      "sha256": "eda8c8be917a2123bb0f3459ff090d3a3d380178725ce71cb6ebcf19013906ff"
+    },
+    {
+      "file": "resources/icons/pomodoro/midnight-indigo/pomodoro.svg",
+      "bytes": 1156,
+      "sha256": "21f13d9f31073aa2fb30fa37d32d6b3c91451bcc717f5647e77eea7415743782"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro-1024.png",
+      "bytes": 200524,
+      "sha256": "9dc86270933c7b78283815be603901bb9aa40ec95dfc173d1114fb3f26742c40"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro-128.png",
+      "bytes": 6886,
+      "sha256": "40ff99f5b6dcc25c028d1c5ef79e596d1c26e773d0f22f1c3f09d5b2851f5878"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro-16.png",
+      "bytes": 630,
+      "sha256": "0c3d2123164b782cb843c54bda6558ea6d7259864c7cf284afab3bca3a7311dc"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro-24.png",
+      "bytes": 1031,
+      "sha256": "6e85dbace14a9b015a348802aef52c8635af55bc75d2d729a3918910dcc1de23"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro-256.png",
+      "bytes": 16897,
+      "sha256": "d73ca74265ebf944a21340efbc471946fb2341dc5db54a4f3ebd1e7223d1734f"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro-32.png",
+      "bytes": 1368,
+      "sha256": "82ff563ea32366f3f5a9b05c2346ce46182cb587043abaa32d01ad9c1cab6193"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro-48.png",
+      "bytes": 2343,
+      "sha256": "bbe2c8f774f949f123406d8d62082d5cb36578ac3cb6bbdd2ee4634685ab96ef"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro-64.png",
+      "bytes": 2996,
+      "sha256": "2d6bca97e0b3e19c1af425f675cbeb0028002f51db803710e805b51403884eeb"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro.ico",
+      "bytes": 32269,
+      "sha256": "3086e7c208ef458f935cec0f6a1c5d4de00a7f6d6b3bd7d9449dac8d6b24d03e"
+    },
+    {
+      "file": "resources/icons/pomodoro/obsidian-cyan/pomodoro.svg",
+      "bytes": 1156,
+      "sha256": "5e91405e930fdae218d590d179339c38a8453ad8cf7812100ffa8446e054d33d"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro-1024.png",
+      "bytes": 205703,
+      "sha256": "0895b50de00f8c17534a9ed6b7d210e2e240049d9fadb012c8ab7d8616dcc677"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro-128.png",
+      "bytes": 7362,
+      "sha256": "066fa79f0124ba560a603a920c91f81cc09d3640d6a0463bbae74d9ee58b8669"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro-16.png",
+      "bytes": 649,
+      "sha256": "5304244ac3acd79a18f2ed9d60a357a56323f8594f552386804d395e6783d24c"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro-24.png",
+      "bytes": 1029,
+      "sha256": "c213aed45a0cd71337120709c2b1f6b87f4e9ecaa4ce796a1965ddd060f8a0c4"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro-256.png",
+      "bytes": 18159,
+      "sha256": "f253030119b3b6f19866535bcc4d2a2f1c0ca6e7340ff6cfce24ccaf83a7d8d9"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro-32.png",
+      "bytes": 1460,
+      "sha256": "efc6cb7641177a98c4c53efeb04755439e18c95760429067d7ff0cbf0c31e1a0"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro-48.png",
+      "bytes": 2471,
+      "sha256": "9636f76ea6a6d7248fc89271aa6b1188d867b3591f87aa6b0e0e26c15afc57dd"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro-64.png",
+      "bytes": 3222,
+      "sha256": "4e7d9dd671a3f593398de197cc4184e82570d46c82deff8a5f966734b6c15792"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro.ico",
+      "bytes": 34470,
+      "sha256": "b79f4967fd8be48d0b5bb9ec891f59ff0d9fa29e04faa6079b37f8d0c057d07f"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-obsidian/pomodoro.svg",
+      "bytes": 1156,
+      "sha256": "6009d05a2b1ff89d653135c6819ed7ed710fa32c01f7e22241886c29f1aa268f"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro-1024.png",
+      "bytes": 206702,
+      "sha256": "64a9609220b7db3267cac698722e6fd04a2de3482b04a8bad1ae85f69a2db56c"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro-128.png",
+      "bytes": 7123,
+      "sha256": "a49ed1654765fc3e245cf33313d1eb98a4355399337d57a5477dab90619a6f62"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro-16.png",
+      "bytes": 652,
+      "sha256": "0b4194a110841e640940646086e33ee3f362d21afc460831aa3db08025d5f6a9"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro-24.png",
+      "bytes": 1055,
+      "sha256": "109234bcc3db9b6a4b93535fc21308e74eaf15dbf847bbf6e05bf493f834bcd7"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro-256.png",
+      "bytes": 17852,
+      "sha256": "6f74d74147046b56ae0021378362c31647f90acac55872c9d1749584bf8af8d4"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro-32.png",
+      "bytes": 1421,
+      "sha256": "e5581fb0210bfca93574fc663277bfcfd3bddd2d02534a59fd1236357ffcecce"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro-48.png",
+      "bytes": 2358,
+      "sha256": "ea1644309d92fe6a348896ce713cbf1746a0f984a6b6ff756b51a1e54c58b1a4"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro-64.png",
+      "bytes": 2965,
+      "sha256": "6076a422ed04c235a7ab5926b55225b56c09f8a3543db63fb2f0758325720d0e"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro.ico",
+      "bytes": 33544,
+      "sha256": "a39e17eccc28439df3ebcddd5c9cc26ab488014aba14a0bd940c02451628e130"
+    },
+    {
+      "file": "resources/icons/pomodoro/pure-white/pomodoro.svg",
+      "bytes": 1156,
+      "sha256": "3d356a3d403165d65154cb0902ba367e99d14dfb0e68041e0579d74c3bf4c2c9"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro-1024.png",
+      "bytes": 200704,
+      "sha256": "126ebb147bbd32cf06f40721a7f39590ea7eaa754bea16b979477e2a33405c78"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro-128.png",
+      "bytes": 7309,
+      "sha256": "4c32f26ac559598bb3d979d3d91e73b78680be1443dc3a51b91360b09e0df2de"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro-16.png",
+      "bytes": 647,
+      "sha256": "b22ff79001d36efc1419e4596127087a5ecfcf7e2a5f7a1a94f4219cb8279726"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro-24.png",
+      "bytes": 1020,
+      "sha256": "624ccd5872a36f01cb47800b046f1ff1868c2aefafe0a7b7102b8c16c4d73f19"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro-256.png",
+      "bytes": 18010,
+      "sha256": "81c5c022b44b3db585050c10b5c108d0a977059a8153c1f4159962f17547bc76"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro-32.png",
+      "bytes": 1429,
+      "sha256": "cb5371ff476c299b83c1086f2e13c9affdf6c113547ca482e1e92a0e2d882df4"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro-48.png",
+      "bytes": 2430,
+      "sha256": "c96f2f7d2ef0d6c6b7b5b3520c89a5a18c6dc28c59c89309b5096ee359474d5a"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro-64.png",
+      "bytes": 3162,
+      "sha256": "1abaa6fc9c9d44a97387a8207ba29952218c5417693cd8fa45b416524b0036db"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro.ico",
+      "bytes": 34125,
+      "sha256": "fb9d68a1fd0c0094c212de6dff306a7134346f4dea8ce516d75e4ce09a2a8ed5"
+    },
+    {
+      "file": "resources/icons/pomodoro/swiss-red/pomodoro.svg",
+      "bytes": 1156,
+      "sha256": "368b4928706907e1dacbb88fa44b0206b675e85d494345385b914d5f20584b85"
     },
     {
       "file": "resources/legal/EULA.rtf",
@@ -355,11 +579,6 @@
       "sha256": "43762764673d860ccd4c7c0261e9c16415b372e52a8c42472de47f62ff83ef29"
     },
     {
-      "file": "scripts/build-brand-assets.cjs",
-      "bytes": 3478,
-      "sha256": "dedd1bec0fbe4a5893da3301521f88af66f6e4ceed6d87a92ea5faaea1bedc18"
-    },
-    {
       "file": "scripts/build-foreground.cjs",
       "bytes": 2799,
       "sha256": "895c28df55f484348fbdfe62a9cbfdf2a3838a457c4e94e47269835c3067b0e9"
@@ -371,8 +590,13 @@
     },
     {
       "file": "scripts/build-windows-icon.ps1",
-      "bytes": 1917,
-      "sha256": "21c32caf64a73727e4959d44769b70e013397fea9bbdff616cbf55fcb8f6d72a"
+      "bytes": 1961,
+      "sha256": "1f0f9dcc16e764b185e3cc84c09bfd72def61369eab860118afe95860f3a0dc9"
+    },
+    {
+      "file": "scripts/capture-brand-showcase.cjs",
+      "bytes": 3594,
+      "sha256": "56a054964d48b171ff608929974eaf0b5bd69ab5545d26e7546ae8a82bc89a14"
     },
     {
       "file": "scripts/capture-focusrecall-workflow.cjs",
@@ -410,24 +634,34 @@
       "sha256": "1ad2c618f1e094feec077a0dd43e0805facf5d702acf82c80d182c1ebe9348d7"
     },
     {
+      "file": "scripts/create-approved-usability-preview.cjs",
+      "bytes": 3420,
+      "sha256": "0a677248706eaa42085978437e1098c51437e10758a2fcfd78fd3493a954b361"
+    },
+    {
+      "file": "scripts/create-daily-goal-preview.cjs",
+      "bytes": 3863,
+      "sha256": "13ac93fe8c7c0546062d8e15d5b66f2bfbfe77f3df00df34ec290b90982e18af"
+    },
+    {
       "file": "scripts/create-learning-logo-gallery.cjs",
       "bytes": 12173,
       "sha256": "8972f26abaa224f58633449715fd9cf12a93a492ca1c81bf1259395e350b7bee"
     },
     {
-      "file": "scripts/export-a14-brand.cjs",
-      "bytes": 993,
-      "sha256": "9264c23217786642ea162431afea49a1a64b9a2250683025777ebfb9bedd0f2e"
+      "file": "scripts/create-usability-preview.cjs",
+      "bytes": 12409,
+      "sha256": "75fa40dd9a015faccc1ff9e7e0ba6b8bdb3685868680cc8ab3e7032b0cea1a06"
+    },
+    {
+      "file": "scripts/finish-a14-branding.cjs",
+      "bytes": 5135,
+      "sha256": "7cddb7aff4b8e9d5da9968c53e59a71c61944b7f3703af2ebe3c47f396535f04"
     },
     {
       "file": "scripts/fixtures/foreground-window.cc",
       "bytes": 1444,
       "sha256": "9e3851ff6d541aad7289406473c0ffda140371bc1e28f393ad8fcf005bda671f"
-    },
-    {
-      "file": "scripts/focusrecall-receipt.cjs",
-      "bytes": 931,
-      "sha256": "7b12d86847e364d558c380643392c3c2df44fc279db7a381365d171db0bd4307"
     },
     {
       "file": "scripts/generate-ipc-schema.cjs",
@@ -710,14 +944,14 @@
       "sha256": "877b37d77a8ae5379bdc9a6727024a993f200494e961447510f47e86234dd904"
     },
     {
+      "file": "scripts/plan-obsolete-build-cleanup.cjs",
+      "bytes": 3778,
+      "sha256": "ce674ad29e42e331d4aecf69f5ffdc8d38f825f521665980d08f7b3a5e8aa1cf"
+    },
+    {
       "file": "scripts/prepare-dependency-sources.cjs",
       "bytes": 1996,
       "sha256": "18b58b6f5e3aea229b41f16f485feb0d803d202330109d7ddb4ea63806048b8b"
-    },
-    {
-      "file": "scripts/prepare-focusrecall-pages.cjs",
-      "bytes": 12770,
-      "sha256": "d944a5ec90e5bb8a13a8b0e0739ce964fa74d2776663ba7100889f8c38116e59"
     },
     {
       "file": "scripts/prepare-friend-test-package.cjs",
@@ -746,8 +980,8 @@
     },
     {
       "file": "scripts/publication.mjs",
-      "bytes": 5910,
-      "sha256": "c8dd2489cede4e63e177233b90eb38d29306f8dbc74684793e789e34651b6fc3"
+      "bytes": 5328,
+      "sha256": "45fe236b33a0a6b3dc6835cbfe81dad00e79f1bbbc559d879b9457d2e0702386"
     },
     {
       "file": "scripts/qa-stats-navigation.cjs",
@@ -780,19 +1014,29 @@
       "sha256": "c0a7d245e1ccdcab7ffdf8412bf370edd980e6d0252813fdf04cfac812410e98"
     },
     {
-      "file": "scripts/render-brand-icons.cjs",
-      "bytes": 1487,
-      "sha256": "fab1f7db9984013f555f9e0737f6f80a027ce514361ede043be66785ddc1741e"
+      "file": "scripts/remove-obsolete-builds-20261101.ps1",
+      "bytes": 4134,
+      "sha256": "716b48ceee0a96673b872d05c269375e314698f176f53b520c123f9b8065a25a"
     },
     {
-      "file": "scripts/render-focusrecall-banners.cjs",
-      "bytes": 959,
-      "sha256": "59c1888a95675e40a3641fd12805ba916dbb63131245bd21e2eae0a1ea5d3893"
+      "file": "scripts/render-approved-usability-preview.cjs",
+      "bytes": 1028,
+      "sha256": "ff15dd0553c76fa411f86423f72c0407e38fca419b21c6393a6bb2881a532fc0"
+    },
+    {
+      "file": "scripts/render-usability-preview.cjs",
+      "bytes": 1695,
+      "sha256": "6005c871cae206ec2f04b8098a52450f4f60771e8a76f22386526bb59c625ee3"
     },
     {
       "file": "scripts/review-history.cjs",
       "bytes": 1472,
       "sha256": "00a142f1a26fb4316c24a1282f486d7007c6533b1ab69274f810cfb6159706e5"
+    },
+    {
+      "file": "scripts/review-usability.cjs",
+      "bytes": 5586,
+      "sha256": "e761e269e9731fd5084ecbccb5019eaf4ee4a3db692b73393c3e825b794b74d6"
     },
     {
       "file": "scripts/run-brand-captures.cjs",
@@ -830,11 +1074,6 @@
       "sha256": "05bcbd417f8b09f15b4751b8c0ba5a455717b37d683827703247a20a25e487b6"
     },
     {
-      "file": "scripts/trace-approved-logo.py",
-      "bytes": 3979,
-      "sha256": "679eb8396c65d6448ceb08d7a94b1fe318196491374de79056b5147dc1bcf2b8"
-    },
-    {
       "file": "scripts/verify-accessibility-artifacts.cjs",
       "bytes": 3702,
       "sha256": "7bf8033c1d9522dca170affe65c2c064d852c04049bec63ccce834ed0ee026cb"
@@ -870,6 +1109,11 @@
       "sha256": "885d04a8bb2c39e4f40cbc120033a3935d5c46e5b9318883f009db431fa79a1a"
     },
     {
+      "file": "scripts/verify-approved-usability.cjs",
+      "bytes": 4425,
+      "sha256": "0206b11a3f878c9d0bed5691ae61032e16a35fb3795cfdb9732581c6030442f7"
+    },
+    {
       "file": "scripts/verify-artifact.cjs",
       "bytes": 2019,
       "sha256": "466e05758fb17a728cd331dfc45578f30b247ba9f3e810a8724451b08d246d96"
@@ -880,11 +1124,6 @@
       "sha256": "605ad8a9d03c641800a2e01b6571a8d25c74adb80ace5971f211d03dce8e5d27"
     },
     {
-      "file": "scripts/verify-brand-assets.cjs",
-      "bytes": 2156,
-      "sha256": "7fbf9699d598ea8ba5002e421d6cf8bc64ee7b633d85814157fc275475b7db43"
-    },
-    {
       "file": "scripts/verify-brand-upgrade.cjs",
       "bytes": 10385,
       "sha256": "e4d6722d3bfdffa90868a95c59b507ba053a7f04778c19a7775f38b67dc3002e"
@@ -893,6 +1132,11 @@
       "file": "scripts/verify-concise-ui.cjs",
       "bytes": 7221,
       "sha256": "8917e00ea132d1e0d85fcc569898c8599ed4bf272e441de3e82f9a00257f1909"
+    },
+    {
+      "file": "scripts/verify-daily-goal.cjs",
+      "bytes": 6270,
+      "sha256": "133a27daaf97d86219bb6afb006f2f876a0e7ffbc6ca300195fc2b769db74a92"
     },
     {
       "file": "scripts/verify-final-stats-artifacts.cjs",
@@ -1105,6 +1349,11 @@
       "sha256": "428492149673848b140620c87b99caa7a2356270300b53c14d5481e39b1e14f7"
     },
     {
+      "file": "scripts/verify-square-calendar.cjs",
+      "bytes": 2895,
+      "sha256": "a7e5507b739361db0ee1264147bc6fef78b16434df0736a2e5623476d03c41da"
+    },
+    {
       "file": "scripts/verify-stage1-runtime.cjs",
       "bytes": 9776,
       "sha256": "ffd82e66079aebfa0ba4f2d9ac14ef6bbc9a0c87e4e775c12d1f87cff956a920"
@@ -1231,8 +1480,8 @@
     },
     {
       "file": "scripts/verify-windows-icon.ps1",
-      "bytes": 1954,
-      "sha256": "2489b78f6e5fb9194341c273bb1ce88195637d7f5ede36c2fcc24765b79d9acb"
+      "bytes": 1998,
+      "sha256": "0c7745fd8dc3f1425a64133cedb794b18bc7b5d99e1e98982a1d5e0044a6576a"
     },
     {
       "file": "scripts/windows-install-check.ps1",
@@ -1282,12 +1531,12 @@
     {
       "file": "src/core/appearance.test.ts",
       "bytes": 11344,
-      "sha256": "b3b393490bfb4de5479916ef1e12d3e346695aacb82b2cd90bde69df34d64053"
+      "sha256": "b912d27c5b6c02b8f83fdaa06e9f57e25edec75971a673bcee43e4ed4c8b2b3b"
     },
     {
       "file": "src/core/appearance.ts",
-      "bytes": 22834,
-      "sha256": "9e397ab16ec1092d1d37e447ec21af86c8dfcdd7b73703f17e1eed7943435d59"
+      "bytes": 23165,
+      "sha256": "694602944c0a5f8570c9727868786273423439baa440d590490bfafbe138c55a"
     },
     {
       "file": "src/core/blocks.test.ts",
@@ -1298,6 +1547,11 @@
       "file": "src/core/blocks.ts",
       "bytes": 5248,
       "sha256": "1796522fbca730ed8fb8d69a51d40390ae7523a45a0f3af3b921fa988bc972a5"
+    },
+    {
+      "file": "src/core/brand.ts",
+      "bytes": 1397,
+      "sha256": "0d530d7566fe929dbbcfe70b86a61fd297d7ec931538597bc5b5c897e80507e9"
     },
     {
       "file": "src/core/captures.test.ts",
@@ -1986,13 +2240,13 @@
     },
     {
       "file": "src/core/themeSeeds.ts",
-      "bytes": 14743,
-      "sha256": "7db6e019b10bf6b2ca9382c369b71498c8d46048992027051fdf1fc2beb0f00c"
+      "bytes": 14764,
+      "sha256": "53d0b51b007f7e298421b096f6aaac7d621a25163d05c550ee2e187c74f319dd"
     },
     {
       "file": "src/core/themes.ts",
-      "bytes": 26412,
-      "sha256": "50c26dc09448870acae4813633b5d7132d10841f7943fce9cb6ac9dcaeefe455"
+      "bytes": 26626,
+      "sha256": "eaad6aa522bbcef667f39e51c313537cefaf8b4f6b44e0ae2868b94a9dbf9780"
     },
     {
       "file": "src/core/timeinput.test.ts",
@@ -2055,9 +2309,14 @@
       "sha256": "1788963503a97a4d7eeb0d78c85875bac7d35e1aefdba9bea7a42a53e494e16e"
     },
     {
+      "file": "src/main/brand.ts",
+      "bytes": 340,
+      "sha256": "ba477b756098272cfa8267029d270cc1c95860b758da6b68e497621d6652a890"
+    },
+    {
       "file": "src/main/capture.ts",
-      "bytes": 4068,
-      "sha256": "ca77f484aa014c982239b5f8148735e880a8fbb91f8840ec2e1e8e648d534f9c"
+      "bytes": 4299,
+      "sha256": "8ad67c63fde9db57afb7879c47f11d293d043fe3067bb30a2fbf28c3f24f0894"
     },
     {
       "file": "src/main/coachSync.ts",
@@ -2141,8 +2400,8 @@
     },
     {
       "file": "src/main/index.ts",
-      "bytes": 20214,
-      "sha256": "6666e3780d9bf3b779d51b83437c38cd59ec60297d85b012f5a7b73fffde7e50"
+      "bytes": 20685,
+      "sha256": "1b0b4195740bab82600e45b24dc74463b5a64bf5ab7652a51920fbf964aad1ff"
     },
     {
       "file": "src/main/ipc.ts",
@@ -2171,13 +2430,13 @@
     },
     {
       "file": "src/main/panel.ts",
-      "bytes": 9849,
-      "sha256": "1fe401471e75d544122344a7bd39a3e52c3605c1fc414f9b4c3d62281c468ce8"
+      "bytes": 10165,
+      "sha256": "83ab916dacafff2b5422e8c238b8c0ea9639977291adfb14ede81cae3e21f490"
     },
     {
       "file": "src/main/reasons.ts",
-      "bytes": 3930,
-      "sha256": "cb7e59f0b3268813c130bf0b7daff9bfa9ae1aabc2979f34e5c45f0347820eb3"
+      "bytes": 4161,
+      "sha256": "44510f05bdca5c6568d6fd911cdf85d83d7a32b5826c693798de55676a6453da"
     },
     {
       "file": "src/main/reportImage.ts",
@@ -2266,13 +2525,13 @@
     },
     {
       "file": "src/main/tray.ts",
-      "bytes": 6065,
-      "sha256": "6d6cc363d6ad578ad23e104b6ff612113e446aa15eb78c765b9c6f718cf8c643"
+      "bytes": 6560,
+      "sha256": "9286bef0df28774eef5e05746a47c103def4568aa2407df56bef9312c0719779"
     },
     {
       "file": "src/main/windows.ts",
-      "bytes": 5837,
-      "sha256": "84f1bee5710f5272a1f150a515f94390669d95b7358023ef700ba79f72ad2ad6"
+      "bytes": 6115,
+      "sha256": "a475e11b667f77d6f73531af27cbcdbe2750d910b9bfbd4de5ed60e45eaf221a"
     },
     {
       "file": "src/preload/index.d.ts",
@@ -2291,8 +2550,8 @@
     },
     {
       "file": "src/renderer/src/App.tsx",
-      "bytes": 15172,
-      "sha256": "8fedad844e2197daec0afdea55e679a7a70cc6d665fff5bcbb60a4a9600a273f"
+      "bytes": 14915,
+      "sha256": "50f754672e3e9ac875ac41c3df95a8b0d498085ff7d4225fa858a9769d689d33"
     },
     {
       "file": "src/renderer/src/assets/chime.wav",
@@ -2301,8 +2560,8 @@
     },
     {
       "file": "src/renderer/src/components/AboutA14Pomodoro.tsx",
-      "bytes": 3603,
-      "sha256": "454dfc9237b85726b6ada6e3126f1b6c5d02741b1bc441d255e917151f90e448"
+      "bytes": 3553,
+      "sha256": "8335fbd4c5b53b10dbd8dcc3984cf9ca98ea842ef985fadfe662562d64cc617d"
     },
     {
       "file": "src/renderer/src/components/AdviceCard.tsx",
@@ -2320,6 +2579,11 @@
       "sha256": "0fb63624bc0ad991c950570a793fae230232efa961045deaf655f09f088a078d"
     },
     {
+      "file": "src/renderer/src/components/AppBrandMark.tsx",
+      "bytes": 1539,
+      "sha256": "66dc2a24f48027ef8c2c01ca355a2472d6224d86591514057a16092bf3c823c5"
+    },
+    {
       "file": "src/renderer/src/components/AppVersion.tsx",
       "bytes": 542,
       "sha256": "6a88ddd73a32b05068a22306f13488f5b5cbba2e1d1034695e60ec7190039786"
@@ -2331,8 +2595,8 @@
     },
     {
       "file": "src/renderer/src/components/AppearanceSettings.tsx",
-      "bytes": 22355,
-      "sha256": "e9a635d0e117c3efe49b0359295baba334bc6951f6a911d71f1dc35c72518c71"
+      "bytes": 23879,
+      "sha256": "887457d802427c7c47686041404f9b98af7c85db400add4163ba1625705db8b4"
     },
     {
       "file": "src/renderer/src/components/BackupSettings.tsx",
@@ -2571,8 +2835,8 @@
     },
     {
       "file": "src/renderer/src/components/WindowFrame.tsx",
-      "bytes": 761,
-      "sha256": "027093917015a321c36f5245e2f0642d40737379de26135da52637bfc6190d0f"
+      "bytes": 709,
+      "sha256": "d1aa155b2b30389cf6f5022dfaa3cbe79945dfc8ea766c150ed08cbce74051f5"
     },
     {
       "file": "src/renderer/src/components/WorkflowRecovery.tsx",
@@ -2876,8 +3140,8 @@
     },
     {
       "file": "src/renderer/src/styles/index.css",
-      "bytes": 33325,
-      "sha256": "329c907660c98a10dace1e54cf8db7e53cbd282015cda8a53e68203283fac4e6"
+      "bytes": 32234,
+      "sha256": "6c2a8253ee4860b82f7b59379bddb41773583309ac03c8f0ceb65b6d2f7090a4"
     },
     {
       "file": "src/renderer/src/tabs/DistractionSettings.tsx",
@@ -2911,8 +3175,8 @@
     },
     {
       "file": "src/renderer/src/tabs/Settings.tsx",
-      "bytes": 42201,
-      "sha256": "0161812149d40caff5ad7b2f127e0e53677161729b750b199b950bda903b9fdb"
+      "bytes": 42392,
+      "sha256": "82ae6745c983942d81bda4a07e9d6a11d5a3590214a4082d6a847328dc1e8303"
     },
     {
       "file": "src/renderer/src/tabs/Stats.tsx",
@@ -3196,13 +3460,13 @@
     },
     {
       "file": "src/test/themeIntegration.test.ts",
-      "bytes": 4788,
-      "sha256": "190c0242ee7b2586d8508a2317a3d1162ffe0ba6760cb7b9570f58edc5a78760"
+      "bytes": 4758,
+      "sha256": "bb5e4ef9153bb1be54c290463a0d9a0afd0dcade35c2bb89dba98cf75b82a9b0"
     },
     {
       "file": "src/test/themes.test.ts",
-      "bytes": 8429,
-      "sha256": "ccb481befd6138fb41b15eeb52cb5cbe5bfc7a8c75646eb049913af8dc76fc21"
+      "bytes": 9159,
+      "sha256": "ded9a187c9e465e583bf773661c25fae716b68d9dfe17202f14aae79d33bc442"
     },
     {
       "file": "src/test/timingIntegrity.test.ts",

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <clipPath id="tileClip"><rect x="0" y="0" width="1024" height="1024" rx="200"/></clipPath>
+  <linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1746EC"/>
+    <stop offset="1" stop-color="#1032B5"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#tileClip)">
+  <rect x="0" y="0" width="1024" height="1024" rx="200" fill="url(#tbg)"/>
+  <g transform="translate(512 512) scale(1.4124) translate(-512.0 -486.0)">
+  
+  <rect x="520" y="196" width="84" height="40" rx="18" fill="#67E8F9"/>
+  <rect x="546" y="232" width="32" height="36" fill="#67E8F9"/>
+  <path d="M262 276 H554 C674 276 762 354 762 464 C762 574 674 652 554 652 H396 V776 H262 Z M396 376 V552 H548 C600 552 634 516 634 464 C634 412 600 376 548 376 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+  <circle cx="562" cy="464" r="142" fill="#67E8F9"/>
+  <circle cx="562" cy="464" r="92" fill="#12151C"/>
+  <path d="M562 464 L562 372 A92 92 0 0 1 654 464 Z" fill="#FFFFFF"/>
+  <circle cx="562" cy="464" r="22" fill="#67E8F9"/>
+
+  </g>
+</g>
+</svg>

@@ -148,9 +148,9 @@ describe('theme system and beta.27 migration', () => {
   it('starts fresh profiles on the T3 monochrome pair, following Windows', () => {
     const a = normalizeAppearance(null)
     expect([a.mode, a.lightTheme, a.darkTheme, a.navTone]).toEqual(['system', 't3-light', 't3-dark', 'theme'])
-    expect(toCssVars(a, false)['--fr-bg-canvas']).toBe('#FAFAFA')
+    expect(toCssVars(a, false)['--fr-bg-canvas']).toBe('#F4F5F7')
     expect(toCssVars(a, true)['--fr-bg-canvas']).toBe(themeTokensFor(a, 'dark')['bg.canvas'])
-    expect(toCssVars(a, false)['--tf-focus']).toBe('#181818')
+    expect(toCssVars(a, false)['--tf-focus']).toBe('#F43F5E')
   })
   it('moves the beta.27 default (paper-auto) to the approved default pair without overrides', () => {
     const a = normalizeAppearance({ colourId: 'paper-auto', accentId: 'palette', mode: 'system', sidebarStyle: 'journal' })

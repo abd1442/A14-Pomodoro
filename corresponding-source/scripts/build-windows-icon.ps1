@@ -1,5 +1,5 @@
 # Format export only: downsample the approved PNG, preserving its corner alpha.
-param([string]$Source='resources/a14-pomodoro-icon.png',[string]$Output='resources/a14-pomodoro.ico')
+param([string]$Source='resources/icons/pomodoro/carbon-pro/pomodoro-1024.png',[string]$Output='resources/icons/pomodoro/carbon-pro/pomodoro.ico')
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $sourceFile=(Resolve-Path -LiteralPath $Source).Path

@@ -1,140 +1,86 @@
-{
-  "productName": "A14 Pomodoro",
-  "status": "unreleased-development",
-  "date": "2026-10-30",
-  "applicationVersion": "0.1.5-beta.2",
-  "source": "corresponding-source at commit 94d09e5a72aa8d1c9859d02ca0c3c98098f361a5 (A14 Pomodoro branding update), built with electron-vite and run unpackaged with Electron 44.7.2",
-  "platform": "Linux x64 under Xvfb, device scale factor 2. The Windows interface fonts are not available there; fontconfig maps Segoe UI to Selawik, the open-source Segoe UI fallback published by Microsoft. Windows rendering may differ slightly.",
-  "data": "Isolated fictional profile in a disposable directory. History comes from the application's own demo-data generator (Settings, Open demo data), copied into an ordinary profile; three subject names were changed to generic ones. The Building Physics sessions, recall notes, follow-up, log answers, rest and backup were performed live through the interface during capture. No personal records were used.",
-  "method": "Playwright drove the real windows and took viewport or element captures. Pixels inside application windows are unedited. The README images in assets/readme are built from these files by assets/readme/build_images.py, which only crops, scales, rounds corners and places captures on a backdrop. The hero image places a floating-panel capture beside a Home capture taken a few minutes earlier.",
-  "notReleased": "These screens show current development source. The published FocusRecall Beta 1 and Beta 2 binaries keep their original branding.",
-  "fictionalOnly": true,
-  "images": [
-    {
-      "file": "backup-done.png",
-      "description": "Settings, Data section after Back Up Data created and verified a backup in the fictional profile",
-      "width": 2144,
-      "height": 1044,
-      "sha256": "73f7fa86e8b8fca0e7aa562011624005cbc301ba00eb5a8227eb1489b34bd51c"
-    },
-    {
-      "file": "history-review.png",
-      "description": "History, To review list",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "bd533407c3bd633408057c9100e93a51f4647fd1572a6991eaf79006afe7815d"
-    },
-    {
-      "file": "history.png",
-      "description": "History, last 30 days, grouped by day",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "62e3ad891c1738c851cd6e99ed90d879a93ca1bff164198e396ad67cba80d5db"
-    },
-    {
-      "file": "home-dark.png",
-      "description": "The same Home state in the dark theme (Ink Dim)",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "279cfb97ce877ab2df2bfce1f40f11b0d35e0440ad95613b0c31e6e5b60faead"
-    },
-    {
-      "file": "home.png",
-      "description": "Full Mode Home, light theme (Ivory & Ink), Building Physics selected with a 25-minute Flow target and a session goal; daily study goal of 3 hours with the day's recorded focus",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "b6e76664ce5ef51f6ccb4c3dd77a268de237d71cc8ddf521fbf63d14978aaff8"
-    },
-    {
-      "file": "learn.png",
-      "description": "Learn, Today",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "0b9f12760f390fb8031f8600dc94f7503af679509fbeca18e8f783b3ed28bba6"
-    },
-    {
-      "file": "log-narrow.png",
-      "description": "Session log after the same session (960 px wide window)",
-      "width": 1920,
-      "height": 3000,
-      "sha256": "02e1f8dc4f0122af0156468098bc15afcaa905ee96bf2bf67cc58395a383949e"
-    },
-    {
-      "file": "panel-circular-dark.png",
-      "description": "Floating panel, circular style, dark theme, same session",
-      "width": 468,
-      "height": 568,
-      "sha256": "0917dd6356df5c032287e75b632648c4b4385de466e3cc7e5928ee48fa70663a"
-    },
-    {
-      "file": "panel-circular.png",
-      "description": "Floating panel, circular style, same session after switching the panel style",
-      "width": 468,
-      "height": 568,
-      "sha256": "28d1a3a9b5ab113d84a783cf2b1de3e409427bdb2148a5021119e375c028edd6"
-    },
-    {
-      "file": "panel-digital.png",
-      "description": "Floating panel, digital style, about two minutes into a real Flow session",
-      "width": 562,
-      "height": 294,
-      "sha256": "6810dc15ca94ef072648aeb4d7f9ac68066b4edd0634baff3d34bc2c343f044a"
-    },
-    {
-      "file": "panel-rest.png",
-      "description": "Floating panel during a real five-minute rest",
-      "width": 468,
-      "height": 568,
-      "sha256": "a2e2fc746580dfe7f38323a2b3b955db4769dc422f9e4f26ec066c6fbd680f4d"
-    },
-    {
-      "file": "privacy.png",
-      "description": "Settings, Automatic tracking section (off)",
-      "width": 2144,
-      "height": 1204,
-      "sha256": "af9e87a656934b66a766dc2b9a611ad8c8184aeb7d8926f6dc5500816909ae5f"
-    },
-    {
-      "file": "quick.png",
-      "description": "Quick Mode launcher with Building Physics ready",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "3961ae9ba0ace8cd317aad8107c86020ad2432fc49f93e02108b8d230980790d"
-    },
-    {
-      "file": "recall-narrow.png",
-      "description": "Recall after a real session (960 px wide window): typed recall notes, rating and a follow-up marked for review",
-      "width": 1920,
-      "height": 3000,
-      "sha256": "309add4d428be92d8ffd81691319fc407909deb9d9db376eb6e4a76a4ec9fe60"
-    },
-    {
-      "file": "rest.png",
-      "description": "Main window rest countdown, about 17 seconds into a five-minute rest",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "1aaf4013835a2e4098a6ffafee8fa573017650c95de15ae7e77a4cdc52beb439"
-    },
-    {
-      "file": "stats-tall.png",
-      "description": "Stats, Your insights with study patterns (1440 x 1900 window)",
-      "width": 2880,
-      "height": 3800,
-      "sha256": "31711f9feb0a76cb26f8a0911e7fbde474504505570d6c68bae05af828d84ac7"
-    },
-    {
-      "file": "theme-gallery-darkslot.png",
-      "description": "Settings, Appearance, Theme with Dark selected and the 15 dark themes",
-      "width": 2144,
-      "height": 1422,
-      "sha256": "ac1d2373e0e13d508a13537aa94576f146e2abf7098600fb223674dc50f49527"
-    },
-    {
-      "file": "theme-gallery.png",
-      "description": "Settings, Appearance, Theme with Follow Windows selected and the light theme slot open",
-      "width": 2144,
-      "height": 1248,
-      "sha256": "d2cdff3790377656f04c0be31268acdbefbb11ee2bb11bd6abf3423b7d89c236"
-    }
-  ]
+﻿{
+    "productName":  "A14 Pomodoro",
+    "version":  "0.4.0",
+    "captured":  "2026-12-20",
+    "fictionalOnly":  true,
+    "themeDefaults":  [
+                          "t3-light Neutral Pro Light",
+                          "t3-dark Neutral Pro Dark"
+                      ],
+    "accent":  "#F43F5E",
+    "method":  "Off-screen Electron windows at x=-6000, skipTaskbar, focusable false, showInactive, backgroundThrottling false, CDP captures composed with the existing build_images.py pipeline",
+    "images":  [
+                   {
+                       "file":  "backup-done.png",
+                       "sha256":  "2a601cc5d37a569d787d3776bad4ec62079e4661b8045382fc10a8d695f37f92"
+                   },
+                   {
+                       "file":  "history-review.png",
+                       "sha256":  "af08e657954cd8f4e75dce32449477f43c0815257c73644a28abce6b78add6c3"
+                   },
+                   {
+                       "file":  "history.png",
+                       "sha256":  "f2519ad27d3641a28e8650d7afe547ace7bd863dc5def773ab4e655c259a68ea"
+                   },
+                   {
+                       "file":  "home-dark.png",
+                       "sha256":  "848cba55f34464cd83fc5b151f8352ea5cc45eb5db503f0d5f9c2eee464b0310"
+                   },
+                   {
+                       "file":  "home.png",
+                       "sha256":  "1f43cbc04e872ea463f49ecc1db97f82bddd4d8c1341b888c72a0a33f32914ba"
+                   },
+                   {
+                       "file":  "learn.png",
+                       "sha256":  "199f931699dbbd4090993df96ac8a32e140ade5ab6183f7732a317c59b7a9797"
+                   },
+                   {
+                       "file":  "log-narrow.png",
+                       "sha256":  "f75b21a6635275705568719562bbbc6eef1cfe14f3bc6f61f56566cabb07696b"
+                   },
+                   {
+                       "file":  "panel-circular-dark.png",
+                       "sha256":  "c5807dea6ac9644bb5e9109757e043c33e7a05f37713bce38ec280d7eb9d0df9"
+                   },
+                   {
+                       "file":  "panel-circular.png",
+                       "sha256":  "b13b8df1cf10a7d9c2068d88dd3f6da6986ba7dda477f584dbd2f094e6ae884d"
+                   },
+                   {
+                       "file":  "panel-digital.png",
+                       "sha256":  "5d2211bbe6e72bd920285f7aafbc721526c284f5910bf79cfeb8d5e4cb444064"
+                   },
+                   {
+                       "file":  "panel-rest.png",
+                       "sha256":  "b13b8df1cf10a7d9c2068d88dd3f6da6986ba7dda477f584dbd2f094e6ae884d"
+                   },
+                   {
+                       "file":  "privacy.png",
+                       "sha256":  "667492064b45148418bec2c51d18fd8cbc8e1490e4f5ee3079f965cdd15c5ae3"
+                   },
+                   {
+                       "file":  "quick.png",
+                       "sha256":  "18e1ee54d76c62bae16c73f0dc8245bbbd566a280460b1f45752d20246f1539d"
+                   },
+                   {
+                       "file":  "recall-narrow.png",
+                       "sha256":  "481b9f19d31d6bba87e3e20c1de4baee39b6150306539cc05fb857c712199897"
+                   },
+                   {
+                       "file":  "rest.png",
+                       "sha256":  "4cd052433f62e1a1664522b2240ee28ec11d31b3e4a18888e82084c6d2969e33"
+                   },
+                   {
+                       "file":  "stats-tall.png",
+                       "sha256":  "c8877271e73350c3d7a046520e17217de04ca0f9f08138f35eec6e5f6d6304ba"
+                   },
+                   {
+                       "file":  "theme-gallery-darkslot.png",
+                       "sha256":  "2df6da657c1f9120a48befa00decad1be5a95a46ef8a2b67318ea0b79eee6bb9"
+                   },
+                   {
+                       "file":  "theme-gallery.png",
+                       "sha256":  "c57c43f166c2bcd3e07696efa7de7c00286bac5023d74f3eb67f107ce183c2f0"
+                   }
+               ]
 }

@@ -1,48 +1,54 @@
-{
-  "productName": "A14 Pomodoro",
-  "status": "unreleased-development",
-  "date": "2026-10-30",
-  "fictionalOnly": true,
-  "images": [
-    {
-      "file": "home-light.png",
-      "sha256": "e6720268fc0d8b30e12d36eae7adbf647ea1da71714f3730b763d94167859674"
-    },
-    {
-      "file": "home-dark.png",
-      "sha256": "bbf081df6664e2131b49c2f901584fdb0de2f6938067be25c7c7ecd41744582d"
-    },
-    {
-      "file": "home-collapsed.png",
-      "sha256": "38d98b49095b7a941d9328f003b95c3eef46fdce01179deb97a0bcc3d5e919ce"
-    },
-    {
-      "file": "about-en.png",
-      "sha256": "91c618b7a78fd5f1d61f2bebf23a852237059df68c82d763dae7bcd1b7f27c1f"
-    },
-    {
-      "file": "about-ar.png",
-      "sha256": "2d41bb209e8cd58d6e8f46b0252031ab97641d4ccea9218df5fe0df7c46c3484"
-    },
-    {
-      "file": "history.png",
-      "sha256": "0cfbb2f405ab5951cb183a378ef1274d36546054b0f8f93cb1d617ed1b0b287a"
-    },
-    {
-      "file": "stats.png",
-      "sha256": "65249ccf0df5fe3ba69b5192e0758f637d587609ad9e11d5a2e1a07d5d520cf8"
-    },
-    {
-      "file": "learn.png",
-      "sha256": "448f9dbf9f23ec9a17e1d9cb47ca305fda770827f49ed996e6dce6bf9fd9ffb5"
-    },
-    {
-      "file": "library.png",
-      "sha256": "c0ac73fb1e0d2cd81ed1ca8f0f5c64c5455b79e5fc9f745067820cf0603d5f7c"
-    },
-    {
-      "file": "focus.png",
-      "sha256": "54b571b92e22217f44040e21c98dc5046b1a8db15f7909334cac0f16b179a347"
-    }
-  ]
+﻿{
+    "productName":  "A14 Pomodoro",
+    "version":  "0.4.0",
+    "captured":  "2026-12-20",
+    "fictionalOnly":  true,
+    "themeDefaults":  [
+                          "t3-light Neutral Pro Light",
+                          "t3-dark Neutral Pro Dark"
+                      ],
+    "accent":  "#F43F5E",
+    "method":  "Off-screen Electron captures",
+    "images":  [
+                   {
+                       "file":  "about-ar.png",
+                       "sha256":  "285a97a88dd2316a62fb6ea788624061b1be0602534d3b42cd486d82a309e577"
+                   },
+                   {
+                       "file":  "about-en.png",
+                       "sha256":  "835194ae67573c700ae816e0ba8400209c5642fbcae80c5337eaf85c8c66f48a"
+                   },
+                   {
+                       "file":  "focus.png",
+                       "sha256":  "fe38b1d91167ab85f4c1c89af660f281bd602a6e4c33448d754f6e975efb22ee"
+                   },
+                   {
+                       "file":  "history.png",
+                       "sha256":  "fb85afb8507917d2a53836a182fecc584ecdd745cc8b75c420c8ef6aab59fd63"
+                   },
+                   {
+                       "file":  "home-collapsed.png",
+                       "sha256":  "06c65c96b2752f5f0966aeb41c8d0fcc9cea42abcacbaeb54a0ab994dc7b4413"
+                   },
+                   {
+                       "file":  "home-dark.png",
+                       "sha256":  "23820364b92c965800dce4b2b030433e2ad9774fce98e8769b7fb27722b813a3"
+                   },
+                   {
+                       "file":  "home-light.png",
+                       "sha256":  "25e7fc40728dbe6b968331511a9a771bff9086401a9c64b19ed0fd9b6ede3127"
+                   },
+                   {
+                       "file":  "learn.png",
+                       "sha256":  "21cbd39cf31f5e4909b4e08d157713e470ea71ac75139b45e0f3e8e4b4badbc2"
+                   },
+                   {
+                       "file":  "library.png",
+                       "sha256":  "6360a167e7a21098acf2ff0450aff8c0f7d5c4d4e29612c29f44898b1fe10ee2"
+                   },
+                   {
+                       "file":  "stats.png",
+                       "sha256":  "759a3273d4b03d1ba02eff870f12c8cc6c3dbf839355126147eea52010fb2405"
+                   }
+               ]
 }

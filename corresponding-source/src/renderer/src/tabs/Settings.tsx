@@ -26,7 +26,7 @@ import { useSettings } from '../store/session'
 import { Button, Segmented, inputBase } from '../components/ui'
 import { NotesSettings } from '../components/NotesSettings'
 import { FontSettings, PresetSettings, ShapeSettings, usePresetCount } from '../components/AppearanceEditor'
-import { AdvancedRow, CustomSurfacesRow, PanelPreview, SidebarChoices, StageColourEditor, ThemeGallery, ThemeModeCards, ThemeUndoToast } from '../components/AppearanceSettings'
+import { AdvancedRow, AppIconSettings, CustomSurfacesRow, PanelPreview, SidebarChoices, StageColourEditor, ThemeGallery, ThemeModeCards, ThemeUndoToast } from '../components/AppearanceSettings'
 import { TimelineColours } from '../components/TimelineColours'
 import { SettingsGuide } from '../components/SettingsGuide'
 import { RestExample } from '../components/SettingsExamples'
@@ -390,6 +390,7 @@ function AppearancePage(): React.JSX.Element {
       <Section title="Theme" anchor="appearance-theme" plain lead="Choose Light, Dark or Follow Windows, then pick a theme. Light and dark themes are saved separately.">
         <SettingGroup label="Light or dark" keywords="theme mode dark light night follow windows system" flush><ThemeModeCards /></SettingGroup>
         <SettingGroup label="Colour theme" keywords="theme colour color palette light dark ivory ink library espresso pewter graphite night" flush><ThemeGallery /></SettingGroup>
+        <SettingGroup label="App Icon" keywords="app icon logo brand carbon obsidian cyan swiss red indigo cobalt electric emerald white"><AppIconSettings /></SettingGroup>
         <div className="rounded-2xl border border-line bg-surface">
           <Row label="High contrast" hint={uiText("Stronger text and edges, on top of either theme.")}>
             <div className="flex justify-end"><Toggle label={uiText("High contrast")} checked={a.highContrast} onChange={(highContrast) => update({ highContrast })} /></div>

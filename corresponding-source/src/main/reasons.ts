@@ -4,6 +4,8 @@ import { BrowserWindow, screen } from 'electron'
 import { is } from '@electron-toolkit/utils'
 import { PANEL_SIZES, type PanelSize } from '@core/appearance'
 import { lockPageZoom } from './windows'
+import { appIconPath } from './brand'
+import type { AppIconTheme } from '@core/brand'
 
 // Design size; the window is this times the panel size factor, like the panel.
 const SIZE = { width: 380, height: 170 }
@@ -13,6 +15,8 @@ export class ReasonPopup {
   private win: BrowserWindow | null = null
   private listening = false
   private waiters: (() => void)[] = []
+
+  setIconTheme(theme: AppIconTheme): void { if (this.win && !this.win.isDestroyed() && typeof this.win.setIcon === 'function') this.win.setIcon(appIconPath(theme)) }
 
   /** The page has loaded and listens (it calls 'popup:ready'). */
   markReady(): void {
@@ -61,7 +65,7 @@ export class ReasonPopup {
   private ensure(width: number, height: number): BrowserWindow {
     if (this.win && !this.win.isDestroyed()) return this.win
     const win = new BrowserWindow({
-      icon: join(__dirname, '../../resources/a14-pomodoro.ico'),
+      icon: appIconPath('carbon-pro'),
       width,
       height,
       type: 'toolbar',
