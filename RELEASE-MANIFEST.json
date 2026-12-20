@@ -11,7 +11,7 @@
     "artifacts":  [
                       {
                           "platform":  "windows-x64",
-                          "file":  "A14 Pomodoro Setup 0.4.0.exe",
+                          "file":  "A14.Pomodoro.Setup.0.4.0.exe",
                           "version":  "0.4.0",
                           "sourceCommit":  "ff3ecea3c986f887f307e766d137978b80e9fa9d",
                           "sourceFolder":  "corresponding-source",
@@ -31,3 +31,4 @@
                      },
     "otherPlatforms":  "Windows x64 only."
 }
+

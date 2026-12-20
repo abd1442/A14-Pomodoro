@@ -1,1 +1,1 @@
-﻿0d21b785b457bde9b09ac2ba255fead509bfe17176b2bff63fb45354f3856177  A14 Pomodoro Setup 0.4.0.exe
+﻿0d21b785b457bde9b09ac2ba255fead509bfe17176b2bff63fb45354f3856177  A14.Pomodoro.Setup.0.4.0.exe
