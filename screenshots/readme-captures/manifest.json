@@ -1,86 +1,131 @@
-﻿{
-    "productName":  "A14 Pomodoro",
-    "version":  "0.4.0",
-    "captured":  "2026-12-20",
-    "fictionalOnly":  true,
-    "themeDefaults":  [
-                          "t3-light Neutral Pro Light",
-                          "t3-dark Neutral Pro Dark"
-                      ],
-    "accent":  "#F43F5E",
-    "method":  "Off-screen Electron windows at x=-6000, skipTaskbar, focusable false, showInactive, backgroundThrottling false, CDP captures composed with the existing build_images.py pipeline",
-    "images":  [
-                   {
-                       "file":  "backup-done.png",
-                       "sha256":  "2a601cc5d37a569d787d3776bad4ec62079e4661b8045382fc10a8d695f37f92"
-                   },
-                   {
-                       "file":  "history-review.png",
-                       "sha256":  "af08e657954cd8f4e75dce32449477f43c0815257c73644a28abce6b78add6c3"
-                   },
-                   {
-                       "file":  "history.png",
-                       "sha256":  "f2519ad27d3641a28e8650d7afe547ace7bd863dc5def773ab4e655c259a68ea"
-                   },
-                   {
-                       "file":  "home-dark.png",
-                       "sha256":  "848cba55f34464cd83fc5b151f8352ea5cc45eb5db503f0d5f9c2eee464b0310"
-                   },
-                   {
-                       "file":  "home.png",
-                       "sha256":  "1f43cbc04e872ea463f49ecc1db97f82bddd4d8c1341b888c72a0a33f32914ba"
-                   },
-                   {
-                       "file":  "learn.png",
-                       "sha256":  "199f931699dbbd4090993df96ac8a32e140ade5ab6183f7732a317c59b7a9797"
-                   },
-                   {
-                       "file":  "log-narrow.png",
-                       "sha256":  "f75b21a6635275705568719562bbbc6eef1cfe14f3bc6f61f56566cabb07696b"
-                   },
-                   {
-                       "file":  "panel-circular-dark.png",
-                       "sha256":  "c5807dea6ac9644bb5e9109757e043c33e7a05f37713bce38ec280d7eb9d0df9"
-                   },
-                   {
-                       "file":  "panel-circular.png",
-                       "sha256":  "b13b8df1cf10a7d9c2068d88dd3f6da6986ba7dda477f584dbd2f094e6ae884d"
-                   },
-                   {
-                       "file":  "panel-digital.png",
-                       "sha256":  "5d2211bbe6e72bd920285f7aafbc721526c284f5910bf79cfeb8d5e4cb444064"
-                   },
-                   {
-                       "file":  "panel-rest.png",
-                       "sha256":  "b13b8df1cf10a7d9c2068d88dd3f6da6986ba7dda477f584dbd2f094e6ae884d"
-                   },
-                   {
-                       "file":  "privacy.png",
-                       "sha256":  "667492064b45148418bec2c51d18fd8cbc8e1490e4f5ee3079f965cdd15c5ae3"
-                   },
-                   {
-                       "file":  "quick.png",
-                       "sha256":  "18e1ee54d76c62bae16c73f0dc8245bbbd566a280460b1f45752d20246f1539d"
-                   },
-                   {
-                       "file":  "recall-narrow.png",
-                       "sha256":  "481b9f19d31d6bba87e3e20c1de4baee39b6150306539cc05fb857c712199897"
-                   },
-                   {
-                       "file":  "rest.png",
-                       "sha256":  "4cd052433f62e1a1664522b2240ee28ec11d31b3e4a18888e82084c6d2969e33"
-                   },
-                   {
-                       "file":  "stats-tall.png",
-                       "sha256":  "c8877271e73350c3d7a046520e17217de04ca0f9f08138f35eec6e5f6d6304ba"
-                   },
-                   {
-                       "file":  "theme-gallery-darkslot.png",
-                       "sha256":  "2df6da657c1f9120a48befa00decad1be5a95a46ef8a2b67318ea0b79eee6bb9"
-                   },
-                   {
-                       "file":  "theme-gallery.png",
-                       "sha256":  "c57c43f166c2bcd3e07696efa7de7c00286bac5023d74f3eb67f107ce183c2f0"
-                   }
-               ]
+{
+  "productName": "A14 Pomodoro",
+  "version": "0.4.0",
+  "captured": "2026-12-20",
+  "fictionalOnly": true,
+  "mainTheme": "t3-dark (Neutral Pro Dark \u2014 Black + Rose Crimson)",
+  "lightTheme": "t3-light (Neutral Pro Light \u2014 refined deep rose #BE123C + charcoal nav)",
+  "method": "Off-screen Electron windows at (-6000,-6000) with CDP Emulation.setDeviceMetricsOverride (deviceScaleFactor=2) in an ordinary isolated fictional profile; composed with assets/readme/build_images.py.",
+  "images": [
+    {
+      "file": "backup-done.png",
+      "width": 2224,
+      "height": 1016,
+      "sha256": "4beba2902b3eb1d75252010aaa146886584d25f1a612ac94c7146260f70f3f5b"
+    },
+    {
+      "file": "history-review.png",
+      "width": 2880,
+      "height": 2000,
+      "sha256": "4b897b5bb791bc29fb76fd527e6354dffccfe3267fb43ecb95d76a5420b87022"
+    },
+    {
+      "file": "history.png",
+      "width": 2880,
+      "height": 2000,
+      "sha256": "5469f9a7b8790445ffa93428f59a0f4b9da440da943860ee8826000945c44920"
+    },
+    {
+      "file": "home-dark.png",
+      "width": 2880,
+      "height": 2000,
+      "sha256": "8e51ca84bba39bc2c78dd89fb5cf6b47b2f0d9754fd921604eadf95b05f492ce"
+    },
+    {
+      "file": "home-light.png",
+      "width": 2880,
+      "height": 2000,
+      "sha256": "fa02d156825ff3708a8d3c94215f75f833ac7c18b5fcfe0d370dc39f223618ee"
+    },
+    {
+      "file": "home.png",
+      "width": 2880,
+      "height": 2000,
+      "sha256": "8e51ca84bba39bc2c78dd89fb5cf6b47b2f0d9754fd921604eadf95b05f492ce"
+    },
+    {
+      "file": "learn.png",
+      "width": 2880,
+      "height": 2000,
+      "sha256": "d42494da917baacdecbd98bc4e15376b77c6baaa6d0c9c8f95ec1709a101c6ad"
+    },
+    {
+      "file": "log-narrow.png",
+      "width": 1920,
+      "height": 3000,
+      "sha256": "9fd2bb3c1b1f7785ef0dbde87b7ed207f063d1e2c8f1e8c144b31b007f98ea36"
+    },
+    {
+      "file": "panel-circular-dark.png",
+      "width": 702,
+      "height": 852,
+      "sha256": "40fda253d35109d89cbf33a509ba17e5121ceccd9e0b5d55600d8fc0d5f903a6"
+    },
+    {
+      "file": "panel-circular-light.png",
+      "width": 702,
+      "height": 852,
+      "sha256": "5bae0dcc2ddf990afc3dcdd2d744f1e5640ef01bc542d308727044eaad74f98b"
+    },
+    {
+      "file": "panel-circular.png",
+      "width": 702,
+      "height": 852,
+      "sha256": "40fda253d35109d89cbf33a509ba17e5121ceccd9e0b5d55600d8fc0d5f903a6"
+    },
+    {
+      "file": "panel-digital.png",
+      "width": 846,
+      "height": 444,
+      "sha256": "04c7a9ba3d5760ecb453ffa6b6fe4226cb2d216a336c01b045b3e1aa097d54dd"
+    },
+    {
+      "file": "panel-rest.png",
+      "width": 702,
+      "height": 858,
+      "sha256": "135f34fffbf16e3b25614afa828d7eb0ce30bbedef782f96695e879d9a48793c"
+    },
+    {
+      "file": "privacy.png",
+      "width": 2224,
+      "height": 1158,
+      "sha256": "e7121e0c8f503d5b4adae35defb10ca55db264feaa2d46617d1c22e28b989e4f"
+    },
+    {
+      "file": "quick.png",
+      "width": 2880,
+      "height": 2000,
+      "sha256": "deb0cce5ff8541b1428f8dcb6f2701ec6034d808c3e5b1520b38b9a7e199aac3"
+    },
+    {
+      "file": "recall-narrow.png",
+      "width": 1920,
+      "height": 3000,
+      "sha256": "791dd6f92c905e508e0f1ebfd96d85d21f8c0843eb019d35b18e914cf6be149c"
+    },
+    {
+      "file": "rest.png",
+      "width": 2880,
+      "height": 2000,
+      "sha256": "6bf1459f0aa6b39e4cc4ea7b00fc0f1502cb2ebf8988e9387a51939ecf955b8d"
+    },
+    {
+      "file": "stats-tall.png",
+      "width": 2880,
+      "height": 3800,
+      "sha256": "7618e53e5d9e1518417e6297db394ceb2b9afccfb9174c777cd9dbe4ad895486"
+    },
+    {
+      "file": "theme-gallery-darkslot.png",
+      "width": 2224,
+      "height": 2042,
+      "sha256": "5094aa1727fcc75ae63448699c2b59972bdab9f0ef382c23622929b7016f0142"
+    },
+    {
+      "file": "theme-gallery.png",
+      "width": 2224,
+      "height": 2042,
+      "sha256": "37062e170d22c10caceb3d95ac07f0f5e833b9e6391f33ae172298b94d325ea4"
+    }
+  ]
 }

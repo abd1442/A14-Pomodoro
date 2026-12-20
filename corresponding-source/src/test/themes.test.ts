@@ -24,9 +24,9 @@ describe('approved theme library', () => {
       expect(value.slice(1,3),key).toBe(value.slice(3,5))
       expect(value.slice(3,5),key).toBe(value.slice(5,7))
     }
-    expect(resolveThemeTokens({themeId:'t3-light',mode:'light'})['bg.canvas']).toBe('#F4F5F7')
+    expect(resolveThemeTokens({themeId:'t3-light',mode:'light'})['bg.canvas']).toBe('#F5F6F8')
     expect(resolveThemeTokens({themeId:'t3-dark',mode:'dark'})['bg.canvas']).toBe('#0E1015')
-    expect(resolveThemeTokens({themeId:'t3-light',mode:'light'})['accent.default']).toBe('#F43F5E')
+    expect(resolveThemeTokens({themeId:'t3-light',mode:'light'})['accent.default']).toBe('#BE123C')
     expect(resolveThemeTokens({themeId:'t3-dark',mode:'dark'})['accent.default']).toBe('#F43F5E')
   })
   /* Legacy neutral assertions are intentionally replaced by the brand contract above. */

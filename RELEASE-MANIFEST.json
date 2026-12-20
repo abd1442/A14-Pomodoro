@@ -1,11 +1,11 @@
-{
+﻿{
     "schemaVersion":  1,
     "title":  "A14 Pomodoro v0.4.0",
     "version":  "0.4.0",
     "tag":  "0.4.0",
     "website":  "https://abd1442.github.io/A14-Pomodoro/",
     "license":  "GPL-3.0-only",
-    "sourceCommit":  "ff3ecea3c986f887f307e766d137978b80e9fa9d",
+    "sourceCommit":  "ff96aff7901ebeacd65b0003a9650fcb11dd38d3",
     "sourceFolder":  "corresponding-source",
     "sourceManifestSHA256":  "8bc6f674c7676cce1e9d6d12fa387769d8986e1d441a43749187f7c5d8ac7d8e",
     "artifacts":  [
@@ -13,10 +13,10 @@
                           "platform":  "windows-x64",
                           "file":  "A14.Pomodoro.Setup.0.4.0.exe",
                           "version":  "0.4.0",
-                          "sourceCommit":  "ff3ecea3c986f887f307e766d137978b80e9fa9d",
+                          "sourceCommit":  "ff96aff7901ebeacd65b0003a9650fcb11dd38d3",
                           "sourceFolder":  "corresponding-source",
-                          "bytes":  115288404,
-                          "sha256":  "0d21b785b457bde9b09ac2ba255fead509bfe17176b2bff63fb45354f3856177"
+                          "bytes":  115288626,
+                          "sha256":  "93e9c6b823f9a1a7e166791a8f8c04098715373581ad1e97758abb1774e2146d"
                       }
                   ],
     "verification":  {
@@ -31,4 +31,3 @@
                      },
     "otherPlatforms":  "Windows x64 only."
 }
-
