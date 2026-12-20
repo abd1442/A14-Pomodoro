@@ -1,8 +1,8 @@
-﻿{
+{
     "schemaVersion":  1,
     "title":  "A14 Pomodoro v0.4.0",
     "version":  "0.4.0",
-    "tag":  "v0.4.0",
+    "tag":  "0.4.0",
     "website":  "https://abd1442.github.io/A14-Pomodoro/",
     "license":  "GPL-3.0-only",
     "sourceCommit":  "ff3ecea3c986f887f307e766d137978b80e9fa9d",

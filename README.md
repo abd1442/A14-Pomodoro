@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/a14-pomodoro-lockup-dark.svg">
     <img src="assets/a14-pomodoro-lockup.svg" alt="A14 Pomodoro" width="320">
@@ -59,7 +59,7 @@ Use as much or as little of it as you like. Notes, ratings, rest timers and auto
 
 ## Downloads
 
-[**Download A14 Pomodoro v0.4.0 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.4.0)
+[**Download A14 Pomodoro v0.4.0 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/0.4.0)
 
 **0.4.0 · Windows x64 · Unsigned release.** [Release notes and limitations](RELEASE_NOTES.md) · [Matching source](SOURCE_NOTICE.md) · [Checksums](SHA256SUMS.txt).
 
