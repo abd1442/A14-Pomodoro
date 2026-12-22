@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { dueCards, filterNotebook, type NotebookEntry, type NotebookGroup, type ReviewGrade } from '@core/notebook'
+import { useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { dueCards, type NotebookEntry, type NotebookGroup, type ReviewGrade } from '@core/notebook'
 import { addDays, parseDayStart, studyDayKey } from '@core/studyDay'
 import type { Id } from '@core/types'
 import { formatDate, formatTime, t } from '../../i18n'
@@ -66,10 +66,29 @@ export function Notebook(): React.JSX.Element {
   useEffect(() => { open() }, [open])
   useEffect(() => setCount(80), [view.group, view.itemId, view.query])
 
+  const deferredQuery = useDeferredValue(view.query)
+  const itemById = useMemo(() => new Map(items.map((i) => [i.id, i])), [items])
+  const searchText = useMemo(() => new Map(entries.map((e) => [e.key, `${e.title}\n${e.text}\n${e.answer}`.toLocaleLowerCase()])), [entries])
   const scoped = useMemo(() => (view.itemId === null ? entries : entries.filter((e) => e.itemId === view.itemId)), [entries, view.itemId])
-  const found = useMemo(() => filterNotebook(entries, { group: view.group, itemId: view.itemId, query: view.query }), [entries, view.group, view.itemId, view.query])
+  const found = useMemo(() => {
+    const words = deferredQuery.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
+    return scoped.filter((e) => {
+      if (view.group === 'pinned' ? !e.pinned : view.group !== 'all' && e.source !== view.group) return false
+      if (!words.length) return true
+      const text = searchText.get(e.key) ?? ''
+      return words.every((w) => text.includes(w))
+    })
+  }, [scoped, view.group, deferredQuery, searchText])
   const due = useMemo(() => dueCards(scoped, Date.now()), [scoped])
-  const counts = useMemo(() => new Map(GROUPS.map((g) => [g, filterNotebook(scoped, { group: g, itemId: null, query: '' }).length])), [scoped])
+  const counts = useMemo(() => {
+    const m = new Map<NotebookGroup, number>(GROUPS.map((g) => [g, 0]))
+    m.set('all', scoped.length)
+    for (const e of scoped) {
+      if (e.pinned) m.set('pinned', (m.get('pinned') ?? 0) + 1)
+      m.set(e.source, (m.get(e.source) ?? 0) + 1)
+    }
+    return m
+  }, [scoped])
   const perItem = useMemo(() => { const m = new Map<Id, number>(); for (const e of entries) m.set(e.itemId, (m.get(e.itemId) ?? 0) + 1); return m }, [entries])
   const board = layout === 'board'
   // The list always has a note open; the board stays clear until one is picked.
@@ -81,7 +100,7 @@ export function Notebook(): React.JSX.Element {
     return [...m]
   }, [found, count, dayStart]) // eslint-disable-line react-hooks/exhaustive-deps
   const dayName = (d: string): string => (d === today ? t('Today') : d === addDays(today, -1) ? t('Yesterday') : formatDate(d, { weekday: 'long', day: 'numeric', month: 'long' }))
-  const color = (id: Id): string | undefined => items.find((i) => i.id === id)?.color
+  const color = (id: Id): string | undefined => itemById.get(id)?.color
   const select = (key: string): void => { setWriting(false); set({ selected: key }) }
 
   const head = (
@@ -121,7 +140,7 @@ export function Notebook(): React.JSX.Element {
                 const { heading, rest } = entryWords(e)
                 return <button key={e.key} type="button" className="nb-row" aria-current={!writing && selected?.key === e.key ? 'true' : undefined} style={{ '--nb-tint': color(e.itemId) } as React.CSSProperties} onClick={() => select(e.key)}>
                   <KindIcon kind={e.source} />
-                  <span className="nb-row-main"><span dir="auto" className={`nb-row-title ${e.done ? 'line-through' : ''}`}>{heading}</span>{rest && <span dir="auto" className="nb-row-text">{rest}</span>}<span className="nb-row-meta"><i className="nb-dot" /><span dir="auto">{items.find((i) => i.id === e.itemId)?.name}</span><time>{formatTime(new Date(e.at), { hour: '2-digit', minute: '2-digit' })}</time></span></span>
+                  <span className="nb-row-main"><span dir="auto" className={`nb-row-title ${e.done ? 'line-through' : ''}`}>{heading}</span>{rest && <span dir="auto" className="nb-row-text">{rest}</span>}<span className="nb-row-meta"><i className="nb-dot" /><span dir="auto">{itemById.get(e.itemId)?.name}</span><time>{formatTime(new Date(e.at), { hour: '2-digit', minute: '2-digit' })}</time></span></span>
                 </button>
               })}</section>)}
           {found.length > count && <Button className="m-4" onClick={() => setCount((n) => n + 80)}>{t('Show more')}</Button>}

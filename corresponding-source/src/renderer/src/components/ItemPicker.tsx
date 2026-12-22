@@ -6,10 +6,11 @@ import { HomeSubjectTools } from './HomeSubjectTools'
 const NO_BLOCKS: ReturnType<typeof useBlocks.getState>['blocks'] = []
 import { SubjectCardAccent, subjectPanelStyle } from './SubjectPanel'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { orderSubjects } from '@core/library'
+import { categoryPathLabel, orderSubjects } from '@core/library'
 import { nextPaletteColor } from '@core/palette'
 import type { Id, PickerItem } from '@core/types'
 import { useLibrary } from '../store/library'
+import { useSession } from '../store/session'
 import { PlusIcon } from './Icons'
 import { CategoryChooser } from './CategoryChooser'
 import { Button, inputBase, inputClass, relativeDay } from './ui'
@@ -35,7 +36,6 @@ interface Props {
  * that needs only a name and a category (or sub-category).
  */
 export function ItemPicker({ firstStart=false, homeOrdering=false, onOrder, createRequest=0, selectedId, onSelect, onConfirm, autoFocus, layout = 'list', excludeIds }: Props): React.JSX.Element {
-  const [items, setItems] = useState<PickerItem[]>([])
   const [query, setQuery] = useState('')
   const [creating, setCreating] = useState(false)
   const picker = useRef<HTMLDivElement>(null), restoreCreateFocus = useRef(false)
@@ -49,17 +49,31 @@ export function ItemPicker({ firstStart=false, homeOrdering=false, onOrder, crea
   const language=useLanguage()
   const preference=useSettings(s=>homeOrdering?s.settings.homeSubjectOrdering:DEFAULT_HOME_ORDER)
   const blocks=useBlocks(s=>homeOrdering?s.blocks:NO_BLOCKS)
+  const { categories, items: libraryItems, stats: libraryStats, loaded: libraryLoaded } = useLibrary()
+  const running = useSession((s) => s.state.running)
+  const items = useMemo<PickerItem[]>(() => {
+    if (!libraryLoaded) return []
+    const activeCats = new Set<Id>()
+    const roots = categories.filter((c) => c.parentId === null && !c.archived)
+    for (const c of roots) activeCats.add(c.id)
+    for (const c of categories) if (c.parentId !== null && !c.archived && activeCats.has(c.parentId)) activeCats.add(c.id)
+    const rows: PickerItem[] = []
+    for (const item of libraryItems) {
+      if (item.archived || !activeCats.has(item.categoryId)) continue
+      let lastUsedAt = libraryStats.get(item.id)?.lastStudiedAt ?? null
+      if (running && running.itemId === item.id && (!lastUsedAt || running.focusStartedAt > lastUsedAt)) {
+        lastUsedAt = running.focusStartedAt
+      }
+      rows.push({ ...item, categoryName: categoryPathLabel(categories, item.categoryId), lastUsedAt })
+    }
+    return orderSubjects(rows)
+  }, [libraryLoaded, categories, libraryItems, libraryStats, running])
   const seconds=useMemo(()=>{const totals=new Map<number,number>();for(const b of blocks)totals.set(b.itemId,(totals.get(b.itemId)??0)+b.focusSeconds);return totals},[blocks])
   const ordered=useMemo(()=>homeOrdering?orderHomeSubjects(items,preference,seconds,language):items,[items,preference,seconds,language,homeOrdering])
   useEffect(()=>{if(homeOrdering)onOrder?.(ordered)},[homeOrdering,onOrder,ordered])
   useEffect(()=>{if(createRequest)setCreating(true)},[createRequest])
-  const libraryItems = useLibrary((s) => s.items)
   const search=useRef<HTMLInputElement>(null)
   useEffect(()=>{if(autoFocus)search.current?.focus({preventScroll:true})},[autoFocus])
-
-  useEffect(() => {
-    void window.api.invoke('library:listPickerItems').then((rows) => setItems(orderSubjects(rows)))
-  }, [libraryItems])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -89,10 +103,10 @@ export function ItemPicker({ firstStart=false, homeOrdering=false, onOrder, crea
   const created = async (id: Id): Promise<void> => {
     setCreating(false)
     setQuery('')
-    const fresh = await window.api.invoke('library:listPickerItems')
-    setItems(fresh)
-    const item = fresh.find((i) => i.id === id)
-    if (item) {
+    const { items: all, categories: cats, stats } = useLibrary.getState()
+    const found = all.find((i) => i.id === id)
+    if (found) {
+      const item: PickerItem = { ...found, categoryName: categoryPathLabel(cats, found.categoryId), lastUsedAt: stats.get(id)?.lastStudiedAt ?? null }
       onSelect(item)
       if (firstStart) onConfirm?.(item.id)
     }

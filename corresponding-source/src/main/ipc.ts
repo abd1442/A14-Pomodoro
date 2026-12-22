@@ -1,4 +1,5 @@
 import { translate } from '@core/localization'
+import { EXPORT_PARTS, exportText, type ExportRequest } from '@core/dataExport'
 import { normalizeLearn, updateLearn } from '@core/learn'
 import { selectAdvice, lessAdvice, normalizeAdviceHistory } from '@core/advice'
 import { localizedError } from '@core/localizedError'
@@ -8,7 +9,7 @@ import { DATA_IDENTITY } from '@core/identity'
 import { parseDayStart, studyDayKey } from '@core/studyDay'
 import { assertCaller } from './security'
 import { safeReportHtml, targetKind } from '@core/desktopSecurity'
-import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, shell } from 'electron'
 import type { ArgsOf, Channel, EventContract, EventName, ResultOf } from '@core/api'
 import { normalizeAppearance, type Appearance } from '@core/appearance'
 import type { AppSettings, SettingKey } from '@core/settings'
@@ -16,18 +17,24 @@ import type { CaptureMode, HotkeyStatus, TrackingStatus } from '@core/api'
 import type { BlocksRepo } from './repos/blocks'
 import type { CaptureRepo } from './repos/captures'
 import type { DistractionRepo } from './repos/distractions'
+import type { DeskCheck } from './deskCheck'
+import type { PresenceRepo } from './repos/presence'
 import type { SessionRepo } from './repos/sessions'
 import type { LibraryRepo } from './repos/library'
 import type { LogRepo } from './repos/logs'
 import type { SettingsRepo } from './repos/settings'
 import type { StatsRepo } from './repos/stats'
-import { readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, renameSync, rmSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
-import { backupFolder, prepareRestore, snapshot, validateBackup } from './db/backups'
+import { backupFolder, LockedBackupError, prepareRestore, snapshot, validateBackup } from './db/backups'
+import { rekeyFile } from './db/cipher'
+import { collectExport } from './repos/dataExport'
+import type { Protection } from './protection'
+import { keyFromRecoveryCode } from './vault'
 import { renderReportPng } from './reportImage'
 import { NotesService } from './notes'
 import { StudyToolsRepo } from './repos/studyTools'
-import { relative, resolve, isAbsolute, join, dirname } from 'node:path'
+import { basename, relative, resolve, isAbsolute, join, dirname } from 'node:path'
 import type { Db } from './db/database'
 import type { SessionEngine } from './session'
 import type { StudyReminderService } from './studyReminders'
@@ -74,7 +81,9 @@ export function broadcast<E extends EventName>(event: E, payload: EventContract[
 }
 
 export function registerIpc(deps: {
-  coachSync:()=>import('./coachSync').StudySyncStatus
+  coachSync:()=>import('@core/api').LifeosLinkStatus
+  protection: Protection
+  lifeosShare: import('./lifeosShare').LifeosShare | null
   music: RestMusic
   databaseFile: string
   restartForRestore: () => void
@@ -98,6 +107,8 @@ export function registerIpc(deps: {
   hideReasons: () => void
   hotkeyStatus: () => HotkeyStatus
   trackingStatus: () => TrackingStatus
+  desk: DeskCheck
+  presence: PresenceRepo
   focusPanel: () => Promise<void>
   togglePanel: () => void
   closePanel: () => void
@@ -109,6 +120,15 @@ export function registerIpc(deps: {
 }): void {
   const { library, blocks, logs, settings, session, distractions, captures, sessions } = deps
   handle('coach:syncStatus',()=>deps.coachSync())
+  handle('lifeos:share',on=>{if(!deps.lifeosShare)throw new Error('Demo data cannot be shared.');deps.lifeosShare.set(on);return deps.coachSync()})
+  handle('lifeos:copyCode',async()=>{
+    if(!deps.lifeosShare)throw new Error('Demo data cannot be shared.')
+    const code=deps.lifeosShare.code()
+    await clipboard.writeText(code)
+    // The code should not stay on the clipboard for the next thing that reads it.
+    setTimeout(()=>{void (async()=>{if(await clipboard.readText()===code)await clipboard.clear()})().catch(()=>undefined)},120000).unref()
+    return code
+  })
   ipcLanguage=()=>settings.getAll().language
   const t=(key:string):string=>translate(settings.getAll().language,key)
   const notes = new NotesService(deps.db, settings)
@@ -118,7 +138,7 @@ export function registerIpc(deps: {
   handle('studyReminders:test',()=>deps.reminders.test())
   handle('studyReminders:pause',mode=>deps.reminders.pause(mode))
   let lastBackup: string | null = null
-  const restoreChoices = new Map<string,string>()
+  const restoreChoices = new Map<string,{file:string;key?:string}>()
   const backupRoot=dirname(backupFolder(deps.databaseFile,'manual'))
   handle('backup:create',async()=>{
     const folder=backupFolder(deps.databaseFile,'manual');mkdirSync(folder,{recursive:true})
@@ -132,20 +152,71 @@ export function registerIpc(deps: {
   handle('backup:inspectRestore',async()=>{
     const r=await dialog.showOpenDialog({title:t('Choose a A14 Pomodoro backup'),defaultPath:backupRoot,properties:['openFile'],filters:[{name:t('A14 Pomodoro database backup'),extensions:['db']}]})
     if(r.canceled)return null
-    const file=r.filePaths[0],info=validateBackup(file)
+    const file=r.filePaths[0],token=randomUUID()
+    let info:ReturnType<typeof validateBackup>
+    try{info=validateBackup(file)}catch(error){
+      if(!(error instanceof LockedBackupError)||deps.demo.active)throw error
+      restoreChoices.clear();restoreChoices.set(token,{file})
+      return {token,name:basename(file),bytes:statSync(file).size,locked:true}
+    }
     if(info.demo!==deps.demo.active)throw new Error('Demo and personal backups are separate. Switch to the matching data mode before restoring this backup.')
-    const token=randomUUID();restoreChoices.clear();restoreChoices.set(token,file)
-    return {token,name:info.name,schema:info.schema,bytes:info.bytes}
+    restoreChoices.clear();restoreChoices.set(token,{file})
+    return {token,name:info.name,bytes:info.bytes,locked:false}
+  })
+  handle('backup:unlock',(token,code)=>{
+    const choice=restoreChoices.get(token),key=keyFromRecoveryCode(code)
+    if(!choice)throw new Error('Choose and confirm the backup again.')
+    if(!key)return false
+    try{validateBackup(choice.file,key)}catch(error){if(error instanceof LockedBackupError)return false;throw error}
+    choice.key=key
+    return true
   })
   handle('backup:restore',(token)=>{
-    const file=restoreChoices.get(token)
+    const {file,key}=restoreChoices.get(token)??{}
     if(!file)throw new Error('Choose and confirm the backup again.')
     if(session.get().stage!=='idle' || session.get().recovery)throw new Error('Finish or leave the current study workflow for later before restoring.')
     if(notes.isBusy)throw new Error('Wait for note saving or sending to finish before restoring data.')
-    if(validateBackup(file).demo!==deps.demo.active)throw new Error('The selected backup changed. Choose a matching backup again.')
-    prepareRestore(deps.db,deps.databaseFile,file)
+    if(validateBackup(file,key).demo!==deps.demo.active)throw new Error('The selected backup changed. Choose a matching backup again.')
+    prepareRestore(deps.db,deps.databaseFile,file,key)
     restoreChoices.delete(token);restoring=true;deps.restartForRestore()
   })
+  handle('protection:status',()=>deps.protection.status())
+  handle('protection:code',password=>deps.protection.code(password))
+  handle('protection:codeKept',()=>deps.protection.codeKept())
+  handle('protection:setPassword',(current,next)=>deps.protection.setPassword(current,next))
+  handle('protection:saveCode',async password=>{
+    const code=deps.protection.code(password)
+    const r=await dialog.showSaveDialog({title:t('Save the recovery code'),defaultPath:'A14 Pomodoro recovery code.txt',filters:[{name:t('Text'),extensions:['txt']}]})
+    if(r.canceled||!r.filePath)return null
+    writeFileSync(r.filePath,`A14 Pomodoro\r\n${t('Recovery code')}: ${code}\r\n\r\n${t('It opens your study data and every backup, on any PC. Keep it away from this PC, for example on paper or in a password manager.')}\r\n`,'utf8')
+    deps.protection.codeKept()
+    return r.filePath
+  })
+  let lastExport: string | null = null
+  const collected = (request:ExportRequest) => collectExport(deps.db,request.days,EXPORT_PARTS.filter(part=>request.parts.includes(part)))
+  const written = (request:ExportRequest):string => {const data=collected(request);return request.format==='json'?JSON.stringify(data,null,2):exportText(data)}
+  handle('export:preview',request=>{
+    const data=collected(request),text=request.format==='json'?JSON.stringify(data,null,2):exportText(data)
+    return {sessions:data.sessions?.length??0,notes:data.notes?.length??0,characters:text.length,start:text.slice(0,2400)}
+  })
+  handle('export:copy',request=>{if(request.format==='copy')throw new Error('A full copy can only be saved as a file.');return clipboard.writeText(written(request))})
+  handle('export:save',async request=>{
+    const [ext,name]=request.format==='copy'?['db','Full copy']:request.format==='json'?['json','JSON']:['md','Text']
+    const r=await dialog.showSaveDialog({title:t('Export my data'),defaultPath:`A14 Pomodoro data ${new Date().toISOString().slice(0,10)}.${ext}`,filters:[{name:t(name),extensions:[ext]}]})
+    if(r.canceled||!r.filePath)return null
+    if(request.format==='copy'){
+      // The dialog already asked about replacing a file of the same name.
+      const temp=`${r.filePath}.${randomUUID()}.partial`
+      try{
+        snapshot(deps.db,temp)
+        if(deps.protection.key)rekeyFile(temp,deps.protection.key,null)
+        renameSync(temp,r.filePath)
+      }finally{rmSync(temp,{force:true})}
+    }else writeFileSync(r.filePath,written(request),'utf8')
+    lastExport=r.filePath
+    return r.filePath
+  })
+  handle('export:reveal',()=>{if(lastExport)shell.showItemInFolder(lastExport)})
   const tools = new StudyToolsRepo(settings)
   const changedTools = (value:ReturnType<StudyToolsRepo['get']>) => {broadcast('tools:changed',null);return value}
   handle('tools:get',()=>tools.get())
@@ -288,7 +359,7 @@ export function registerIpc(deps: {
     const mode=input?.timerMode??config.lastTimerMode??config.defaultTimerMode
     const plan=input??{itemId,timerMode:mode,targetSeconds:session.targetFor(itemId,mode)}
     if(!['flow','fixed','adaptive'].includes(plan.timerMode)||!Number.isFinite(plan.targetSeconds)||plan.targetSeconds<=0)throw Error('Choose a valid timer target.')
-    if(config.studyExperience==='quick'||!config.preparationEnabled || !force && state.sitting?.id===quickPreparationSitting){session.start(plan);broadcast('settings:changed',settings.getAll());return}
+    if(config.studyExperience==='quick'||!config.preparationEnabled || !force && state.sitting?.id===quickPreparationSitting){const panelWasOpen=config.panelOpen;session.start(plan);if(settings.getAll().panelOpen===panelWasOpen)broadcast('settings:changed',settings.getAll());return}
     preparation.begin({input:plan,subject:item.name,tip:0,suggestions:[]})
     deps.preparationPanel(true);publishPreparation()
   })
@@ -446,6 +517,20 @@ export function registerIpc(deps: {
     return result
   })
   handle('tracking:status', () => deps.trackingStatus())
+  handle('desk:status', () => deps.desk.status())
+  handle('desk:pause', (paused) => deps.desk.setPaused(paused))
+  handle('desk:test', (on) => deps.desk.setTesting(on))
+  handle('desk:config', () => deps.desk.config())
+  handle('desk:cameras', (names) => deps.desk.found(names))
+  handle('desk:look', (look) => deps.desk.look(look))
+  handle('desk:failed', (reason) => deps.desk.failed(reason))
+  handle('desk:log', (ids) => deps.presence.forBlocks(ids))
+  handle('desk:correct', (id, state) => distractionChanged(deps.presence.correct(id, state)))
+  handle('desk:deleteLog', () => {
+    const count = deps.presence.deleteAll()
+    broadcast('distractions:changed', { blockId: null })
+    return count
+  })
   handle('session:finishWrapUp',(entries,destination)=>session.finishWrapUp(entries,destination))
   handle('session:submitLog', (entries) => session.submitLog(entries))
   handle('recall:save', (id, recall) => blocks.saveRecall(id, recall))

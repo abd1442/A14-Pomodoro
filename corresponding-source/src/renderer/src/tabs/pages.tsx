@@ -30,7 +30,7 @@ export function Pages({ tab }: { tab: Tab | null }): React.JSX.Element {
       const Show = PAGES[id]
       return (
         <Activity key={`${id}-${jumps[id] ?? 0}`} mode={id === tab ? 'visible' : 'hidden'}>
-          <div className="h-full"><Suspense fallback={<div role="status" className="p-8">{t('Loading…')}</div>}><Show /></Suspense></div>
+          <div className="h-full" data-active-page={id === tab ? 'true' : undefined}><Suspense fallback={<div role="status" className="p-8">{t('Loading…')}</div>}><Show /></Suspense></div>
         </Activity>
       )
     })}

@@ -1,11 +1,12 @@
 import copy from './learnExpansionCopy.json'
 import type { AppLanguage } from './localization'
 import { EXPANDED_LESSONS, type ExpansionId } from './learnExpansionCatalog'
+import { registeredStudyCopy } from './studyCopyRegistry'
 
 export { EXPANDED_LESSONS, type ExpansionId }
 export const isExpansion=(id:string):id is ExpansionId=>EXPANDED_LESSONS.some(l=>l.id===id)
 export interface VisualCopy {title:string;caption:string;action:string;detail:string;labels:string;keywords:string}
-export const expansionText=(id:ExpansionId,language:AppLanguage):VisualCopy=>copy[id][language]
+export const expansionText=(id:ExpansionId,language:AppLanguage):VisualCopy=>(registeredStudyCopy(language,'learnExpansion')?.[id] as VisualCopy | undefined) ?? copy[id][language]
 export const EXPANSION_SOURCES = {
  chunking:[{citation:'Cowan (2014)',url:'https://doi.org/10.1007/s10648-013-9246-y'}],
  workspace:[{citation:'Sweller, van Merriënboer & Paas (2019)',url:'https://doi.org/10.1007/s10648-019-09465-5'}],

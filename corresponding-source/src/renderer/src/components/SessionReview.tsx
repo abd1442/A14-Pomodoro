@@ -6,7 +6,9 @@ import { confirmAction } from './appDialogs'
 import { useCallback, useEffect, useState } from 'react'
 import type { RuleInput, SessionReview as Review } from '@core/api'
 import { GOAL_RESULTS } from '@core/captures'
-import { reasonLabel } from '@core/distractions'
+import { distractionSourceLabel, reasonLabel } from '@core/distractions'
+import { DESK_APP } from '@core/deskCheck'
+import { DeskLog } from './DeskLog'
 
 import { isBrowser, ruleForRow, ruleScope, switchesPer10Min, type Classification, type ProgramRow, type RuleScope } from '@core/tracking'
 import type { Id } from '@core/types'
@@ -58,6 +60,8 @@ export function SessionReview({
       {review?.goal && !hideGoal && <GoalRow sessionId={sessionId} review={review} onChanged={changed} />}
 
       <SessionTimeline parts={parts} distractions={review?.distractions ?? []} marks={review?.marks ?? []} onChanged={changed} />
+
+      <DeskLog parts={parts} onChanged={changed} />
 
       {review && <NeedsLook review={review} onChanged={changed} />}
       {review && review.programs.length > 0 && (
@@ -131,7 +135,7 @@ function NeedsLook({ review, onChanged }: { review: Review; onChanged: () => voi
                 <span className="text-sm text-muted">{chosen.length}{uiText(" selected:")}</span>
                 <Button variant="quiet" size="sm" onClick={() => void bulk('distraction:confirm')}>{uiText("Yes, distractions")}</Button>
                 <Button variant="quiet" size="sm" onClick={() => void bulk('distraction:delete')}>{uiText("Dismiss")}</Button>
-                <Button variant="ghost" size="sm" disabled={chosen.some(d=>d.kind==='website'&&!d.windowTitle)} onClick={() => void bulk('distraction:alwaysIgnore')}>{uiText("Always ignore")}</Button>
+                <Button variant="ghost" size="sm" disabled={chosen.some(d=>d.kind==='phone'||d.kind==='website'&&!d.windowTitle)} onClick={() => void bulk('distraction:alwaysIgnore')}>{uiText("Always ignore")}</Button>
               </>
             )}
           </>
@@ -156,7 +160,9 @@ function NeedsLook({ review, onChanged }: { review: Review; onChanged: () => voi
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="text-base">
               <span className="text-muted tabular-nums">{d.startedAt ? time(d.startedAt) : ''}</span> · {formatDuration(d.durationSeconds)} ·{' '}
-              {d.source === 'auto' ? (
+              {d.appName === DESK_APP ? (
+                uiText(distractionSourceLabel(d))
+              ) : d.source === 'auto' ? (
                 <span dir="auto">
                   {d.appName}
                   {d.windowTitle ? ` · ${d.windowTitle}` : ''}

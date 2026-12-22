@@ -29,17 +29,6 @@ export interface NotebookEntry {
 
 export type NotebookGroup = 'all' | 'pinned' | NotebookSource
 
-export function filterNotebook(entries: NotebookEntry[], f: { group: NotebookGroup; itemId: Id | null; query: string }): NotebookEntry[] {
-  const words = f.query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
-  return entries.filter((e) => {
-    if (f.itemId !== null && e.itemId !== f.itemId) return false
-    if (f.group === 'pinned' ? !e.pinned : f.group !== 'all' && e.source !== f.group) return false
-    if (!words.length) return true
-    const text = `${e.title}\n${e.text}\n${e.answer}`.toLocaleLowerCase()
-    return words.every((w) => text.includes(w))
-  })
-}
-
 /** Leitner boxes: a card that is recalled moves up a box and waits longer; a miss returns to the first. */
 const BOX_DAYS = [0, 1, 3, 7, 16, 35] as const
 export type ReviewGrade = 'again' | 'partly' | 'got'

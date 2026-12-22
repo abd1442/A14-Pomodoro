@@ -206,21 +206,13 @@ export class LogRepo {
       if (!e) out.set(id, (e = { values: {}, notes: {}, untouched: [] }))
       return e
     }
-    for (const r of this.db.prepare('SELECT block_id, field_id, value, touched FROM block_log_values').all() as {
-      block_id: number
-      field_id: number
-      value: string
-      touched: number
-    }[]) {
-      get(r.block_id).values[r.field_id] = JSON.parse(r.value) as FieldValue
-      if (!r.touched) get(r.block_id).untouched.push(r.field_id)
+    for (const r of this.db.prepare('SELECT block_id, field_id, value, touched FROM block_log_values').raw(true).all() as [number, number, string, number][]) {
+      const entry = get(r[0])
+      entry.values[r[1]] = JSON.parse(r[2]) as FieldValue
+      if (!r[3]) entry.untouched.push(r[1])
     }
-    for (const r of this.db.prepare('SELECT block_id, group_id, note FROM block_group_notes').all() as {
-      block_id: number
-      group_id: number
-      note: string
-    }[]) {
-      get(r.block_id).notes[r.group_id] = r.note
+    for (const r of this.db.prepare('SELECT block_id, group_id, note FROM block_group_notes').raw(true).all() as [number, number, string][]) {
+      get(r[0]).notes[r[1]] = r[2]
     }
     return out
   }

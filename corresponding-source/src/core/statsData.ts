@@ -220,8 +220,6 @@ export interface FactorDef {
 
 const SKIP_KEYS = new Set(['focus', 'understanding', 'progress'])
 
-const field = (schema: LogSchema, key: string): LogField | undefined => schema.fields.find((f) => f.key === key)
-
 /** The label of one answer, or labels for a multi-choice. Numbers are kept raw (binned later). */
 function answerLabels(f: LogField, value: unknown): string[] | number | null {
   if (value === null || value === undefined || value === '') return null
@@ -283,6 +281,8 @@ export function buildStatSessions(raw: StatsRaw, settings: StatsSettings): { ses
   const items = new Map(raw.items.map((i) => [i.id, i]))
   const cats = new Map(raw.categories.map((c) => [c.id, c]))
   const fieldsById = new Map(raw.schema.fields.map((f) => [f.id, f]))
+  const fieldsByKey = new Map<string, LogField>()
+  for (const f of raw.schema.fields) if (f.key) fieldsByKey.set(f.key, f)
   const groups = new Map(raw.schema.groups.map((g) => [g.id, g]))
   const sessionRows = new Map(raw.sessions.map((s) => [s.id, s]))
   const dayAnswers = new Map(raw.dayValues.map((d) => [d.day, d.values]))
@@ -331,13 +331,13 @@ export function buildStatSessions(raw: StatsRaw, settings: StatsSettings): { ses
     const startDate = new Date(start)
     const values = new Map(main.values.map((v) => [v.fieldId, v]))
     const valueOf = (key: string): RawValue | undefined => {
-      const f = field(raw.schema, key)
+      const f = fieldsByKey.get(key)
       return f ? values.get(f.id) : undefined
     }
     const hours = item ? hoursBefore(main.itemId, start, item.hoursBefore) : 0
     const stage = stageFor(hours, settings.stages)
     const distractions: StatDistraction[] = parts.flatMap((p) =>
-      p.distractions.map((d) => ({ ...d, itemId: p.itemId, label: d.source === 'auto' && d.app ? siteOf(d.app, d.title ?? '').label : null }))
+      p.distractions.map((d) => ({ ...d, itemId: p.itemId, label: d.source === 'auto' && d.kind === 'phone' ? 'Phone' : d.source === 'auto' && d.app ? siteOf(d.app, d.title ?? '').label : null }))
     )
     const lost = distractions.filter((d) => countsAsLost(d))
     const stats = {

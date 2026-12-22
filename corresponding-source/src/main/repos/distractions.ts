@@ -4,6 +4,7 @@ import type { DistractionRow } from '@core/blocks'
 import { sessionStats, type DistractionSource } from '@core/distractions'
 import { pauseIntervals, type PauseSpan } from '@core/session'
 import { removesTime } from '@core/timeline'
+import { DESK_APP } from '@core/deskCheck'
 import { focusMsAt } from '@core/timer'
 import {
   countWindowSwitches,
@@ -62,11 +63,11 @@ export class DistractionRepo {
       this.db.prepare(`INSERT OR IGNORE INTO window_title_redactions(session_id,redacted_at,reason)
         SELECT DISTINCT b.session_id,?,'deleted' FROM blocks b WHERE b.session_id IS NOT NULL AND (
           EXISTS (SELECT 1 FROM window_activity w WHERE w.block_id=b.id) OR
-          EXISTS (SELECT 1 FROM distractions d WHERE d.block_id=b.id AND d.source='auto'))`).run(at)
+          EXISTS (SELECT 1 FROM distractions d WHERE d.block_id=b.id AND d.source='auto' AND d.kind<>'phone'))`).run(at)
       this.db.prepare(`INSERT OR IGNORE INTO window_title_redactions(block_id,redacted_at,reason)
         SELECT b.id,?,'deleted' FROM blocks b WHERE b.session_id IS NULL AND (
           EXISTS (SELECT 1 FROM window_activity w WHERE w.block_id=b.id) OR
-          EXISTS (SELECT 1 FROM distractions d WHERE d.block_id=b.id AND d.source='auto'))`).run(at)
+          EXISTS (SELECT 1 FROM distractions d WHERE d.block_id=b.id AND d.source='auto' AND d.kind<>'phone'))`).run(at)
       return {
         activityRows:this.db.prepare('UPDATE window_activity SET window_title=NULL WHERE window_title IS NOT NULL').run().changes,
         distractionRows:this.db.prepare('UPDATE distractions SET window_title=NULL WHERE window_title IS NOT NULL').run().changes
@@ -221,6 +222,18 @@ export class DistractionRepo {
     return this.insert(blockId, startedAtMs, durationSeconds, 'idle', 'away', null, null, false)
   }
 
+  /** Desk Check saw a phone in the hand (counts like a detected app) or nobody at the desk or eyes elsewhere (asked about, like no input). */
+  insertSeen(blockId: Id, startedAtMs: number, durationSeconds: number, kind: 'phone' | 'away' | 'aside' | 'ceiling'): Id {
+    return this.insert(blockId, startedAtMs, durationSeconds, kind === 'phone' ? 'auto' : 'idle', kind, DESK_APP, null, false)
+  }
+  hasSeen(blockId: Id): boolean {
+    return !!this.db.prepare('SELECT 1 FROM distractions WHERE block_id = ? AND app_name = ?').get(blockId, DESK_APP)
+  }
+  /** The camera log line starting here was corrected: what was counted from it goes. */
+  deleteSeen(blockId: Id, startedAt: string): void {
+    for (const d of this.db.prepare('SELECT id FROM distractions WHERE block_id = ? AND started_at = ? AND app_name = ?').all(blockId, startedAt, DESK_APP) as { id: Id }[]) this.delete(d.id)
+  }
+
   /**
    * A distraction added afterwards on the timeline: a Distracted spell that was
    * not logged. It goes on the part where it starts and takes its time out of focus.
@@ -276,7 +289,7 @@ export class DistractionRepo {
         const removed = pauseIntervals(this.pauses(p.id))
         const derived = deriveAutoDistractions(this.partRuns(p), rules, removed, 10, { itemId: p.item_id, sessionId: p.session_id })
         const keep = new Set(derived.map((d) => iso(d.startedAt)))
-        const existing = this.db.prepare("SELECT id, started_at, confirmed FROM distractions WHERE block_id = ? AND source = 'auto'").all(p.id) as {
+        const existing = this.db.prepare("SELECT id, started_at, confirmed FROM distractions WHERE block_id = ? AND source = 'auto' AND kind <> 'phone'").all(p.id) as {
           id: number
           started_at: string
           confirmed: number
@@ -314,7 +327,7 @@ export class DistractionRepo {
    */
   alwaysIgnore(id: Id): void {
     const d = this.row(id)
-    if (!d || d.source !== 'auto') return
+    if (!d || d.source !== 'auto' || d.kind === 'phone') return
     if(d.kind==='website'&&!d.windowTitle)throw Error('The original website title is unavailable. Edit rules in Settings or change this record directly.')
     const where = siteOf(d.appName ?? '', d.windowTitle ?? '')
     this.saveRule({ ...ruleForRow({ process: d.appName ?? '', site: where.site }), classification: 'ignore' })
@@ -361,6 +374,8 @@ export class DistractionRepo {
     if (!d) return
     this.db.transaction(() => {
       this.db.prepare('DELETE FROM distractions WHERE id = ?').run(id)
+      // "I was there" also puts the camera log right.
+      if (d.appName === DESK_APP) this.db.prepare("UPDATE presence_log SET state = 'desk' WHERE block_id = ? AND started_at = ? AND state = ?").run(d.blockId, d.startedAt, d.kind)
       if (d.startedAt && removesTime(d)) {
         const removed = this.db.prepare('DELETE FROM block_pauses WHERE block_id = ? AND started_at = ? AND ended_at IS NOT NULL').run(d.blockId, d.startedAt)
         if (removed.changes) for(const blockId of this.sessionBlockIds(this.sessionOfBlock(d.blockId)??-1).concat(d.blockId)){this.recomputeFocus(blockId);this.recomputeOffsets(blockId)}

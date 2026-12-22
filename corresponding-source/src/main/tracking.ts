@@ -39,7 +39,9 @@ export class Tracker {
     private watcher: ForegroundWatcher,
     private repo: DistractionRepo,
     private onRestNudge: (app: string) => void,
-    private observeTiming: () => void = () => {}
+    private observeTiming: () => void = () => {},
+    /** What the camera saw during a stretch without input; null when it was not watching. */
+    private seen: (start: number, end: number) => 'there' | 'away' | null = () => null
   ) {
     watcher.on('sample', (s) => this.onSample(s))
     watcher.on('status',s=>{
@@ -195,7 +197,7 @@ export class Tracker {
     const start = this.idleStart
     this.idleStart = null
     const id = blockId ?? this.state?.running?.id
-    if (id !== undefined && at - start >= IDLE_SECONDS * 1000 * 0.9) this.repo.insertIdle(id, start, (at - start) / 1000)
+    if (id !== undefined && at - start >= IDLE_SECONDS * 1000 * 0.9 && this.seen(start, at) === null) this.repo.insertIdle(id, start, (at - start) / 1000)
   }
 }
 

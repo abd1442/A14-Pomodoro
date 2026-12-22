@@ -20,7 +20,7 @@ const rows=[],failures=[]
 for(const file of files){
  const bytes=readFileSync(join(root,file))
  if(/\.(?:db(?:-wal|-shm|-journal)?|sqlite3?|pfx|pem|p12|key|log|tsbuildinfo|exe|dll|node|zip)$/i.test(file))failures.push(`${file}: unwanted file type`)
- if(!['.png','.wav'].includes(extname(file))){const text=bytes.toString('utf8');if(secrets.test(text))failures.push(`${file}: possible secret`);if(personal.test(text))failures.push(`${file}: workstation path`)}
+ if(!['.png','.wav','.tflite','.task','.onnx'].includes(extname(file))){const text=bytes.toString('utf8');if(secrets.test(text))failures.push(`${file}: possible secret`);if(personal.test(text))failures.push(`${file}: workstation path`)}
  rows.push({file,bytes:bytes.length,sha256:hash(bytes)})
 }
 // Validate local documentation links without fetching external resources.

@@ -5,6 +5,7 @@ import type { LogValues } from './logfields'
 import { DEFAULT_REST_RULES, DEFAULT_REST_SUGGESTIONS, type RestRules } from './rest'
 import type { Weekday } from './studyDay'
 import type { TimerMode } from './timer'
+import type { DeskPlace } from './deskCheck'
 import type { AppLanguage } from './localization'
 import type { HomeSubjectOrdering } from './homePreferences'
 
@@ -23,6 +24,13 @@ export interface AppSettings {
   foregroundTrackingEnabled: boolean
   foregroundTrackingConsentVersion: 0 | 1
   foregroundTrackingTitlesEnabled: boolean
+  /** The camera watches for study during focus; needs its own explicit agreement. */
+  deskCheckEnabled: boolean
+  deskCheckConsentVersion: 0 | 1
+  /** Camera name; empty picks one by itself. */
+  deskCheckCamera: string
+  /** Where the screens and books are, as the user showed them. */
+  deskCheckPlaces: DeskPlace[]
   starterGuideCompleted: boolean
   defaultNotesApp: 'none' | 'notion' | 'obsidian'
   obsidianVaultPath: string
@@ -117,6 +125,10 @@ export const DEFAULT_SETTINGS: AppSettings = {
   foregroundTrackingEnabled: false,
   foregroundTrackingConsentVersion: 0,
   foregroundTrackingTitlesEnabled: false,
+  deskCheckEnabled: false,
+  deskCheckConsentVersion: 0,
+  deskCheckCamera: '',
+  deskCheckPlaces: [],
   starterGuideCompleted: true,
   defaultNotesApp: 'none',
   obsidianVaultPath: '',

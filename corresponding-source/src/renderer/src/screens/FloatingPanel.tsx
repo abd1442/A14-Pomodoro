@@ -12,6 +12,7 @@ import { useAppearance, setPanelPreparationScale } from '../store/appearance'
 import type { PickerItem } from '@core/types'
 import { useNow } from '../hooks'
 import { useSession, useSettings } from '../store/session'
+import { DeskDot } from '../components/DeskBadge'
 import './floatingPanel.css'
 
 const drag = { WebkitAppRegion: 'drag' } as React.CSSProperties
@@ -136,7 +137,7 @@ export function FloatingPanel(): React.JSX.Element {
     caption = running ? uiText('of {value0}', { value0: formatClock(r.plannedSeconds) }) : ''
     subject = uiText(r.phase === 'plan' ? 'Rest is ready to start' : r.long ? 'Long rest' : 'Rest')
     subjectColor = 'var(--fr-stage-rest)'
-    if (running) line = <div className="fp-line fp-line-track"><div className="fp-line-fill" style={{ width: `${progress * 100}%`, background: 'var(--fr-stage-rest)' }} /></div>
+    if (running) line = <div className="fp-line fp-line-track"><div className="fp-line-fill w-full origin-left rtl:origin-right" style={{ transform: `scaleX(${Math.max(0, Math.min(1, progress))})`, background: 'var(--fr-stage-rest)' }} /></div>
     buttons = (
       <>
         {running && <PanelButton onClick={call(() => window.api.invoke('rest:endEarly'))}>{uiText("End rest")}</PanelButton>}
@@ -187,6 +188,7 @@ export function FloatingPanel(): React.JSX.Element {
           </svg>
         </button>
       )}
+      {state.running && !state.recovery && <DeskDot style={noDrag} />}
       {state.running && !state.recovery && (
         <button type="button" className="fp-icon" style={noDrag}
           title={hint('Write a note for this session', settings.hotkeyNote)}
@@ -314,6 +316,7 @@ function useLastItem(lastItemId: number | null, stage: string): PickerItem | nul
       setItem(null)
       return
     }
+    if (stage !== 'idle') return
     void window.api
       .invoke('library:listPickerItems')
       .then((items) => setItem(items.find((i) => i.id === lastItemId) ?? null))

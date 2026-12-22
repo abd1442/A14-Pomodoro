@@ -1,4 +1,5 @@
-import Database from 'better-sqlite3'
+import type Database from 'better-sqlite3'
+import { openFile } from './cipher'
 import { migrations } from './migrations'
 import { appliedVersions, applyMigrations, automaticSnapshot } from './backups'
 import { refreshDefaultColours } from './defaultColours'
@@ -6,7 +7,7 @@ import { refreshDefaultColours } from './defaultColours'
 export type Db = Database.Database
 
 export function openDatabase(file: string, options: { snapshot?: (db:Db,file:string)=>void; migrationList?: typeof migrations } = {}): Db {
-  const db = new Database(file)
+  const db = openFile(file)
   try {
   db.pragma('journal_mode = WAL')
   db.pragma('synchronous = NORMAL')

@@ -35,7 +35,7 @@ const KIND_COLOR: Record<Exclude<LineSegment['kind'], 'focus'>, string> = {
 /** Text contrast follows the actual selected timeline colour. */
 const TEXT_ON: Record<LineSegment['kind'], string> = { focus:'var(--tf-line-focus-text)',distracted:'var(--tf-line-distracted-text)',detected:'var(--tf-line-detected-text)',idle:'var(--tf-line-idle-text)' }
 const KIND_NAME: Record<LineSegment['kind'], string> = { focus: 'Focus', distracted: 'You were distracted', detected: 'Detected app or site', idle: 'No input' }
-const KIND_LABEL: Record<LineSegment['kind'], string> = { focus: 'Focus', distracted: 'Distracted', detected: 'Detected app or site', idle: 'No input' }
+const KIND_LABEL: Record<LineSegment['kind'], string> = { focus: 'Focus', distracted: 'Distracted', detected: 'Detected', idle: 'No input' }
 const GAP_PX = 2
 
 /** Distractions that still want a decision or a reason. */
@@ -447,7 +447,7 @@ export function SessionTimeline({
             ) : (
               <>
                 <span className="font-semibold">
-                  {hovered.kind === 'focus' ? uiText("Focus · {value0}", {value0: (subjectOf.get(hovered.partId) ?? '')}) : KIND_NAME[hovered.kind]}
+                  {hovered.kind === 'detected' && spans.find((x) => x.d.id === hovered.distractionId)?.d.kind === 'phone' ? uiText('Phone seen by the camera') : hovered.kind === 'focus' ? uiText("Focus · {value0}", {value0: (subjectOf.get(hovered.partId) ?? '')}) : KIND_NAME[hovered.kind]}
                   {hovered.kind === 'detected' && !hovered.confirmed ? uiText(" (not confirmed)") : ''}
                 </span>
                 <span className="opacity-80">
@@ -477,7 +477,7 @@ export function SessionTimeline({
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
         <Legend color="var(--tf-line-focus)">{uiText("focus")}</Legend>
         {kindsPresent.has('distracted') && <Legend color={KIND_COLOR.distracted}>{uiText("distracted")}</Legend>}
-        {kindsPresent.has('detected') && <Legend color={KIND_COLOR.detected}>{uiText("detected app or site")}</Legend>}
+        {kindsPresent.has('detected') && <Legend color={KIND_COLOR.detected}>{uiText("detected")}</Legend>}
         {kindsPresent.has('idle') && <Legend color={KIND_COLOR.idle}>{uiText("no input")}</Legend>}
         {unconfirmed && <span>{uiText("? not confirmed yet")}</span>}
         {marks.some((m) => m.kind === 'stuck') && <span className="text-recall">{uiText("▼ got stuck")}</span>}
@@ -643,7 +643,7 @@ export function Actions({ d, onChanged, compact = false }: { d: DistractionRow; 
             <Button variant="quiet" size="sm" onClick={remove}>{uiText("No, dismiss")}</Button>
           </>
         )}
-        {d.source === 'auto' && (
+        {d.source === 'auto' && d.kind !== 'phone' && (
           <Button variant="ghost" size="sm" onClick={run(() => window.api.invoke('distraction:alwaysIgnore', d.id))} title={uiText("Never count this app or site again")}>{uiText("Always ignore")}</Button>
         )}
         {d.source === 'idle' && !d.confirmed && (

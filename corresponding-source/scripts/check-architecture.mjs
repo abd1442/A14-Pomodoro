@@ -229,7 +229,7 @@ function checkUnusedCode(graph, scanned, report) {
     if (mentions.get(name) === file) report(file, 1, 'Unreferenced runtime export ' + name)
   }
 
-  const entries = new Set(['src/main/index.ts', 'src/preload/index.ts', 'src/renderer/src/main.tsx'])
+  const entries = new Set(['src/main/index.ts', 'src/preload/index.ts', 'src/renderer/src/main.tsx', 'src/renderer/src/camera/main.ts', 'src/renderer/src/lock/main.ts'])
   const visited = new Set()
   function visit(file) {
     if (visited.has(file)) return

@@ -25,7 +25,7 @@ export function clipPauses(pauses:PauseSpan[],start:string,end:string|null):Paus
  */
 export function preserveCrossingIntervals(db:Db,blockId:number):void {
   const parts=db.prepare(`SELECT id,focus_started_at,focus_ended_at FROM blocks WHERE session_id=(SELECT session_id FROM blocks WHERE id=?) AND id<>? AND focus_ended_at IS NOT NULL ORDER BY focus_started_at`).all(blockId,blockId) as {id:number;focus_started_at:string;focus_ended_at:string}[]
-  for(const table of ['block_pauses','distractions','window_activity']){
+  for(const table of ['block_pauses','distractions','window_activity','presence_log']){
     const rows=db.prepare(`SELECT * FROM ${table} WHERE block_id=? ${table==='window_activity'?"AND stage='focus'":''}`).all(blockId) as Record<string,unknown>[]
     for(const row of rows){
       if(!row.started_at)continue

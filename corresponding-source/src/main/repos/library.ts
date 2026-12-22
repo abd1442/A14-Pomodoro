@@ -129,10 +129,9 @@ export class LibraryRepo {
                 COALESCE(SUM(b.focus_seconds), 0) AS focus_seconds,
                 COUNT(DISTINCT b.session_id) AS blocks,
                 MAX(b.focus_started_at) AS last_studied_at,
-                COALESCE(SUM(CASE WHEN l.progress_unit = i.default_unit AND v.block_id IS NOT NULL THEN l.progress_amount END), 0) AS progress
+                COALESCE(SUM(CASE WHEN json_extract(v.value, '$.unit') = i.default_unit AND v.block_id IS NOT NULL THEN json_extract(v.value, '$.amount') END), 0) AS progress
          FROM items i
          LEFT JOIN blocks b ON b.item_id = i.id AND b.focus_ended_at IS NOT NULL
-         LEFT JOIN block_log_core l ON l.block_id = b.id
          LEFT JOIN block_log_values v ON v.block_id = b.id AND v.field_id = ? AND v.touched = 1
          GROUP BY i.id`
       )

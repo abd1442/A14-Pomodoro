@@ -4,7 +4,7 @@ A local-first Windows workspace for focused study, recall notes and thoughtful r
 
 **Windows x64 · GPL-3.0-only · No required account**
 
-Current source and Windows release: **A14 Pomodoro 0.5.0**. Existing data/backup identities are preserved. Earlier release tags and binaries retain their original product names. See SOURCE_BUILD.md for the current build guide.
+Current source and Windows release: **A14 Pomodoro 0.7.1**. Existing data/backup identities are preserved. Earlier release tags and binaries retain their original product names. See SOURCE_BUILD.md for the current build guide.
 
 ## What it does
 
@@ -19,7 +19,9 @@ Immediate focus/recall ratings describe recorded experience. They do not demonst
 
 ## Privacy and timing
 
-Study records stay local. Foreground-window monitoring is **off by default** and needs explicit informed opt-in. Window-title collection has a separate choice; stored titles can be deleted without deleting study history. Existing backups/exports may still contain them. Local storage is not application-level encryption.
+Study records stay local. Foreground-window monitoring is **off by default** and needs explicit informed opt-in. Window-title collection has a separate choice; stored titles can be deleted without deleting study history. Existing backups/exports may still contain them. The study database and the app's own backups are encrypted on this PC (AES-256, SQLCipher format), with a recovery code and an optional password. This does not protect against malicious software running under your Windows account while the app is open; exports and older backups kept elsewhere are not encrypted.
+
+Desk Check, an optional camera log of focus time, is **off by default**. Pictures are checked in memory on the PC and discarded; only the resulting log is stored. Sharing session records with A14 LifeOS is a separate switch, also off by default.
 
 Screen lock, sleep and uncertain unobserved gaps interrupt observed study timing; unobserved time is not automatically credited. Updating does not require deleting your profile. See SOURCE_BUILD.md for setup and recovery notes.
 

@@ -9,6 +9,7 @@ import { Button } from '../components/ui'
 import { useKey, useNow } from '../hooks'
 import { sessionCommand, useSettings } from '../store/session'
 import { SessionNotes } from '../components/notebook/SessionNotes'
+import { DeskBadge } from '../components/DeskBadge'
 import { Divider, usePane } from '../components/Split'
 
 const MODE_NAMES = { flow: 'Flow', fixed: 'Fixed', adaptive: 'Adaptive' } as const
@@ -16,17 +17,44 @@ const MODE_NAMES = { flow: 'Flow', fixed: 'Fixed', adaptive: 'Adaptive' } as con
 /** A button hint with its hotkey, if one is set. */
 const hint = (text: string, key: string): string => (key ? `${uiText(text)} (${key})` : uiText(text))
 
+/** The 1-second ticking readout, kept separate so the rest of Focus and notes stay still. */
+function FocusClock({ block, distracted, since, onOvertime }: { block: RunningBlock; distracted: boolean; since: string | null; onOvertime: (over: boolean) => void }): React.JSX.Element {
+  const now = useNow(true, 1000)
+  const c = clockDisplay(block.timerMode, block.targetSeconds, sessionFocusSeconds(block, now))
+  const stage = c.overtime ? 'overtime' : 'focus'
+  const color = `var(--fr-stage-${stage})`
+  useEffect(() => { onOvertime(c.overtime) }, [c.overtime, onOvertime])
+  return (
+    <>
+      <div role="timer" aria-label={uiText('Focus')} className={`flex flex-col items-center gap-2 transition-opacity duration-700 ${distracted ? 'opacity-70' : ''}`} aria-live="off">
+        <span className="focus-digits font-timer leading-none font-normal tabular-nums transition-colors duration-700" style={{ color: `var(--fr-stage-${stage}-text)` }}>
+          {c.main}
+        </span>
+        <span className="font-timer text-lg font-normal text-muted tabular-nums">{c.overtime ? uiText("Target reached") : uiText("Target: ")} <bdi>{formatClock(block.targetSeconds)}</bdi></span>
+      </div>
+      <SessionBar block={block} now={now} accent={color} className="h-1.5 max-w-xl" />
+      <div className="min-h-7 text-base" role="status">
+        {distracted ? (
+          <span className="text-overtime">{uiText("Distracted · away ")}<span aria-live="off" className="font-timer tabular-nums">{formatClock((now - Date.parse(since!)) / 1000)}</span>
+          </span>
+        ) : (
+          <span className="text-muted">{uiText(MODE_NAMES[block.timerMode])}</span>
+        )}
+      </div>
+    </>
+  )
+}
+
 /** The focus stage: the subject, the session clock with its target, and the controls. */
 export function FocusScreen({ block }: { block: RunningBlock }): React.JSX.Element {
-  const now = useNow(true, 1000)
   const [switching, setSwitching] = useState(false)
+  const [overtime, setOvertime] = useState(() => clockDisplay(block.timerMode, block.targetSeconds, sessionFocusSeconds(block, Date.now())).overtime)
   const keys = useSettings((s) => s.settings)
   const since = distractedSince(block)
   const distracted = since !== null
   const notesOpen = keys.focusNotesOpen
   const notesWidth = usePane('focus-notes', 440)
-  const c = clockDisplay(block.timerMode, block.targetSeconds, sessionFocusSeconds(block, now))
-  const stage = c.overtime ? 'overtime' : 'focus'
+  const stage = overtime ? 'overtime' : 'focus'
   const color = `var(--fr-stage-${stage})`
   const subjects = new Set([...block.parts.map((p) => p.itemId), block.itemId]).size
 
@@ -62,21 +90,8 @@ export function FocusScreen({ block }: { block: RunningBlock }): React.JSX.Eleme
       </div>
 
       <div className="flex w-full max-w-3xl flex-col items-center gap-5">
-        <div role="timer" aria-label={uiText('Focus')} className={`flex flex-col items-center gap-2 transition-opacity duration-700 ${distracted ? 'opacity-70' : ''}`} aria-live="off">
-          <span className="focus-digits font-timer leading-none font-normal tabular-nums transition-colors duration-700" style={{ color: `var(--fr-stage-${stage}-text)` }}>
-            {c.main}
-          </span>
-          <span className="font-timer text-lg font-normal text-muted tabular-nums">{c.overtime ? uiText("Target reached") : uiText("Target: ")} <bdi>{formatClock(block.targetSeconds)}</bdi></span>
-        </div>
-        <SessionBar block={block} now={now} accent={color} className="h-1.5 max-w-xl" />
-        <div className="min-h-7 text-base" role="status">
-          {distracted ? (
-            <span className="text-overtime">{uiText("Distracted · away ")}<span aria-live="off" className="font-timer tabular-nums">{formatClock((now - Date.parse(since)) / 1000)}</span>
-            </span>
-          ) : (
-            <span className="text-muted">{uiText(MODE_NAMES[block.timerMode])}</span>
-          )}
-        </div>
+        <FocusClock block={block} distracted={distracted} since={since} onOvertime={setOvertime} />
+        <DeskBadge />
       </div>
 
       <div className="flex flex-col items-center gap-3">

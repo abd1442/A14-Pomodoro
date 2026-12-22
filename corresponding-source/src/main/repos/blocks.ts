@@ -36,18 +36,26 @@ export class BlocksRepo {
 
   /** Every finished block, reduced for the overview cards. */
   summaries(): BlockSummary[] {
-    const focusField = this.db.prepare("SELECT id FROM log_fields WHERE key = 'focus' LIMIT 1").get() as { id: number } | undefined
+    const fieldIds = new Map<string, number>()
+    for (const f of this.db.prepare("SELECT key, id FROM log_fields WHERE key IN ('focus', 'progress', 'activity')").all() as { key: string; id: number }[]) {
+      fieldIds.set(f.key, f.id)
+    }
     const rows = this.db
       .prepare(
         `SELECT b.id, b.sitting_id, b.session_id, b.item_id, b.focus_started_at, COALESCE(b.focus_seconds, 0) AS focus_seconds,
                 b.recall_text, b.review_marked, b.to_review_text, b.to_review_done, b.notes_link, b.log_status,
-                b.origin, b.timer_mode, CASE WHEN v.block_id IS NOT NULL THEN l.focus_rating ELSE NULL END AS focus_rating, l.progress_to, l.progress_unit, l.activity_id
+                b.origin, b.timer_mode,
+                CASE WHEN vf.touched = 1 THEN CAST(json_extract(vf.value, '$') AS REAL) ELSE NULL END AS focus_rating,
+                json_extract(vp.value, '$.to') AS progress_to,
+                json_extract(vp.value, '$.unit') AS progress_unit,
+                json_extract(va.value, '$') AS activity_id
          FROM blocks b
-         LEFT JOIN block_log_core l ON l.block_id = b.id
-         LEFT JOIN block_log_values v ON v.block_id = b.id AND v.field_id = ? AND v.touched = 1
+         LEFT JOIN block_log_values vf ON vf.block_id = b.id AND vf.field_id = ?
+         LEFT JOIN block_log_values vp ON vp.block_id = b.id AND vp.field_id = ?
+         LEFT JOIN block_log_values va ON va.block_id = b.id AND va.field_id = ?
          WHERE b.focus_ended_at IS NOT NULL`
       )
-      .all(focusField?.id ?? -1) as Record<string, unknown>[]
+      .all(fieldIds.get('focus') ?? -1, fieldIds.get('progress') ?? -1, fieldIds.get('activity') ?? -1) as Record<string, unknown>[]
     return rows.map((r) => ({
       id: r.id as number,
       sittingId: r.sitting_id as number,

@@ -1,6 +1,6 @@
 {
   "productName": "A14 Pomodoro",
-  "version": "0.5.0",
+  "version": "0.7.1",
   "captured": "2026-12-22",
   "fictionalOnly": true,
   "mainTheme": "t3-dark (Neutral Pro Dark — Black + Rose Crimson)",
@@ -12,6 +12,12 @@
       "width": 2224,
       "height": 1016,
       "sha256": "4beba2902b3eb1d75252010aaa146886584d25f1a612ac94c7146260f70f3f5b"
+    },
+    {
+      "file": "data-locked.png",
+      "width": 2200,
+      "height": 1888,
+      "sha256": "3f5a4f648a75d4cc926f3887922d117a037331c2d2350d43a9c57fca10f61802"
     },
     {
       "file": "history.png",
@@ -135,5 +141,5 @@
     }
   ],
   "status": "unreleased-development",
-  "note": "Home, Notes, History, Subjects and Learn were captured from 0.5.0. The other captures are from 0.4.0, whose screens are unchanged apart from the sidebar."
+  "note": "The locked-data picture was captured from 0.7.1. Home, Notes, History, Subjects and Learn were captured from 0.5.0 and the others from 0.4.0; small details may differ."
 }

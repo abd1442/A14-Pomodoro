@@ -15,7 +15,10 @@ import type { Appearance } from './appearance'
 import type { NoteInput, QuickNoteInput, StudyNote } from './notes'
 import type { NotebookEntry, ReviewGrade } from './notebook'
 import type { StudyToolsData, ComparisonView, StudyExperiment, WeeklyReflection } from './studyTools'
+import type { DeskConfig, DeskEntry, DeskLook, DeskState, DeskStatus } from './deskCheck'
 import type { DistractionRow, HistorySitting, Rating, RecallInput } from './blocks'
+import type { ExportPreview, ExportRequest } from './dataExport'
+import type { LockInfo, ProtectionStatus } from './dataProtection'
 import type { AppRule, Classification, ProgramRow, RuleScope } from './tracking'
 import type { GoalResult, MarkKind, SessionMark } from './captures'
 import type { FieldOption, FieldType, GroupNotes, LogField, LogGroup, LogSchema, LogValues, ScaleConfig, Section } from './logfields'
@@ -92,8 +95,13 @@ export type TrackingStatus = { state: 'stopped' } | { state: 'running' } | { sta
 
 export type { StartBlockInput } from './session'
 
+/** `locked`: LifeOS needs the shared file; `sharing`: that file is on. */
+export interface LifeosLinkStatus {state:'synced'|'waiting'|'offline'|'error';auto:true;producerOnline:boolean;lastSyncAt?:string;changedAt?:string;revision?:number;message?:string;locked?:boolean;sharing?:boolean}
+
 export interface IpcContract {
-  'coach:syncStatus': {args:[];result:{state:'synced'|'waiting'|'offline'|'error';auto:true;producerOnline:boolean;lastSyncAt?:string;changedAt?:string;revision?:number;message?:string}}
+  'coach:syncStatus': {args:[];result:LifeosLinkStatus}
+  'lifeos:share': {args:[on:boolean];result:LifeosLinkStatus}
+  'lifeos:copyCode': {args:[];result:string}
   'learn:get': {args:[];result:LearnState}
   'learn:act': {args:[action:LearnAction];result:LearnState}
   'advice:choose': {args:[surface:AdviceSurface,intent:AdviceIntent,another:boolean];result:string|null}
@@ -110,7 +118,21 @@ export interface IpcContract {
   'preparation:confirm': {args:[quickForSitting?:boolean];result:SessionState}
   'preparation:cancel': {args:[];result:void}
   'backup:create': { args: []; result: {name:string} | null }
-  'backup:inspectRestore': { args: []; result: {token:string;name:string;schema:number;bytes:number} | null }
+  /** 'locked': made on another PC or installation; it needs that one's recovery code first. */
+  'backup:inspectRestore': { args: []; result: {token:string;name:string;bytes:number;locked:boolean} | null }
+  'backup:unlock': { args: [token:string,code:string]; result: boolean }
+  'lock:info': { args: []; result: LockInfo }
+  'lock:open': { args: [kind:'password'|'code',text:string]; result: boolean }
+  'protection:status': { args: []; result: ProtectionStatus }
+  /** The recovery code, for showing and copying. With a password on, the password is asked again. */
+  'protection:code': { args: [password:string|null]; result: string }
+  'protection:saveCode': { args: [password:string|null]; result: string|null }
+  'protection:codeKept': { args: []; result: ProtectionStatus }
+  'protection:setPassword': { args: [current:string|null,next:string|null]; result: ProtectionStatus }
+  'export:preview': { args: [request:ExportRequest]; result: ExportPreview }
+  'export:copy': { args: [request:ExportRequest]; result: void }
+  'export:save': { args: [request:ExportRequest]; result: string|null }
+  'export:reveal': { args: []; result: void }
   'backup:restore': { args: [token:string]; result: void }
   'backup:reveal': { args: []; result: void }
   'backup:openFolder': { args: []; result: void }
@@ -237,6 +259,19 @@ export interface IpcContract {
   'hotkeys:status': { args: []; result: HotkeyStatus }
   'tracking:deleteTitles': { args: []; result: { activityRows: number; distractionRows: number } }
   'tracking:status': { args: []; result: TrackingStatus }
+  'desk:status': { args: []; result: DeskStatus }
+  /** Camera off (or on again) for the rest of this session. */
+  'desk:pause': { args: [paused: boolean]; result: void }
+  /** The live test in Settings. */
+  'desk:test': { args: [on: boolean]; result: void }
+  'desk:log': { args: [blockIds: Id[]]; result: DeskEntry[] }
+  'desk:correct': { args: [id: number, state: DeskState]; result: void }
+  'desk:deleteLog': { args: []; result: number }
+  /** Only the hidden camera page may use the next four. */
+  'desk:config': { args: []; result: DeskConfig }
+  'desk:cameras': { args: [names: string[]]; result: void }
+  'desk:look': { args: [look: DeskLook]; result: void }
+  'desk:failed': { args: [reason: string]; result: void }
   'session:finishWrapUp': { args:[entries:LogEntry[],destination:'finish'|'break'|'next'];result:SessionState }
   'session:submitLog': { args: [entries: LogEntry[]]; result: SessionState }
   'recall:save': { args: [blockId: Id, recall: RecallInput]; result: void }
@@ -288,7 +323,11 @@ export interface EventContract {
   'preparation:changed': Preparation|null
   'study:changed': null
   'tracking:changed': TrackingStatus
+  'desk:changed': DeskStatus
+  'desk:seen': DeskLook
+  'desk:configure': DeskConfig
   'clock:changed': null
+  'window:visible': boolean
   'tools:changed': null
   'session:changed': SessionState
   'session:targetReached': { blockId: Id }

@@ -1,5 +1,6 @@
 // Distractions: the reasons offered after "Back", where a distraction came
 // from, and the numbers and quality label of a session.
+import { DESK_APP } from './deskCheck'
 import { mergeIntervals } from './timer'
 
 /** A reason for a distraction. Stored by id in distractions.kind; the user can rename, reorder and archive them. */
@@ -95,7 +96,7 @@ const SOURCE_LABEL: Record<DistractionSource, string> = {
 }
 
 /** Quick's Pause is an observed timer action, not a claimed distraction cause. */
-export const distractionSourceLabel=(d:{source:DistractionSource;kind:string}):string=>d.kind==='timer-pause'?'Timer pause':SOURCE_LABEL[d.source]
+export const distractionSourceLabel=(d:{source:DistractionSource;kind:string;appName?:string|null}):string=>d.kind==='timer-pause'?'Timer pause':d.source==='auto'&&d.kind==='phone'?'Phone seen by the camera':d.appName===DESK_APP?(d.kind==='aside'||d.kind==='ceiling'?'Camera: looking away from the work':'Camera: nobody at the desk'):SOURCE_LABEL[d.source]
 
 /** What the session numbers need to know about one distraction. */
 export interface LostSpan {

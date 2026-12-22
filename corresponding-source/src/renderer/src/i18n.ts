@@ -1,6 +1,7 @@
-import { dictionaries } from './initialCatalogs'
+import { dictionaries, studyCopy } from './initialCatalogs'
 import { useSyncExternalStore } from 'react'
 import { normalizeLanguage, registerCatalog, translate, type AppLanguage } from '@core/localization'
+import { registerStudyCopy } from '@core/studyCopyRegistry'
 import { fieldDisplay, groupDisplayName, scaleDisplay } from '@core/localizedFields'
 import type { LogField, LogGroup, ScaleConfig } from '@core/logfields'
 import { localizedDuration } from '@core/localizedDuration'
@@ -42,9 +43,13 @@ function requestLanguage(value: unknown): Promise<void> {
     applyLanguage(next)
     return loading = Promise.resolve()
   }
-  loading = dictionaries[next]().then(module => {
+  loading = Promise.all([
+    dictionaries[next](),
+    studyCopy[next]().catch(() => null)
+  ]).then(([module, copyModule]) => {
     if (requested !== next) return
     registerCatalog(next,module.default)
+    if (copyModule) registerStudyCopy(next, copyModule.default)
     applyLanguage(next)
   }).catch(error => {
     if (requested !== next) return

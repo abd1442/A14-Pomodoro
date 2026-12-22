@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>A14 Pomodoro</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'"
+    />
+    <style>
+      :root { --bg: #f7f7f4; --surface: #fff; --border: #d9d8d3; --text: #1b1c1e; --muted: #5d5e62; --accent: #1b1c1e; --on: #fff; --bad: #a3282e; }
+      :root.dark { --bg: #101113; --surface: #191a1d; --border: #34363b; --text: #f2f2f2; --muted: #a9abb1; --accent: #f2f2f2; --on: #101113; --bad: #ff8f8f; }
+      * { box-sizing: border-box; }
+      body { margin: 0; height: 100vh; background: var(--bg); color: var(--text); font: 15px/1.5 'Segoe UI Variable Text', 'Segoe UI', sans-serif; display: grid; grid-template-rows: 36px 1fr; user-select: none; }
+      header { -webkit-app-region: drag; }
+      form { padding: 12px 40px 36px; display: flex; flex-direction: column; }
+      svg { display: block; margin-bottom: 18px; }
+      h1 { font-size: 23px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; }
+      p { margin: 0; color: var(--muted); }
+      label { margin-top: 20px; font-size: 14px; }
+      input { display: block; width: 100%; height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; }
+      input.code { font-family: Consolas, monospace; letter-spacing: 0.02em; font-size: 14px; }
+      input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      #wrong { min-height: 24px; margin-top: 6px; font-size: 14px; color: var(--bad); }
+      button { font: inherit; cursor: pointer; }
+      #go { height: 44px; margin-top: 4px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on); font-weight: 600; }
+      #go:disabled { opacity: 0.6; cursor: default; }
+      #other { align-self: flex-start; margin-top: 12px; padding: 6px 0; border: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+      #honest { margin-top: auto; font-size: 13px; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header></header>
+    <form hidden>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2" /></svg>
+      <h1></h1>
+      <p id="why"></p>
+      <label><span></span><input autocomplete="off" spellcheck="false" aria-describedby="wrong" /></label>
+      <p id="wrong" role="alert"></p>
+      <button id="go" type="submit"></button>
+      <button id="other" type="button"></button>
+      <p id="honest"></p>
+    </form>
+    <script type="module" src="/src/lock/main.ts"></script>
+  </body>
+</html>

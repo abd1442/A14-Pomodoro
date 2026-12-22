@@ -1,5 +1,6 @@
 import copy from './strategyVisualCopy.json'
 import type { AppLanguage } from './localization'
+import { registeredStudyCopy } from './studyCopyRegistry'
 
 // Each canonical action gets its own visual argument. Related field-guide
 // artwork is reused only when it explains that action, not merely its topic.
@@ -31,4 +32,4 @@ export const STRATEGY_VISUALS = {
 } as const
 export type StrategyVisualId=keyof typeof STRATEGY_VISUALS
 export type StrategySceneId=keyof typeof copy
-export const strategySceneText=(id:StrategySceneId,language:AppLanguage)=>copy[id][language]
+export const strategySceneText=(id:StrategySceneId,language:AppLanguage)=>(registeredStudyCopy(language,'strategyVisual')?.[id] as (typeof copy)[StrategySceneId][AppLanguage] | undefined) ?? copy[id][language]

@@ -1,6 +1,6 @@
 import { useCallback, useDeferredValue, useEffect, useMemo } from 'react'
 import { QUALITY_LABEL, type Quality } from '@core/distractions'
-import { filterBlocks, filterByQuality, flattenBlocks, rangeFor, type GroupBy, type RangePreset } from '@core/history'
+import { blockWrittenText, filterBlocks, filterByQuality, flattenBlocks, rangeFor, type GroupBy, type RangePreset } from '@core/history'
 import { categoryAndChildren, categoryTree } from '@core/library'
 import { fieldByKey } from '@core/logfields'
 import { addDays, weekStartKey } from '@core/studyDay'
@@ -50,6 +50,7 @@ export function HistoryTab(): React.JSX.Element {
   const range = rangeFor(preset, today, weekStartsOn, view.custom ?? { from: addDays(today, -6), to: today })
   const categoryIds = useMemo(() => (categoryId ? categoryAndChildren(categories, categoryId) : null), [categories, categoryId])
   const entries = useNotebook((s) => s.entries)
+  const blockText = useMemo(() => new Map(all.map((b) => [b.id, blockWrittenText(b, schema).toLocaleLowerCase()])), [all, schema])
   const written = useMemo(() => entries.filter((e) => e.sessionId !== null).map((e) => ({ session: e.sessionId, text: `${e.title}\n${e.text}\n${e.answer}`.toLocaleLowerCase() })), [entries])
   /** Search also finds sessions through the notes written in them. */
   const scope = useCallback((ranged: boolean, item: Id | null) => {
@@ -57,13 +58,14 @@ export function HistoryTab(): React.JSX.Element {
     const base = filterBlocks(all, { range: r, itemIds: item ? [item] : null, categoryIds, activityId, query: '' }, schema, categoryOf)
     const q = query.trim().toLocaleLowerCase()
     if (!q) return filterByQuality(base, quality, thresholds)
-    const direct = new Set(filterBlocks(base, { range: { from: null, to: null }, itemIds: null, categoryIds: null, activityId: null, query }, schema, categoryOf).map((b) => b.id))
-    const noted = new Set(written.filter((e) => e.text.includes(q)).map((e) => e.session))
-    return filterByQuality(base.filter((b) => direct.has(b.id) || noted.has(b.sessionId)), quality, thresholds)
-  }, [all, range.from, range.to, categoryIds, activityId, query, schema, categoryOf, quality, thresholds, written])
+    const noted = new Set<Id | null>()
+    for (const e of written) if (e.text.includes(q)) noted.add(e.session)
+    return filterByQuality(base.filter((b) => (blockText.get(b.id) ?? '').includes(q) || noted.has(b.sessionId)), quality, thresholds)
+  }, [all, range.from, range.to, categoryIds, activityId, query, schema, categoryOf, quality, thresholds, written, blockText])
+  const hasRange = range.from !== null || range.to !== null
   const ranged = useMemo(() => scope(true, itemId), [scope, itemId])
-  const unranged = useMemo(() => scope(false, itemId), [scope, itemId])
-  const subjects = useMemo(() => scope(true, null), [scope])
+  const unranged = useMemo(() => (hasRange ? scope(false, itemId) : ranged), [hasRange, scope, itemId, ranged])
+  const subjects = useMemo(() => (itemId !== null ? scope(true, null) : ranged), [itemId, scope, ranged])
   const activityField = fieldByKey(schema, 'activity')
   const activities = activityField ? displayField(activityField).options.filter((o) => !o.archived) : []
   const calendar = mode === 'week' || mode === 'month'

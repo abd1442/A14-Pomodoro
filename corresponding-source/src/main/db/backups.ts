@@ -4,8 +4,11 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { migrations, type Migration } from './migrations'
 import { schemaTokens } from './schemaTokens'
+import { currentKey, encryptFile, hasDatabaseKey, isPlainDatabase, openFile, rekeyFile } from './cipher'
 
 export interface BackupInfo { name: string; schema: number; bytes: number; demo: boolean }
+/** An encrypted file that the current key does not open: a backup from another PC or installation. */
+export class LockedBackupError extends Error { constructor(){super('This backup is locked. Enter the recovery code it was made with.')} }
 const maxVersion = Math.max(...migrations.map((m) => m.version))
 
 export function appliedVersions(db: Database.Database): number[] {
@@ -14,10 +17,11 @@ export function appliedVersions(db: Database.Database): number[] {
 }
 
 /** Validate a standalone app database without migrating or modifying it. */
-export function validateBackup(file: string): BackupInfo {
+export function validateBackup(file: string, key?: string): BackupInfo {
   if (!existsSync(file) || !lstatSync(file).isFile() || statSync(file).size < 512) throw new Error('Choose a complete A14 Pomodoro database backup.')
-  const db = new Database(file,{readonly:true,fileMustExist:true})
+  const db = openFile(file,{readonly:true,fileMustExist:true},key)
   try {
+    if(!isPlainDatabase(file))try{db.prepare('SELECT count(*) FROM sqlite_master').get()}catch{throw new LockedBackupError()}
     if (db.pragma('integrity_check',{simple:true}) !== 'ok') throw new Error('The backup is damaged.')
     if ((db.pragma('foreign_key_check') as unknown[]).length) throw new Error('The backup contains broken record relationships.')
     const versions=appliedVersions(db)
@@ -54,7 +58,7 @@ function remove(file: string): void { if(existsSync(file))unlinkSync(file) }
 /** SQLite VACUUM INTO reads a consistent live snapshot, including WAL content.
  * Only a validated, flushed temporary file is published; existing backups are never overwritten.
  */
-export function snapshot(db: Database.Database, destination: string): BackupInfo {
+export function snapshot(db: Database.Database, destination: string, key?: string): BackupInfo {
   const file=resolve(destination)
   if(db.inTransaction)throw new Error('Wait for the current data operation to finish before backing up.')
   if(existsSync(file))throw new Error('A file already exists there. Choose a new backup name.')
@@ -62,7 +66,7 @@ export function snapshot(db: Database.Database, destination: string): BackupInfo
   const temp=join(dirname(file),`.focusrecall-snapshot-${randomUUID()}.partial`)
   try {
     db.prepare('VACUUM main INTO ?').run(temp)
-    const info=validateBackup(temp);flush(temp)
+    const info=validateBackup(temp,key);flush(temp)
     // Reserve the destination exclusively, then atomically replace our empty
     // reservation. Unlike hard links, this works on common external drives too.
     const reservation=openSync(file,'wx');closeSync(reservation)
@@ -98,23 +102,29 @@ function readJournal(file:string):RestoreJournal|null {
   return j
 }
 
+/** Give a copy of a backup from elsewhere this installation's own key. */
+function adopt(stage:string,key:string):void {
+  if(isPlainDatabase(stage))return
+  rekeyFile(stage,key,currentKey());validateBackup(stage);flush(stage)
+}
+
 /** Prepare everything while the current connection is alive. Installation happens only after restart. */
-export function prepareRestore(db:Database.Database,file:string,backup:string):void {
+export function prepareRestore(db:Database.Database,file:string,backup:string,key?:string):void {
   if(readJournal(file))throw new Error('A restore is already pending. Restart A14 Pomodoro before trying again.')
   if(resolve(file)===resolve(backup))throw new Error('Choose a saved backup, not the active database.')
-  validateBackup(backup)
+  validateBackup(backup,key)
   const safety=join(backupFolder(file,'safety'),`before-restore-${stamp()}-${randomUUID()}.db`)
   snapshot(db,safety)
   const stage=join(dirname(file),`restore-stage-${randomUUID()}.db`)
-  const source=new Database(backup,{readonly:true,fileMustExist:true})
-  try { snapshot(source,stage);writeJournal(file,{version:1,stage:basename(stage),safety:basename(safety),phase:'prepared'}) }
+  const source=openFile(backup,{readonly:true,fileMustExist:true},key)
+  try { snapshot(source,stage,key);if(key)adopt(stage,key);writeJournal(file,{version:1,stage:basename(stage),safety:basename(safety),phase:'prepared'}) }
   catch(e){remove(stage);throw e}finally{source.close()}
 }
 
 function discardSidecars(file:string):void { remove(`${file}-wal`);remove(`${file}-shm`) }
 function closeCurrent(file:string):void {
   if(!existsSync(file))return
-  const current=new Database(file,{fileMustExist:true})
+  const current=openFile(file,{fileMustExist:true})
   try{const result=current.pragma('wal_checkpoint(TRUNCATE)') as {busy:number}[];if(result.some((r)=>r.busy))throw new Error('Another process is using the study database. Close it before restoring.')}
   catch(error){if(!['SQLITE_NOTADB','SQLITE_CORRUPT'].includes((error as {code?:string}).code??''))throw error}
   finally{current.close()}
@@ -138,6 +148,7 @@ export function installPendingRestore(file:string,open:(file:string)=>Database.D
     }
     writeJournal(file,{...j,phase:'installed'})
     validateBackup(file)
+    if(hasDatabaseKey())encryptFile(file) // A readable older backup is locked as it comes back.
     restored=open(file) // Older compatible backups pass through protected migrations.
     validateBackup(file)
     remove(journalFile(file));return restored
@@ -149,7 +160,7 @@ export function installPendingRestore(file:string,open:(file:string)=>Database.D
     writeJournal(file,{...j,phase:'rollingBack',error:String(error)})
     validateBackup(safety);closeCurrent(file)
     const rollback=join(dirname(file),`restore-stage-${randomUUID()}.db`)
-    const source=new Database(safety,{readonly:true,fileMustExist:true})
+    const source=openFile(safety,{readonly:true,fileMustExist:true})
     try{snapshot(source,rollback)}finally{source.close()}
     discardSidecars(file);renameSync(rollback,file);flush(file);validateBackup(file)
     writeJournal(file,{...j,phase:'failed',error:String(error)})

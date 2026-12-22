@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <sub><b>Windows x64</b> &nbsp;·&nbsp; <b>v0.5.0</b> &nbsp;·&nbsp; <b>English</b> &nbsp;·&nbsp; <b>GPL-3.0-only</b></sub>
+  <sub><b>Windows x64</b> &nbsp;·&nbsp; <b>v0.7.1</b> &nbsp;·&nbsp; <b>English</b> &nbsp;·&nbsp; <b>GPL-3.0-only</b></sub>
 </p>
 
 <p align="center">
@@ -25,6 +25,7 @@
   <a href="#two-ways-to-study">Modes</a> &nbsp;·&nbsp;
   <a href="#a-full-mode-session">Study cycle</a> &nbsp;·&nbsp;
   <a href="#the-floating-timer">Timer</a> &nbsp;·&nbsp;
+  <a href="#desk-check">Desk Check</a> &nbsp;·&nbsp;
   <a href="#notes">Notes</a> &nbsp;·&nbsp;
   <a href="#history-and-notes">History</a> &nbsp;·&nbsp;
   <a href="#subjects">Subjects</a> &nbsp;·&nbsp;
@@ -54,16 +55,17 @@ Use as much or as little of it as you like. Notes, ratings, rest timers and auto
   <tr><td><b>Notes</b></td><td>Recall notes, questions and key points in one place. Questions and key points come back for you to answer from memory.</td></tr>
   <tr><td><b>Study records</b></td><td>A logbook, week and month calendars, a page for every subject, a daily goal, and Stats that separate time from learning.</td></tr>
   <tr><td><b>Learn</b></td><td>Suggestions drawn from your own sessions, with the research behind each idea and its limits.</td></tr>
-  <tr><td><b>Local and private</b></td><td>No telemetry, ads, cloud sync or account. Verified backups in one click.</td></tr>
+  <tr><td><b>Desk Check</b></td><td>Optional and off by default. The camera notices when you pick up your phone, look away or leave, and keeps a log instead of pictures.</td></tr>
+  <tr><td><b>Local and private</b></td><td>No telemetry, ads, cloud sync or account. Your data is encrypted, with verified backups in one click.</td></tr>
 </table>
 
 <br>
 
 ## Downloads
 
-[**Download A14 Pomodoro v0.5.0 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.5.0)
+[**Download A14 Pomodoro v0.7.1 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.7.1)
 
-**0.5.0 · Windows x64 · Unsigned release.** [Release notes and limitations](RELEASE_NOTES.md) · [Matching source](SOURCE_NOTICE.md) · [Checksums](SHA256SUMS.txt).
+**0.7.1 · Windows x64 · Unsigned release.** [Release notes and limitations](RELEASE_NOTES.md) · [Matching source](SOURCE_NOTICE.md) · [Checksums](SHA256SUMS.txt).
 
 If you already use A14 Pomodoro, back up your records in Settings and quit through the tray icon before installing. Your study data is kept.
 
@@ -150,6 +152,18 @@ A short, specific goal helps: *"Explain how insulation changes a wall's U-value"
 - During rest the panel counts down the break and offers **End rest** or **Start next session**.
 - Drag the panel anywhere. If you close it, **Panel** in the sidebar or **Show timer** brings it back.
 - Every panel action is also available from the main window, by keyboard.
+
+<br>
+
+## Desk Check
+
+Desk Check is optional and **off** until you turn it on in **Settings → General → Desk Check**. During active Focus, the camera estimates whether you are looking at the screen or your book, looking somewhere else, on your phone, standing up or away.
+
+- **On the phone** for 10 seconds or more counts as a distraction. If you were away for a minute or more, the app asks you about it.
+- History shows a time line for the session. **Not right?** corrects a line, and you can delete the whole log.
+- **No picture, video or sound is saved or sent.** Each picture is checked in memory on your PC and thrown away. A camera sign shows while it is on.
+
+These are estimates and they can be wrong. It cannot see a phone under the desk, and it cannot tell reading from daydreaming. In tests on 80 public photos of people with phones it found 50, and it raised no false alarm in 130 photos without one; the detector was tuned on those same photos, so expect less in real use.
 
 <br>
 
@@ -267,7 +281,15 @@ Open **Settings → Appearance** and choose **Light**, **Dark** or **Follow Wind
 - Study records stay on your computer. There is **no telemetry, advertising, cloud sync or automatic update check**, and no account.
 - **Automatic tracking is off** by default. If you turn it on, it samples app names during Focus and Rest only. It never captures keystrokes, screenshots or page content.
 - **Window titles** are a separate opt-in, because titles can contain private text. **Delete window titles** removes them from your profile and keeps your study history; copies in older backups or exports are not touched.
-- Databases and backups are **not encrypted**. Protect your Windows account and wherever you keep backups.
+- Your study database and the backups in the app's own folder are **encrypted** (AES-256). Without a password, Windows keeps the key for your account, so a stolen disk or a copied file cannot be read. Add a **password** in Settings if you want to be asked for it at each start.
+- **Save the recovery code** the app offers you, away from the PC. It opens your data and every backup on any PC. If you lose both the password and the code, nobody can recover the data.
+- **Your data leaves only when you hand it over.** **Settings → General → Data → Export my data** makes a file for an AI assistant or another app, and you choose what goes in it.
+- **Share with A14 LifeOS** is a separate switch, off by default. It shares subjects, session times and ratings with that one app, never your notes or recall text.
+- Encryption does not stop harmful software that runs on your account while the app is open. Exports, and older backups kept elsewhere, are not encrypted.
+
+<p align="center">
+  <img src="assets/readme/data-locked.png" alt="Data settings: Your data is locked, with a button to save the recovery code and one to add a password, above Export my data with a choice of what to include and a preview" width="760">
+</p>
 
 [Full privacy information](PRIVACY.md)
 
@@ -287,6 +309,8 @@ Before installing an update:
 2. Use **Back Up Data** and keep a copy somewhere else. Back up an Obsidian vault separately.
 3. Quit the app from its tray icon, then run the new installer.
 4. Reopen it and check your subjects, a recent session and your notes.
+
+**Coming from 0.5.0 or older:** the first start of this version locks your existing data and offers you a recovery code. Save it. Older versions of the app cannot open the data after that.
 
 Uninstalling keeps your profile. **Restore Backup** replaces the current database after checking the backup and asking you to confirm, and keeps a safety copy of what it replaced. Never delete profile folders or database files to fix a problem; see [troubleshooting](docs/USER_GUIDE.md#if-something-goes-wrong).
 
@@ -318,7 +342,7 @@ The [user guide](docs/USER_GUIDE.md) has every screen in detail and more trouble
 
 A14 Pomodoro's original code is licensed **GPL-3.0-only**. [License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Source package information](SOURCE_NOTICE.md) · [Application source and build guide](corresponding-source/SOURCE_BUILD.md)
 
-The source on `main` and in the release's source package matches A14 Pomodoro v0.5.0, as explained in [SOURCE_NOTICE.md](SOURCE_NOTICE.md).
+The source on `main` and in the release's source package matches A14 Pomodoro v0.7.1, as explained in [SOURCE_NOTICE.md](SOURCE_NOTICE.md).
 
 Screenshots show a development capture running with a fictional profile: made-up subjects, sessions and notes. They are unedited captures, cropped and arranged for this page. [How they were made](screenshots/readme-captures/manifest.json).
 

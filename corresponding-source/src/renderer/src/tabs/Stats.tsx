@@ -19,11 +19,11 @@ import { reasonLabel as baseReasonLabel } from '@core/distractions'
 import { DEFAULT_ANALYSIS, type AnalysisOptions } from '@core/insights'
 import { categoryTree } from '@core/library'
 import { fieldByKey } from '@core/logfields'
-import { buildStatSessions, filterSessions, NO_FILTER, type StatsFilter } from '@core/statsData'
+import { filterSessions, NO_FILTER, type StatsFilter } from '@core/statsData'
 import { addDays } from '@core/studyDay'
 import { rangeFor } from '@core/history'
 import { useBlocks } from '../store/blocks'
-import { useStatsRaw } from '../store/kept'
+import { useBuiltStats, useStatsRaw } from '../store/kept'
 import { useLibrary } from '../store/library'
 import { useLogSchema } from '../store/logSchema'
 import { useSettings } from '../store/session'
@@ -103,10 +103,7 @@ export function StatsTab(): React.JSX.Element {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [custom, setCustom] = useState({ from: addDays(today, -29), to: today })
 
-  const built = useMemo(
-    () => (raw ? buildStatSessions(raw, { dayStart: settings.dayStart, stages: settings.learningStages, quality: settings.quality }) : null),
-    [raw, settings.dayStart, settings.learningStages, settings.quality]
-  )
+  const built = useBuiltStats(raw, { dayStart: settings.dayStart, stages: settings.learningStages, quality: settings.quality })
   const dates = useMemo((): { from: string | null; to: string | null } => {
     if (range === 'custom') return custom
     if (range === 'last-90') return { from: addDays(today, -89), to: today }
@@ -124,7 +121,7 @@ export function StatsTab(): React.JSX.Element {
   },[raw])
   const sleepFieldId=raw?.schema.fields.find(f=>f.key==='sleep-hours')?.id
   const analysisJob=useMemo(():PersonalAnalysisJob|null=>built?{
-    kind:'personal',sessions,factors:built.factors,options,
+    kind:'personal',sessions:[],sessionIds:sessions.map(s=>s.id),factors:built.factors,options,
     input:{today,all:built.sessions,sleepHours,sleepFieldKey:sleepFieldId===undefined?undefined:`field:${sleepFieldId}`},
     activities:new Map((schema.fields.find(f=>f.key==='activity')?.options??[]).map(o=>[o.id,o.label])),
     reasons:new Map(built.sessions.flatMap(s=>s.distractions.map(d=>[d.kind,baseReasonLabel(d.kind,settings.distractionReasons)] as [string,string])))

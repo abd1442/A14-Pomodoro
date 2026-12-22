@@ -55,6 +55,9 @@ export class TrayController {
   private panelOpen = false
   private pending: NodeJS.Immediate | null = null
   private forceIcon = false
+  private needsRefresh = true
+  private cachedPalette: ReturnType<typeof paletteFor> | null = null
+  private lastDark: boolean | null = null
   private disposed = false
   private appIconTheme: AppIconTheme
 
@@ -105,7 +108,7 @@ export class TrayController {
     if(this.disposed)return
     this.state = state
     const ticking=!!state.running||state.rest?.phase==='running'
-    if(ticking&&!this.ticker)this.ticker=setInterval(()=>this.schedule(),1000)
+    if(ticking&&!this.ticker)this.ticker=setInterval(()=>this.schedule(false,true),1000)
     if(!ticking&&this.ticker){clearInterval(this.ticker);this.ticker=null}
     this.schedule()
   }
@@ -114,22 +117,28 @@ export class TrayController {
 
   /** Cosmetic shell calls can be slow on Windows. Commit/show study UI first,
    * then refresh the latest tray state once, without retaining stale work. */
-  private schedule(forceIcon=false):void {
+  private schedule(forceIcon=false, fromTick=false):void {
     if(this.disposed)return
     this.forceIcon ||= forceIcon
+    if(!fromTick)this.needsRefresh=true
     if(this.pending)return
     this.pending=setImmediate(()=>{
       this.pending=null
       if(this.disposed)return
-      const force=this.forceIcon;this.forceIcon=false
-      try{this.updateMenu();this.render(force)}catch{console.error('A14 Pomodoro tray refresh failed.')}
+      const force=this.forceIcon, full=this.needsRefresh;this.forceIcon=false;this.needsRefresh=false
+      try{if(full)this.updateMenu();this.render(force,full)}catch{console.error('A14 Pomodoro tray refresh failed.')}
     })
   }
 
-  private render(forceIcon = false): void {
+  private render(forceIcon = false, refreshPalette = true): void {
     const s = this.state
     if (!s) return
-    const p = paletteFor(this.appearance(), nativeTheme.shouldUseDarkColors)
+    const dark = nativeTheme.shouldUseDarkColors
+    if (refreshPalette || forceIcon || !this.cachedPalette || this.lastDark !== dark) {
+      this.cachedPalette = paletteFor(this.appearance(), dark)
+      this.lastDark = dark
+    }
+    const p = this.cachedPalette
 
     let color = p.muted
     let ring = true

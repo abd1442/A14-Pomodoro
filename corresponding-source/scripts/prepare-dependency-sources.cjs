@@ -6,7 +6,7 @@ const lock=require('../package-lock.json'),inventory=require('../resources/legal
 (async()=>{
  const rows=[];
  for(const {name,version} of inventory){
-  const key=Object.keys(lock.packages).find(k=>k.endsWith('node_modules/'+name)&&lock.packages[k].version===version);assert.ok(key,name);
+  const key=Object.keys(lock.packages).find(k=>(k.endsWith('node_modules/'+name)||lock.packages[k].name===name)&&lock.packages[k].version===version);assert.ok(key,name);
   const p=lock.packages[key];assert.ok(/^https:\/\/registry\.npmjs\.org\//.test(p.resolved));assert.ok(p.integrity);
   const response=await fetch(p.resolved,{signal:AbortSignal.timeout(60000)});assert.ok(response.ok,p.resolved);
   const bytes=Buffer.from(await response.arrayBuffer()),algorithm=p.integrity.split('-')[0];assert.equal(algorithm,'sha512');assert.equal(crypto.createHash(algorithm).update(bytes).digest('base64'),p.integrity.slice(algorithm.length+1));

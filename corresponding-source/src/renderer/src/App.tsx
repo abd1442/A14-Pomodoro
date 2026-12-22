@@ -1,6 +1,6 @@
 import { useAppearance } from './store/appearance'
 import { t as uiText, useLanguage } from './i18n'
-import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { distractedSince, sessionFocusSeconds } from '@core/session'
 import { clockDisplay } from '@core/modes'
 import { formatClock } from '@core/timer'
@@ -16,6 +16,7 @@ import { ahead, readAhead } from './preload'
 import { WorkflowRecovery } from './components/WorkflowRecovery'
 import { AppVersion } from './components/AppVersion'
 import { StarterGuide } from './components/StarterGuide'
+import { RecoveryReminder } from './components/RecoveryReminder'
 import { AppBrandMark } from './components/AppBrandMark'
 const QuickStudy = ahead(() => import('./screens/QuickStudy').then((m) => m.QuickStudy))
 const SwitchDialog = ahead(() => import('./components/SwitchDialog').then((m) => m.SwitchDialog))
@@ -38,28 +39,39 @@ export function App(): React.JSX.Element {
   const lastContentFocus = useRef<HTMLElement | null>(null)
   const view = state.recovery ? 'recovery' : quick&&state.stage!=='recall'?`${tab}-${state.stage}`:state.running ? 'focus' : state.stage === 'recall' ? `recall-${state.step}` : state.stage === 'rest' ? `rest-${state.rest?.phase}` : between && sittingOpen ? 'between' : tab
   const previousView = useRef(view)
-  useLayoutEffect(() => {
+  useEffect(() => {
     const changed = previousView.current !== view
     previousView.current = view
     if (!loaded || !contentRef.current) return
     // A removed workflow control otherwise leaves focus on body. Preserve a
     // surviving navigation control, dialog, or deliberate input autofocus.
-    const restore = (): boolean => {
-      if (document.activeElement !== document.body) return true
-      const heading = [...contentRef.current?.querySelectorAll<HTMLElement>('h1, h2') ?? []].find((h) => h.offsetParent)
-      if (!heading) return false
+    // Defer to rAF and scope to the active page so kept-alive tabs never force
+    // synchronous layouts during a tab switch or async content update.
+    let frame = 0
+    const restore = (): void => {
+      frame = 0
+      if (document.activeElement !== document.body || !contentRef.current) return
+      const scope = contentRef.current.querySelector<HTMLElement>('[data-active-page="true"]') ?? contentRef.current
+      const heading = [...scope.querySelectorAll<HTMLElement>('h1, h2')].find((h) => h.offsetParent)
+      if (!heading) return
       heading.tabIndex = -1
       heading.focus({ preventScroll: true })
-      return true
     }
-    if (changed) restore()
+    const schedule = (): void => {
+      if (frame || document.activeElement !== document.body) return
+      frame = requestAnimationFrame(restore)
+    }
+    if (changed) schedule()
     // Some substeps load asynchronously or replace a prompt without changing
     // the session stage. Only repair focus when its previous node disappeared.
     const observer = new MutationObserver(() => {
-      if (lastContentFocus.current && !lastContentFocus.current.isConnected) restore()
+      if (lastContentFocus.current && !lastContentFocus.current.isConnected) schedule()
     })
     observer.observe(contentRef.current, { childList: true, subtree: true })
-    return () => observer.disconnect()
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
   }, [view, loaded])
 
   useEffect(readAhead, [])
@@ -105,6 +117,7 @@ export function App(): React.JSX.Element {
   return (
     <div className="app-workspace flex h-full">
       <StarterGuide/>
+      <RecoveryReminder/>
       {quick&&quickSwitch&&state.running&&<Suspense fallback={null}><SwitchDialog currentId={state.running.itemId} onClose={()=>setQuickSwitch(false)}/></Suspense>}
       {!inStage && <Sidebar />}
       <main className="relative flex min-w-0 flex-1 flex-col">

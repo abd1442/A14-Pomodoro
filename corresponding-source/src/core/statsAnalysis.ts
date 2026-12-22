@@ -8,6 +8,8 @@ import type { OutcomeKey } from './statsData'
 export interface PersonalAnalysisJob {
   kind: 'personal'
   sessions: StatSession[]
+  /** When provided, derive `sessions` from `input.all` in the worker to avoid cloning sessions twice. */
+  sessionIds?: number[]
   factors: FactorDef[]
   options: AnalysisOptions
   input: Omit<PersonalInsightInput, 'activityLabel' | 'reasonLabel'>
@@ -15,7 +17,12 @@ export interface PersonalAnalysisJob {
   reasons: Map<string,string>
 }
 export function personalAnalysis(job: PersonalAnalysisJob): ReturnType<typeof generatePersonalInsights> {
-  return generatePersonalInsights(job.sessions,job.factors,job.options,{
+  let sessions = job.sessions
+  if (job.sessionIds && !sessions.length && job.sessionIds.length && job.input.all) {
+    const keep = new Set(job.sessionIds)
+    sessions = job.input.all.filter((s) => keep.has(s.id))
+  }
+  return generatePersonalInsights(sessions,job.factors,job.options,{
     ...job.input,
     activityLabel:id=>job.activities.get(id)??id,
     reasonLabel:id=>job.reasons.get(id)??id

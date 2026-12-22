@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react'
 import { useSession } from './store/session'
 
+let windowVisible = true
+const visibilityListeners = new Set<() => void>()
+if (typeof window !== 'undefined' && window.api?.on) {
+  window.api.on('window:visible', (visible) => {
+    if (windowVisible === visible) return
+    windowVisible = visible
+    for (const listener of visibilityListeners) listener()
+  })
+}
+
 /** Current time in ms, refreshed on an interval while `active`. */
 export function useNow(active = true, intervalMs = 250): number {
   const offset = useSession(s => s.state.clockOffsetMs ?? 0)
@@ -11,14 +21,20 @@ export function useNow(active = true, intervalMs = 250): number {
     const sync = (): void => {
       clearInterval(id)
       id = undefined
-      if (document.hidden) return
+      if (document.hidden || !windowVisible) return
       setNow(Date.now())
       id = setInterval(() => setNow(Date.now()), intervalMs)
     }
     sync()
     document.addEventListener('visibilitychange', sync)
+    visibilityListeners.add(sync)
     const off = window.api.on('clock:changed', sync)
-    return () => { clearInterval(id); document.removeEventListener('visibilitychange', sync); off() }
+    return () => {
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', sync)
+      visibilityListeners.delete(sync)
+      off()
+    }
   }, [active, intervalMs])
   return now + offset
 }

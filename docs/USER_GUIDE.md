@@ -1,6 +1,6 @@
 # A14 Pomodoro user guide
 
-> **Version 0.5.0:** Notes is a new page, Library is now **Subjects**, and History and Learn were redesigned. Those sections below are up to date. Other sections and pictures were written for an earlier version, so small details may look different.
+> **Version 0.7.1:** your data is now encrypted, Desk Check and Export my data are new, and the privacy section below is up to date. Some pictures were made with an earlier version, so small details may look different.
 
 This guide follows Windows **A14 Pomodoro Beta 5 (0.1.6-beta.5)**. Save for later on Recall/Log preserves unfinished drafts, History retains its browsing scope, saved notes offer Show more, and standalone notes can be deleted locally while exported copies remain. Parked Thoughts and automatic Resume reason prompts have been removed; the bottom calendar stays visible while scrolling. The Linux/macOS Beta 1 downloads are unchanged: [guide for that version](https://github.com/abd1442/A14-Pomodoro/blob/v0.1.1-beta.1/docs/USER_GUIDE.md).
 
@@ -183,7 +183,11 @@ Study data stays local: no telemetry, advertising, cloud sync or automatic updat
 
 **Delete window titles** removes stored titles in the current profile while preserving study history and saved classifications. Finish the current study workflow before using it. It also turns future title collection off. It does not delete copies in backups, exports or synced folders; restoring an older backup can bring titles/settings back.
 
-A14 Pomodoro does not encrypt local databases or backups. Protect your Windows account and backup storage. External links and optional services have their own privacy policies. [Full privacy information](../PRIVACY.md)
+**Desk Check** is off by default. If you turn it on, the camera estimates during Focus whether you are at the desk, on your phone, looking away or gone. Pictures are checked in memory and thrown away; only the log is kept, and Settings can delete it.
+
+**Your data is locked.** Your study database and the backups in the app's own folder are **encrypted** (AES-256). Without a password, Windows keeps the key for your account, so a stolen disk or a copied file cannot be read. Add a **password** in Settings if you want to be asked for it at each start. Save the **recovery code** away from this PC: it opens your data and backups on any PC, and nobody can recover the data if you lose both the password and the code. To give data to another app or an AI assistant, use **Export my data** in Settings and choose what goes in the file. Exports are not encrypted.
+
+**Share with A14 LifeOS** is off by default. It shares subjects, session times and ratings with that app through a code you copy once. External links and optional services have their own privacy policies. [Full privacy information](../PRIVACY.md)
 
 ## Install, update and protect your records
 
@@ -199,7 +203,7 @@ Before an update:
 2. In Settings, use **Back Up Data** and confirm verification succeeds.
 3. Keep a separate copy somewhere safe. Back up any external Obsidian vault separately.
 4. Quit A14 Pomodoro through its tray menu, then run the approved installer using the existing installation scope and destination.
-5. Reopen and check your subjects, a recent session, preferences and notes.
+5. Reopen and check your subjects, a recent session, preferences and notes. The first start after 0.5.0 or older locks your data and offers a recovery code: save it. Older versions cannot open the data after that.
 
 Uninstall is configured to preserve the local profile. Do not delete profile folders, databases or WAL/SHM files to update or troubleshoot. Restore replaces the current database after validation and confirmation; use it deliberately, not as a routine startup step. Keep the pre-restore safety backup.
 

@@ -233,7 +233,7 @@ export class SessionRepo {
     const setTimes = this.db.prepare('UPDATE blocks SET focus_started_at = ?, focus_ended_at = ?, last_heartbeat_at = ? WHERE id = ?')
     blockIds.forEach((id, i) => setTimes.run(iso(ranges[i].start), iso(ranges[i].end), iso(ranges[i].end), id))
     const owner = (at: string): Id => blockIds[partIndexAt(Date.parse(at), boundaries)]
-    for (const table of ['block_pauses', 'distractions', 'window_activity']) {
+    for (const table of ['block_pauses', 'distractions', 'window_activity', 'presence_log']) {
       const rows = this.db.prepare('SELECT id, started_at FROM ' + table + ' WHERE started_at IS NOT NULL '+(table==='window_activity'?"AND stage='focus' ":'')+'AND block_id IN (' + list + ')').all(...blockIds) as {
         id: number
         started_at: string

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { confirmAction } from '../../components/appDialogs'
 import { KindIcon, entryHeading } from '../../components/notebook/parts'
+import { DeskLog } from '../../components/DeskLog'
 import { SessionReview } from '../../components/SessionReview'
 import { needsLook } from '../../components/SessionTimeline'
 import { Button } from '../../components/ui'
@@ -72,6 +73,7 @@ export function SessionDetail({ session: s, reload, named = true }: { session: D
       {named && <header><h2>{subjects.map((p) => <button key={p.itemId} type="button" onClick={() => useUi.getState().openSubject(p.itemId)}><i style={{ background: p.itemColor }} /><span dir="auto">{p.itemName}</span></button>)}</h2><p>{formatDate(s.day, { weekday: 'long', day: 'numeric', month: 'long' })}, {t('{time} of focus', { time: formatDuration(s.focusSeconds) })}</p></header>}
       <Strip session={s} />
       <p className="hs-line"><QualityMark quality={quality(s)} /><span>{t('Longest stretch')}: {formatDuration(s.stats.longestStretchSeconds)}</span>{looks > 0 && <button type="button" onClick={() => setEditing(true)}>{t('Breaks to check: {count}', { count: looks })}</button>}</p>
+      {!editing && <DeskLog parts={s.parts.map((p) => ({ id: p.id, start: Date.parse(p.focusStartedAt), end: Date.parse(p.focusEndedAt ?? p.focusStartedAt) }))} onChanged={() => void reload()} readOnly={readOnly} />}
       {!!notes.length && <ul className="hs-notes">{notes.map((n) => <li key={n.key}><button type="button" title={t('Open note')} onClick={() => useUi.getState().openNotes({ selected: n.key })}><KindIcon kind={n.source} /><span dir="auto">{n.text || entryHeading(n)}{n.answer && <small>{n.answer}</small>}</span><time>{clock(n.at)}</time></button></li>)}</ul>}
       {other.map((text, i) => <p key={i} dir="auto" className="hs-text">{text}</p>)}
       {!notes.length && !other.length && <p className="text-muted">{t('Nothing was written in this session.')}</p>}

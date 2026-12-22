@@ -31,55 +31,48 @@ export class StatsRepo {
       .all() as Record<string, unknown>[]
 
     const values = new Map<number, RawValue[]>()
-    for (const r of this.db.prepare('SELECT block_id, field_id, value, touched FROM block_log_values').all() as {
-      block_id: number
-      field_id: number
-      value: string
-      touched: number
-    }[]) {
-      const list = values.get(r.block_id) ?? []
-      list.push({ fieldId: r.field_id, value: parse(r.value), touched: r.touched !== 0 })
-      values.set(r.block_id, list)
+    for (const r of this.db.prepare('SELECT block_id, field_id, value, touched FROM block_log_values').raw(true).all() as [number, number, string, number][]) {
+      let list = values.get(r[0])
+      if (!list) values.set(r[0], (list = []))
+      list.push({ fieldId: r[1], value: parse(r[2]), touched: r[3] !== 0 })
     }
 
     const distractions = new Map<number, RawDistraction[]>()
-    for (const r of this.db.prepare('SELECT * FROM distractions ORDER BY id').all() as Record<string, unknown>[]) {
-      const blockId = r.block_id as number
-      const list = distractions.get(blockId) ?? []
+    for (const r of this.db
+      .prepare('SELECT block_id, at_offset_seconds, duration_seconds, started_at, source, kind, app_name, window_title, confirmed FROM distractions ORDER BY id')
+      .raw(true)
+      .all() as [number, number, number, string | null, DistractionSource, string, string | null, string | null, number][]) {
+      let list = distractions.get(r[0])
+      if (!list) distractions.set(r[0], (list = []))
       list.push({
-          offsetSeconds: r.at_offset_seconds as number,
-          durationSeconds: r.duration_seconds as number,
-          startedAt: r.started_at ? ms(r.started_at as string) : 0,
-          source: r.source as DistractionSource,
-          kind: r.kind as string,
-          app: (r.app_name as string | null) ?? null,
-          title: (r.window_title as string | null) ?? null,
-          confirmed: r.confirmed === 1
-        })
-      distractions.set(blockId, list)
+        offsetSeconds: r[1],
+        durationSeconds: r[2],
+        startedAt: r[3] ? ms(r[3]) : 0,
+        source: r[4],
+        kind: r[5],
+        app: r[6] ?? null,
+        title: r[7] ?? null,
+        confirmed: r[8] === 1
+      })
     }
 
     const marks = new Map<number, { stuck: number; resisted: number }>()
-    for (const r of this.db.prepare('SELECT block_id, kind, COUNT(*) AS n FROM session_marks GROUP BY block_id, kind').all() as {
-      block_id: number
-      kind: 'stuck' | 'resisted'
-      n: number
-    }[]) {
-      const m = marks.get(r.block_id) ?? { stuck: 0, resisted: 0 }
-      m[r.kind] = r.n
-      marks.set(r.block_id, m)
+    for (const r of this.db.prepare('SELECT block_id, kind, COUNT(*) AS n FROM session_marks GROUP BY block_id, kind').raw(true).all() as [number, 'stuck' | 'resisted', number][]) {
+      let m = marks.get(r[0])
+      if (!m) marks.set(r[0], (m = { stuck: 0, resisted: 0 }))
+      m[r[1]] = r[2]
     }
 
     // Time per program or site in front during focus, and whether screens were used during the rest.
     const appSeconds = new Map<number, Record<string, number>>()
     const restScreen = new Set<number>()
     const owners = new Map<number, number>()
-    for (const b of this.db.prepare('SELECT id, session_id FROM blocks WHERE session_id IS NOT NULL').all() as { id: number; session_id: number }[]) {
-      owners.set(b.id, b.session_id)
+    for (const b of this.db.prepare('SELECT id, session_id FROM blocks WHERE session_id IS NOT NULL').raw(true).all() as [number, number][]) {
+      owners.set(b[0], b[1])
     }
     const blockStarts = new Map<number, number>()
     const blockEnds = new Map<number, number>()
-    const partsBySession = new Map<number, { id: number; start: number; end: number }[]>()
+    const partsBySession = new Map<number, { id: number; startSec: number; endSec: number }[]>()
     for (const b of blockRows) {
       const id = b.id as number
       const start = ms(b.focus_started_at as string)
@@ -89,7 +82,7 @@ export class StatsRepo {
       const sid = b.session_id as number
       let list = partsBySession.get(sid)
       if (!list) partsBySession.set(sid, (list = []))
-      list.push({ id, start, end })
+      list.push({ id, startSec: start / 1000, endSec: end / 1000 })
     }
     // The same few windows come back thousands of times; name each one once.
     const labels = new Map<string, string | null>()
@@ -100,27 +93,25 @@ export class StatsRepo {
       labels.set(key, label)
       return label
     }
-    for (const r of this.db.prepare('SELECT block_id, stage, started_at, ended_at, process_name, window_title FROM window_activity').all() as {
-      block_id: number
-      stage: 'focus' | 'rest'
-      started_at: string
-      ended_at: string
-      process_name: string | null
-      window_title: string | null
-    }[]) {
-      if (r.stage === 'rest') {
-        restScreen.add(r.block_id)
+    for (const r of this.db
+      .prepare("SELECT block_id, stage, unixepoch(started_at, 'subsec'), unixepoch(ended_at, 'subsec'), process_name, window_title FROM window_activity")
+      .raw(true)
+      .all() as [number, 'focus' | 'rest', number | null, number | null, string | null, string | null][]) {
+      if (r[1] === 'rest') {
+        restScreen.add(r[0])
         continue
       }
-      const label = r.process_name ? labelOf(r.process_name, r.window_title ?? '') : null
+      const processName = r[4]
+      const label = processName ? labelOf(processName, r[5] ?? '') : null
       if (label === null) continue
-      const sid = owners.get(r.block_id)
+      const sid = owners.get(r[0])
       const parts = sid !== undefined ? partsBySession.get(sid) : undefined
       if (!parts) continue
-      const rStart = ms(r.started_at)
-      const rEnd = ms(r.ended_at)
+      const rStart = r[2]
+      const rEnd = r[3]
+      if (rStart === null || rEnd === null) continue
       for (const b of parts) {
-        const seconds = Math.max(0, (Math.min(rEnd, b.end) - Math.max(rStart, b.start)) / 1000)
+        const seconds = Math.max(0, Math.round((Math.min(rEnd, b.endSec) - Math.max(rStart, b.startSec)) * 1000) / 1000)
         if (!seconds) continue
         let m = appSeconds.get(b.id)
         if (!m) appSeconds.set(b.id, (m = {}))

@@ -4,21 +4,29 @@
       "kind": "ref",
       "id": "1"
     },
+    "lifeos:share": {
+      "kind": "ref",
+      "id": "2"
+    },
+    "lifeos:copyCode": {
+      "kind": "ref",
+      "id": "1"
+    },
     "learn:get": {
       "kind": "ref",
       "id": "1"
     },
     "learn:act": {
       "kind": "ref",
-      "id": "2"
+      "id": "3"
     },
     "advice:choose": {
       "kind": "ref",
-      "id": "20"
+      "id": "21"
     },
     "advice:less": {
       "kind": "ref",
-      "id": "23"
+      "id": "24"
     },
     "advice:reset": {
       "kind": "ref",
@@ -30,7 +38,7 @@
     },
     "music:command": {
       "kind": "ref",
-      "id": "24"
+      "id": "25"
     },
     "app:version": {
       "kind": "ref",
@@ -46,11 +54,11 @@
     },
     "studyReminders:pause": {
       "kind": "ref",
-      "id": "26"
+      "id": "27"
     },
     "preparation:begin": {
       "kind": "ref",
-      "id": "28"
+      "id": "29"
     },
     "preparation:get": {
       "kind": "ref",
@@ -58,7 +66,7 @@
     },
     "preparation:confirm": {
       "kind": "ref",
-      "id": "34"
+      "id": "35"
     },
     "preparation:cancel": {
       "kind": "ref",
@@ -72,9 +80,57 @@
       "kind": "ref",
       "id": "1"
     },
+    "backup:unlock": {
+      "kind": "ref",
+      "id": "36"
+    },
+    "lock:info": {
+      "kind": "ref",
+      "id": "1"
+    },
+    "lock:open": {
+      "kind": "ref",
+      "id": "37"
+    },
+    "protection:status": {
+      "kind": "ref",
+      "id": "1"
+    },
+    "protection:code": {
+      "kind": "ref",
+      "id": "39"
+    },
+    "protection:saveCode": {
+      "kind": "ref",
+      "id": "41"
+    },
+    "protection:codeKept": {
+      "kind": "ref",
+      "id": "1"
+    },
+    "protection:setPassword": {
+      "kind": "ref",
+      "id": "42"
+    },
+    "export:preview": {
+      "kind": "ref",
+      "id": "43"
+    },
+    "export:copy": {
+      "kind": "ref",
+      "id": "48"
+    },
+    "export:save": {
+      "kind": "ref",
+      "id": "49"
+    },
+    "export:reveal": {
+      "kind": "ref",
+      "id": "1"
+    },
     "backup:restore": {
       "kind": "ref",
-      "id": "35"
+      "id": "50"
     },
     "backup:reveal": {
       "kind": "ref",
@@ -90,23 +146,23 @@
     },
     "tools:saveDiscovery": {
       "kind": "ref",
-      "id": "36"
+      "id": "51"
     },
     "tools:saveView": {
       "kind": "ref",
-      "id": "44"
+      "id": "59"
     },
     "tools:saveExperiment": {
       "kind": "ref",
-      "id": "52"
+      "id": "66"
     },
     "tools:saveReview": {
       "kind": "ref",
-      "id": "65"
+      "id": "79"
     },
     "tools:remove": {
       "kind": "ref",
-      "id": "67"
+      "id": "81"
     },
     "notes:feed": {
       "kind": "ref",
@@ -114,35 +170,35 @@
     },
     "notes:get": {
       "kind": "ref",
-      "id": "69"
+      "id": "83"
     },
     "notes:quick": {
       "kind": "ref",
-      "id": "70"
+      "id": "84"
     },
     "notes:pin": {
       "kind": "ref",
-      "id": "73"
+      "id": "87"
     },
     "notes:review": {
       "kind": "ref",
-      "id": "74"
+      "id": "88"
     },
     "notes:search": {
       "kind": "ref",
-      "id": "76"
+      "id": "90"
     },
     "notes:list": {
       "kind": "ref",
-      "id": "77"
+      "id": "91"
     },
     "notes:save": {
       "kind": "ref",
-      "id": "79"
+      "id": "93"
     },
     "notes:delete": {
       "kind": "ref",
-      "id": "91"
+      "id": "105"
     },
     "notes:connection": {
       "kind": "ref",
@@ -150,11 +206,11 @@
     },
     "notes:setToken": {
       "kind": "ref",
-      "id": "92"
+      "id": "106"
     },
     "notes:testNotion": {
       "kind": "ref",
-      "id": "93"
+      "id": "107"
     },
     "notes:pickVault": {
       "kind": "ref",
@@ -162,43 +218,43 @@
     },
     "notes:pickFile": {
       "kind": "ref",
-      "id": "94"
+      "id": "108"
     },
     "notes:copy": {
       "kind": "ref",
-      "id": "95"
+      "id": "109"
     },
     "library:listCategories": {
       "kind": "ref",
-      "id": "96"
+      "id": "110"
     },
     "library:createCategory": {
       "kind": "ref",
-      "id": "97"
+      "id": "111"
     },
     "library:updateCategory": {
       "kind": "ref",
-      "id": "99"
+      "id": "113"
     },
     "library:setCategoryArchived": {
       "kind": "ref",
-      "id": "100"
+      "id": "114"
     },
     "library:deleteCategory": {
       "kind": "ref",
-      "id": "101"
+      "id": "115"
     },
     "library:reorderCategories": {
       "kind": "ref",
-      "id": "102"
+      "id": "116"
     },
     "library:moveCategory": {
       "kind": "ref",
-      "id": "103"
+      "id": "117"
     },
     "library:moveItem": {
       "kind": "ref",
-      "id": "104"
+      "id": "118"
     },
     "library:itemStats": {
       "kind": "ref",
@@ -206,7 +262,7 @@
     },
     "library:listItems": {
       "kind": "ref",
-      "id": "105"
+      "id": "119"
     },
     "library:listPickerItems": {
       "kind": "ref",
@@ -214,35 +270,35 @@
     },
     "library:createItem": {
       "kind": "ref",
-      "id": "107"
+      "id": "121"
     },
     "library:updateItem": {
       "kind": "ref",
-      "id": "113"
+      "id": "127"
     },
     "library:setItemArchived": {
       "kind": "ref",
-      "id": "114"
+      "id": "128"
     },
     "library:setItemPinned": {
       "kind": "ref",
-      "id": "115"
+      "id": "129"
     },
     "resources:list": {
       "kind": "ref",
-      "id": "116"
+      "id": "130"
     },
     "resources:save": {
       "kind": "ref",
-      "id": "117"
+      "id": "131"
     },
     "resources:delete": {
       "kind": "ref",
-      "id": "119"
+      "id": "133"
     },
     "resources:reorder": {
       "kind": "ref",
-      "id": "120"
+      "id": "134"
     },
     "blocks:summaries": {
       "kind": "ref",
@@ -250,7 +306,7 @@
     },
     "shell:open": {
       "kind": "ref",
-      "id": "121"
+      "id": "135"
     },
     "shell:pickFile": {
       "kind": "ref",
@@ -262,7 +318,7 @@
     },
     "settings:set": {
       "kind": "ref",
-      "id": "122"
+      "id": "136"
     },
     "appearance:get": {
       "kind": "ref",
@@ -270,7 +326,7 @@
     },
     "appearance:set": {
       "kind": "ref",
-      "id": "140"
+      "id": "157"
     },
     "appearance:presets": {
       "kind": "ref",
@@ -278,15 +334,15 @@
     },
     "appearance:savePreset": {
       "kind": "ref",
-      "id": "157"
+      "id": "174"
     },
     "appearance:deletePreset": {
       "kind": "ref",
-      "id": "158"
+      "id": "175"
     },
     "appearance:export": {
       "kind": "ref",
-      "id": "159"
+      "id": "176"
     },
     "appearance:import": {
       "kind": "ref",
@@ -298,35 +354,35 @@
     },
     "session:resumeWorkflow": {
       "kind": "ref",
-      "id": "160"
+      "id": "177"
     },
     "session:leaveWorkflow": {
       "kind": "ref",
-      "id": "161"
+      "id": "178"
     },
     "session:getLogDraft": {
       "kind": "ref",
-      "id": "162"
+      "id": "179"
     },
     "session:getRecallDraft": {
       "kind": "ref",
-      "id": "163"
+      "id": "180"
     },
     "session:saveRecallDraft": {
       "kind": "ref",
-      "id": "164"
+      "id": "181"
     },
     "session:saveLogDraft": {
       "kind": "ref",
-      "id": "165"
+      "id": "182"
     },
     "recall:get": {
       "kind": "ref",
-      "id": "166"
+      "id": "183"
     },
     "session:start": {
       "kind": "ref",
-      "id": "167"
+      "id": "184"
     },
     "session:startLast": {
       "kind": "ref",
@@ -346,11 +402,11 @@
     },
     "session:switch": {
       "kind": "ref",
-      "id": "168"
+      "id": "185"
     },
     "session:wrapUp": {
       "kind": "ref",
-      "id": "169"
+      "id": "186"
     },
     "session:finish": {
       "kind": "ref",
@@ -358,7 +414,7 @@
     },
     "session:quickAction": {
       "kind": "ref",
-      "id": "170"
+      "id": "187"
     },
     "session:discardFinished": {
       "kind": "ref",
@@ -366,7 +422,7 @@
     },
     "session:splitLast": {
       "kind": "ref",
-      "id": "172"
+      "id": "189"
     },
     "session:completeRecall": {
       "kind": "ref",
@@ -374,11 +430,11 @@
     },
     "session:adjustSplit": {
       "kind": "ref",
-      "id": "173"
+      "id": "190"
     },
     "session:review": {
       "kind": "ref",
-      "id": "174"
+      "id": "191"
     },
     "stats:raw": {
       "kind": "ref",
@@ -386,27 +442,27 @@
     },
     "stats:exportMarkdown": {
       "kind": "ref",
-      "id": "175"
+      "id": "192"
     },
     "stats:exportPdf": {
       "kind": "ref",
-      "id": "176"
+      "id": "193"
     },
     "stats:exportPng": {
       "kind": "ref",
-      "id": "177"
+      "id": "194"
     },
     "distraction:label": {
       "kind": "ref",
-      "id": "178"
+      "id": "195"
     },
     "distraction:confirm": {
       "kind": "ref",
-      "id": "179"
+      "id": "196"
     },
     "distraction:delete": {
       "kind": "ref",
-      "id": "180"
+      "id": "197"
     },
     "rules:list": {
       "kind": "ref",
@@ -414,43 +470,43 @@
     },
     "rules:save": {
       "kind": "ref",
-      "id": "181"
+      "id": "198"
     },
     "rules:delete": {
       "kind": "ref",
-      "id": "186"
+      "id": "203"
     },
     "rules:decide": {
       "kind": "ref",
-      "id": "187"
+      "id": "204"
     },
     "rules:rescope": {
       "kind": "ref",
-      "id": "189"
+      "id": "206"
     },
     "distraction:alwaysIgnore": {
       "kind": "ref",
-      "id": "192"
+      "id": "209"
     },
     "distraction:retime": {
       "kind": "ref",
-      "id": "193"
+      "id": "210"
     },
     "distraction:add": {
       "kind": "ref",
-      "id": "194"
+      "id": "211"
     },
     "session:moveSwitch": {
       "kind": "ref",
-      "id": "195"
+      "id": "212"
     },
     "session:setGoalResult": {
       "kind": "ref",
-      "id": "196"
+      "id": "213"
     },
     "session:longAbsence": {
       "kind": "ref",
-      "id": "198"
+      "id": "215"
     },
     "reasons:counts": {
       "kind": "ref",
@@ -458,11 +514,11 @@
     },
     "capture:mark": {
       "kind": "ref",
-      "id": "200"
+      "id": "217"
     },
     "capture:open": {
       "kind": "ref",
-      "id": "202"
+      "id": "219"
     },
     "capture:close": {
       "kind": "ref",
@@ -470,19 +526,19 @@
     },
     "popup:ready": {
       "kind": "ref",
-      "id": "204"
+      "id": "221"
     },
     "day:get": {
       "kind": "ref",
-      "id": "206"
+      "id": "223"
     },
     "day:save": {
       "kind": "ref",
-      "id": "207"
+      "id": "224"
     },
     "day:skip": {
       "kind": "ref",
-      "id": "209"
+      "id": "226"
     },
     "hotkeys:status": {
       "kind": "ref",
@@ -496,25 +552,65 @@
       "kind": "ref",
       "id": "1"
     },
+    "desk:status": {
+      "kind": "ref",
+      "id": "1"
+    },
+    "desk:pause": {
+      "kind": "ref",
+      "id": "227"
+    },
+    "desk:test": {
+      "kind": "ref",
+      "id": "228"
+    },
+    "desk:log": {
+      "kind": "ref",
+      "id": "229"
+    },
+    "desk:correct": {
+      "kind": "ref",
+      "id": "230"
+    },
+    "desk:deleteLog": {
+      "kind": "ref",
+      "id": "1"
+    },
+    "desk:config": {
+      "kind": "ref",
+      "id": "1"
+    },
+    "desk:cameras": {
+      "kind": "ref",
+      "id": "232"
+    },
+    "desk:look": {
+      "kind": "ref",
+      "id": "233"
+    },
+    "desk:failed": {
+      "kind": "ref",
+      "id": "238"
+    },
     "session:finishWrapUp": {
       "kind": "ref",
-      "id": "210"
+      "id": "239"
     },
     "session:submitLog": {
       "kind": "ref",
-      "id": "213"
+      "id": "242"
     },
     "recall:save": {
       "kind": "ref",
-      "id": "214"
+      "id": "243"
     },
     "log:previous": {
       "kind": "ref",
-      "id": "217"
+      "id": "246"
     },
     "log:activityHistory": {
       "kind": "ref",
-      "id": "218"
+      "id": "247"
     },
     "log:schema": {
       "kind": "ref",
@@ -522,27 +618,27 @@
     },
     "log:saveGroup": {
       "kind": "ref",
-      "id": "219"
+      "id": "248"
     },
     "log:saveField": {
       "kind": "ref",
-      "id": "222"
+      "id": "251"
     },
     "log:saveOptions": {
       "kind": "ref",
-      "id": "227"
+      "id": "256"
     },
     "log:addOption": {
       "kind": "ref",
-      "id": "231"
+      "id": "260"
     },
     "log:setArchived": {
       "kind": "ref",
-      "id": "232"
+      "id": "261"
     },
     "log:reorder": {
       "kind": "ref",
-      "id": "234"
+      "id": "263"
     },
     "log:setupHistory": {
       "kind": "ref",
@@ -554,23 +650,23 @@
     },
     "history:updateBlock": {
       "kind": "ref",
-      "id": "235"
+      "id": "264"
     },
     "history:saveLog": {
       "kind": "ref",
-      "id": "238"
+      "id": "267"
     },
     "history:deleteBlock": {
       "kind": "ref",
-      "id": "239"
+      "id": "268"
     },
     "history:deleteSession": {
       "kind": "ref",
-      "id": "240"
+      "id": "269"
     },
     "history:setToReviewDone": {
       "kind": "ref",
-      "id": "241"
+      "id": "270"
     },
     "session:finishStudying": {
       "kind": "ref",
@@ -582,15 +678,15 @@
     },
     "session:resolveRecovery": {
       "kind": "ref",
-      "id": "242"
+      "id": "271"
     },
     "rest:start": {
       "kind": "ref",
-      "id": "243"
+      "id": "272"
     },
     "rest:updatePlan": {
       "kind": "ref",
-      "id": "244"
+      "id": "273"
     },
     "rest:endEarly": {
       "kind": "ref",
@@ -602,7 +698,7 @@
     },
     "rest:finish": {
       "kind": "ref",
-      "id": "245"
+      "id": "274"
     },
     "rest:startNextBlock": {
       "kind": "ref",
@@ -626,7 +722,7 @@
     },
     "panel:hover": {
       "kind": "ref",
-      "id": "246"
+      "id": "275"
     },
     "ui:openSwitch": {
       "kind": "ref",
@@ -646,7 +742,7 @@
     },
     "app:setDemo": {
       "kind": "ref",
-      "id": "247"
+      "id": "276"
     }
   },
   "events": [
@@ -655,7 +751,11 @@
     "preparation:changed",
     "study:changed",
     "tracking:changed",
+    "desk:changed",
+    "desk:seen",
+    "desk:configure",
     "clock:changed",
+    "window:visible",
     "tools:changed",
     "session:changed",
     "session:targetReached",
@@ -675,11 +775,11 @@
   "settings": {
     "studyExperience": {
       "kind": "ref",
-      "id": "248"
+      "id": "277"
     },
     "homeSubjectOrdering": {
       "kind": "ref",
-      "id": "125"
+      "id": "139"
     },
     "dailyStudyGoalMinutes": {
       "kind": "number"
@@ -689,28 +789,42 @@
     },
     "todayCheckSkippedDate": {
       "kind": "ref",
-      "id": "50"
+      "id": "40"
     },
     "language": {
       "kind": "ref",
-      "id": "249"
+      "id": "278"
     },
     "foregroundTrackingEnabled": {
       "kind": "boolean"
     },
     "foregroundTrackingConsentVersion": {
       "kind": "ref",
-      "id": "250"
+      "id": "279"
     },
     "foregroundTrackingTitlesEnabled": {
       "kind": "boolean"
+    },
+    "deskCheckEnabled": {
+      "kind": "boolean"
+    },
+    "deskCheckConsentVersion": {
+      "kind": "ref",
+      "id": "279"
+    },
+    "deskCheckCamera": {
+      "kind": "string"
+    },
+    "deskCheckPlaces": {
+      "kind": "ref",
+      "id": "141"
     },
     "starterGuideCompleted": {
       "kind": "boolean"
     },
     "defaultNotesApp": {
       "kind": "ref",
-      "id": "87"
+      "id": "101"
     },
     "obsidianVaultPath": {
       "kind": "string"
@@ -720,14 +834,14 @@
     },
     "notionOpenIn": {
       "kind": "ref",
-      "id": "251"
+      "id": "280"
     },
     "focusTargetMinutes": {
       "kind": "number"
     },
     "defaultTimerMode": {
       "kind": "ref",
-      "id": "31"
+      "id": "32"
     },
     "panelAutoShow": {
       "kind": "boolean"
@@ -740,7 +854,7 @@
     },
     "panelPosition": {
       "kind": "ref",
-      "id": "252"
+      "id": "281"
     },
     "soundsEnabled": {
       "kind": "boolean"
@@ -756,21 +870,21 @@
     },
     "weekStartsOn": {
       "kind": "ref",
-      "id": "253"
+      "id": "282"
     },
     "fixedMinutes": {
       "kind": "number"
     },
     "plannedActivity": {
       "kind": "ref",
-      "id": "50"
+      "id": "40"
     },
     "preparationEnabled": {
       "kind": "boolean"
     },
     "preparationChecks": {
       "kind": "ref",
-      "id": "43"
+      "id": "58"
     },
     "studyReminderDailyEnabled": {
       "kind": "boolean"
@@ -792,23 +906,23 @@
     },
     "setupDefaultMode": {
       "kind": "ref",
-      "id": "254"
+      "id": "283"
     },
     "setupOverride": {
       "kind": "ref",
-      "id": "255"
+      "id": "284"
     },
     "unitMemory": {
       "kind": "ref",
-      "id": "131"
+      "id": "148"
     },
     "progressRangeMemory": {
       "kind": "ref",
-      "id": "132"
+      "id": "149"
     },
     "logOpenGroups": {
       "kind": "ref",
-      "id": "9"
+      "id": "10"
     },
     "restMusic": {
       "kind": "boolean"
@@ -821,19 +935,19 @@
     },
     "restRules": {
       "kind": "ref",
-      "id": "133"
+      "id": "150"
     },
     "restSuggestions": {
       "kind": "ref",
-      "id": "43"
+      "id": "58"
     },
     "lastItemId": {
       "kind": "ref",
-      "id": "49"
+      "id": "64"
     },
     "lastTimerMode": {
       "kind": "ref",
-      "id": "256"
+      "id": "285"
     },
     "hotkeyDistracted": {
       "kind": "string"
@@ -843,7 +957,7 @@
     },
     "quality": {
       "kind": "ref",
-      "id": "134"
+      "id": "151"
     },
     "hotkeyStuck": {
       "kind": "string"
@@ -859,15 +973,15 @@
     },
     "notesLayout": {
       "kind": "ref",
-      "id": "257"
+      "id": "286"
     },
     "distractionReasons": {
       "kind": "ref",
-      "id": "135"
+      "id": "152"
     },
     "captures": {
       "kind": "ref",
-      "id": "137"
+      "id": "154"
     },
     "longAbsenceMinutes": {
       "kind": "number"
@@ -877,7 +991,7 @@
     },
     "learningStages": {
       "kind": "ref",
-      "id": "138"
+      "id": "155"
     }
   },
   "definitions": {
@@ -890,22 +1004,27 @@
       "kind": "tuple",
       "items": [
         {
-          "kind": "ref",
-          "id": "3"
+          "kind": "boolean"
         }
       ],
       "minimum": 1
     },
     "3": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "4"
+        }
+      ],
+      "minimum": 1
+    },
+    "4": {
       "kind": "union",
       "options": [
         {
           "kind": "ref",
-          "id": "4"
-        },
-        {
-          "kind": "ref",
-          "id": "7"
+          "id": "5"
         },
         {
           "kind": "ref",
@@ -913,7 +1032,7 @@
         },
         {
           "kind": "ref",
-          "id": "10"
+          "id": "9"
         },
         {
           "kind": "ref",
@@ -921,7 +1040,7 @@
         },
         {
           "kind": "ref",
-          "id": "13"
+          "id": "12"
         },
         {
           "kind": "ref",
@@ -929,7 +1048,7 @@
         },
         {
           "kind": "ref",
-          "id": "16"
+          "id": "15"
         },
         {
           "kind": "ref",
@@ -942,29 +1061,33 @@
         {
           "kind": "ref",
           "id": "19"
+        },
+        {
+          "kind": "ref",
+          "id": "20"
         }
       ]
     },
-    "4": {
+    "5": {
       "kind": "object",
       "properties": {
         "type": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "5"
+            "id": "6"
           }
         },
         "id": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "6"
+            "id": "7"
           }
         }
       }
     },
-    "5": {
+    "6": {
       "kind": "union",
       "options": [
         {
@@ -989,7 +1112,7 @@
         }
       ]
     },
-    "6": {
+    "7": {
       "kind": "union",
       "options": [
         {
@@ -1102,7 +1225,7 @@
         }
       ]
     },
-    "7": {
+    "8": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1116,7 +1239,7 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "6"
+            "id": "7"
           }
         },
         "choice": {
@@ -1127,7 +1250,7 @@
         }
       }
     },
-    "8": {
+    "9": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1141,25 +1264,25 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "6"
+            "id": "7"
           }
         },
         "values": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "9"
+            "id": "10"
           }
         }
       }
     },
-    "9": {
+    "10": {
       "kind": "array",
       "item": {
         "kind": "number"
       }
     },
-    "10": {
+    "11": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1177,7 +1300,7 @@
         }
       }
     },
-    "11": {
+    "12": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1191,12 +1314,12 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "12"
+            "id": "13"
           }
         }
       }
     },
-    "12": {
+    "13": {
       "kind": "union",
       "options": [
         {
@@ -1313,7 +1436,7 @@
         }
       ]
     },
-    "13": {
+    "14": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1325,7 +1448,7 @@
         }
       }
     },
-    "14": {
+    "15": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1339,7 +1462,7 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "15"
+            "id": "16"
           }
         },
         "first": {
@@ -1356,7 +1479,7 @@
         }
       }
     },
-    "15": {
+    "16": {
       "kind": "union",
       "options": [
         {
@@ -1373,7 +1496,7 @@
         }
       ]
     },
-    "16": {
+    "17": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1385,7 +1508,7 @@
         }
       }
     },
-    "17": {
+    "18": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1397,7 +1520,7 @@
         }
       }
     },
-    "18": {
+    "19": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1409,7 +1532,7 @@
         }
       }
     },
-    "19": {
+    "20": {
       "kind": "object",
       "properties": {
         "type": {
@@ -1421,16 +1544,16 @@
         }
       }
     },
-    "20": {
+    "21": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "21"
+          "id": "22"
         },
         {
           "kind": "ref",
-          "id": "22"
+          "id": "23"
         },
         {
           "kind": "boolean"
@@ -1438,7 +1561,7 @@
       ],
       "minimum": 3
     },
-    "21": {
+    "22": {
       "kind": "union",
       "options": [
         {
@@ -1463,7 +1586,7 @@
         }
       ]
     },
-    "22": {
+    "23": {
       "kind": "union",
       "options": [
         {
@@ -1484,7 +1607,7 @@
         }
       ]
     },
-    "23": {
+    "24": {
       "kind": "tuple",
       "items": [
         {
@@ -1493,17 +1616,17 @@
       ],
       "minimum": 1
     },
-    "24": {
+    "25": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "25"
+          "id": "26"
         }
       ],
       "minimum": 1
     },
-    "25": {
+    "26": {
       "kind": "union",
       "options": [
         {
@@ -1532,17 +1655,17 @@
         }
       ]
     },
-    "26": {
+    "27": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "27"
+          "id": "28"
         }
       ],
       "minimum": 1
     },
-    "27": {
+    "28": {
       "kind": "union",
       "options": [
         {
@@ -1559,21 +1682,21 @@
         }
       ]
     },
-    "28": {
+    "29": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "29"
+          "id": "30"
         },
         {
           "kind": "ref",
-          "id": "33"
+          "id": "34"
         }
       ],
       "minimum": 1
     },
-    "29": {
+    "30": {
       "kind": "union",
       "options": [
         {
@@ -1582,11 +1705,11 @@
         },
         {
           "kind": "ref",
-          "id": "30"
+          "id": "31"
         }
       ]
     },
-    "30": {
+    "31": {
       "kind": "object",
       "properties": {
         "itemId": {
@@ -1599,7 +1722,7 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "31"
+            "id": "32"
           }
         },
         "targetSeconds": {
@@ -1612,12 +1735,12 @@
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "32"
+            "id": "33"
           }
         }
       }
     },
-    "31": {
+    "32": {
       "kind": "union",
       "options": [
         {
@@ -1634,7 +1757,7 @@
         }
       ]
     },
-    "32": {
+    "33": {
       "kind": "union",
       "options": [
         {
@@ -1649,7 +1772,7 @@
         }
       ]
     },
-    "33": {
+    "34": {
       "kind": "union",
       "options": [
         {
@@ -1665,17 +1788,209 @@
         }
       ]
     },
-    "34": {
+    "35": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "33"
+          "id": "34"
         }
       ],
       "minimum": 0
     },
-    "35": {
+    "36": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "string"
+        },
+        {
+          "kind": "string"
+        }
+      ],
+      "minimum": 2
+    },
+    "37": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "38"
+        },
+        {
+          "kind": "string"
+        }
+      ],
+      "minimum": 2
+    },
+    "38": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": "password"
+        },
+        {
+          "kind": "literal",
+          "value": "code"
+        }
+      ]
+    },
+    "39": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "40"
+        }
+      ],
+      "minimum": 1
+    },
+    "40": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": null
+        },
+        {
+          "kind": "string"
+        }
+      ]
+    },
+    "41": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "40"
+        }
+      ],
+      "minimum": 1
+    },
+    "42": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "40"
+        },
+        {
+          "kind": "ref",
+          "id": "40"
+        }
+      ],
+      "minimum": 2
+    },
+    "43": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "44"
+        }
+      ],
+      "minimum": 1
+    },
+    "44": {
+      "kind": "object",
+      "properties": {
+        "format": {
+          "optional": false,
+          "schema": {
+            "kind": "ref",
+            "id": "45"
+          }
+        },
+        "days": {
+          "optional": false,
+          "schema": {
+            "kind": "number"
+          }
+        },
+        "parts": {
+          "optional": false,
+          "schema": {
+            "kind": "ref",
+            "id": "46"
+          }
+        }
+      }
+    },
+    "45": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": "text"
+        },
+        {
+          "kind": "literal",
+          "value": "json"
+        },
+        {
+          "kind": "literal",
+          "value": "copy"
+        }
+      ]
+    },
+    "46": {
+      "kind": "array",
+      "item": {
+        "kind": "ref",
+        "id": "47"
+      }
+    },
+    "47": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": "sessions"
+        },
+        {
+          "kind": "literal",
+          "value": "logs"
+        },
+        {
+          "kind": "literal",
+          "value": "notes"
+        },
+        {
+          "kind": "literal",
+          "value": "distractions"
+        },
+        {
+          "kind": "literal",
+          "value": "apps"
+        },
+        {
+          "kind": "literal",
+          "value": "camera"
+        }
+      ]
+    },
+    "48": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "44"
+        }
+      ],
+      "minimum": 1
+    },
+    "49": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "44"
+        }
+      ],
+      "minimum": 1
+    },
+    "50": {
       "kind": "tuple",
       "items": [
         {
@@ -1684,17 +1999,17 @@
       ],
       "minimum": 1
     },
-    "36": {
+    "51": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "37"
+          "id": "52"
         }
       ],
       "minimum": 1
     },
-    "37": {
+    "52": {
       "kind": "object",
       "properties": {
         "key": {
@@ -1719,7 +2034,7 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "38"
+            "id": "53"
           }
         },
         "checkedOn": {
@@ -1732,12 +2047,12 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "39"
+            "id": "54"
           }
         }
       }
     },
-    "38": {
+    "53": {
       "kind": "union",
       "options": [
         {
@@ -1754,14 +2069,14 @@
         }
       ]
     },
-    "39": {
+    "54": {
       "kind": "object",
       "properties": {
         "question": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "40"
+            "id": "55"
           }
         },
         "id": {
@@ -1838,7 +2153,7 @@
         }
       }
     },
-    "40": {
+    "55": {
       "kind": "union",
       "options": [
         {
@@ -1846,11 +2161,11 @@
         },
         {
           "kind": "ref",
-          "id": "41"
+          "id": "56"
         }
       ]
     },
-    "41": {
+    "56": {
       "kind": "object",
       "properties": {
         "algorithmVersion": {
@@ -1875,21 +2190,21 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "42"
+            "id": "57"
           }
         },
         "alternatives": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "43"
+            "id": "58"
           }
         },
         "contexts": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "43"
+            "id": "58"
           }
         },
         "from": {
@@ -1924,7 +2239,7 @@
         }
       }
     },
-    "42": {
+    "57": {
       "kind": "union",
       "options": [
         {
@@ -1961,23 +2276,23 @@
         }
       ]
     },
-    "43": {
+    "58": {
       "kind": "array",
       "item": {
         "kind": "string"
       }
     },
-    "44": {
+    "59": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "45"
+          "id": "60"
         }
       ],
       "minimum": 1
     },
-    "45": {
+    "60": {
       "kind": "object",
       "properties": {
         "id": {
@@ -1996,40 +2311,40 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "46"
+            "id": "61"
           }
         },
         "custom": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "47"
+            "id": "62"
           }
         },
         "filter": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "48"
+            "id": "63"
           }
         },
         "options": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "51"
+            "id": "65"
           }
         },
         "outcome": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "42"
+            "id": "57"
           }
         }
       }
     },
-    "46": {
+    "61": {
       "kind": "union",
       "options": [
         {
@@ -2066,7 +2381,7 @@
         }
       ]
     },
-    "47": {
+    "62": {
       "kind": "object",
       "properties": {
         "from": {
@@ -2083,33 +2398,33 @@
         }
       }
     },
-    "48": {
+    "63": {
       "kind": "object",
       "properties": {
         "itemId": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         },
         "categoryId": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         },
         "activity": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "50"
+            "id": "40"
           }
         }
       }
     },
-    "49": {
+    "64": {
       "kind": "union",
       "options": [
         {
@@ -2121,19 +2436,7 @@
         }
       ]
     },
-    "50": {
-      "kind": "union",
-      "options": [
-        {
-          "kind": "literal",
-          "value": null
-        },
-        {
-          "kind": "string"
-        }
-      ]
-    },
-    "51": {
+    "65": {
       "kind": "object",
       "properties": {
         "withinSubject": {
@@ -2150,31 +2453,31 @@
         }
       }
     },
-    "52": {
+    "66": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "53"
+          "id": "67"
         }
       ],
       "minimum": 1
     },
-    "53": {
+    "67": {
       "kind": "object",
       "properties": {
         "activity": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "32"
+            "id": "33"
           }
         },
         "origin": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "54"
+            "id": "68"
           }
         },
         "id": {
@@ -2223,7 +2526,7 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "42"
+            "id": "57"
           }
         },
         "notes": {
@@ -2236,7 +2539,7 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "64"
+            "id": "78"
           }
         },
         "includeUntouched": {
@@ -2247,7 +2550,7 @@
         }
       }
     },
-    "54": {
+    "68": {
       "kind": "union",
       "options": [
         {
@@ -2255,18 +2558,18 @@
         },
         {
           "kind": "ref",
-          "id": "55"
+          "id": "69"
         }
       ]
     },
-    "55": {
+    "69": {
       "kind": "object",
       "properties": {
         "comparison": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "56"
+            "id": "70"
           }
         },
         "id": {
@@ -2297,14 +2600,14 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "60"
+            "id": "74"
           }
         },
         "range": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "61"
+            "id": "75"
           }
         },
         "calculation": {
@@ -2329,12 +2632,12 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "62"
+            "id": "76"
           }
         }
       }
     },
-    "56": {
+    "70": {
       "kind": "union",
       "options": [
         {
@@ -2342,18 +2645,18 @@
         },
         {
           "kind": "ref",
-          "id": "57"
+          "id": "71"
         }
       ]
     },
-    "57": {
+    "71": {
       "kind": "object",
       "properties": {
         "rows": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "58"
+            "id": "72"
           }
         },
         "n": {
@@ -2388,14 +2691,14 @@
         }
       }
     },
-    "58": {
+    "72": {
       "kind": "array",
       "item": {
         "kind": "ref",
-        "id": "59"
+        "id": "73"
       }
     },
-    "59": {
+    "73": {
       "kind": "object",
       "properties": {
         "label": {
@@ -2418,7 +2721,7 @@
         }
       }
     },
-    "60": {
+    "74": {
       "kind": "union",
       "options": [
         {
@@ -2431,7 +2734,7 @@
         }
       ]
     },
-    "61": {
+    "75": {
       "kind": "object",
       "properties": {
         "from": {
@@ -2448,14 +2751,14 @@
         }
       }
     },
-    "62": {
+    "76": {
       "kind": "array",
       "item": {
         "kind": "ref",
-        "id": "63"
+        "id": "77"
       }
     },
-    "63": {
+    "77": {
       "kind": "object",
       "properties": {
         "itemId": {
@@ -2468,12 +2771,12 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "50"
+            "id": "40"
           }
         }
       }
     },
-    "64": {
+    "78": {
       "kind": "union",
       "options": [
         {
@@ -2490,17 +2793,17 @@
         }
       ]
     },
-    "65": {
+    "79": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "66"
+          "id": "80"
         }
       ],
       "minimum": 1
     },
-    "66": {
+    "80": {
       "kind": "object",
       "properties": {
         "week": {
@@ -2523,12 +2826,12 @@
         }
       }
     },
-    "67": {
+    "81": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "68"
+          "id": "82"
         },
         {
           "kind": "string"
@@ -2536,7 +2839,7 @@
       ],
       "minimum": 2
     },
-    "68": {
+    "82": {
       "kind": "union",
       "options": [
         {
@@ -2549,7 +2852,7 @@
         }
       ]
     },
-    "69": {
+    "83": {
       "kind": "tuple",
       "items": [
         {
@@ -2558,24 +2861,24 @@
       ],
       "minimum": 1
     },
-    "70": {
+    "84": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "71"
+          "id": "85"
         }
       ],
       "minimum": 1
     },
-    "71": {
+    "85": {
       "kind": "object",
       "properties": {
         "kind": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "72"
+            "id": "86"
           }
         },
         "text": {
@@ -2592,7 +2895,7 @@
         }
       }
     },
-    "72": {
+    "86": {
       "kind": "union",
       "options": [
         {
@@ -2609,7 +2912,7 @@
         }
       ]
     },
-    "73": {
+    "87": {
       "kind": "tuple",
       "items": [
         {
@@ -2621,7 +2924,7 @@
       ],
       "minimum": 2
     },
-    "74": {
+    "88": {
       "kind": "tuple",
       "items": [
         {
@@ -2629,12 +2932,12 @@
         },
         {
           "kind": "ref",
-          "id": "75"
+          "id": "89"
         }
       ],
       "minimum": 2
     },
-    "75": {
+    "89": {
       "kind": "union",
       "options": [
         {
@@ -2651,7 +2954,7 @@
         }
       ]
     },
-    "76": {
+    "90": {
       "kind": "tuple",
       "items": [
         {
@@ -2660,7 +2963,7 @@
       ],
       "minimum": 1
     },
-    "77": {
+    "91": {
       "kind": "tuple",
       "items": [
         {
@@ -2668,12 +2971,12 @@
         },
         {
           "kind": "ref",
-          "id": "78"
+          "id": "92"
         }
       ],
       "minimum": 1
     },
-    "78": {
+    "92": {
       "kind": "union",
       "options": [
         {
@@ -2684,12 +2987,12 @@
         }
       ]
     },
-    "79": {
+    "93": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "80"
+          "id": "94"
         },
         {
           "kind": "boolean"
@@ -2697,10 +3000,16 @@
       ],
       "minimum": 2
     },
-    "80": {
+    "94": {
       "kind": "object",
       "properties": {
         "id": {
+          "optional": false,
+          "schema": {
+            "kind": "string"
+          }
+        },
+        "text": {
           "optional": false,
           "schema": {
             "kind": "string"
@@ -2716,16 +3025,10 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         },
         "title": {
-          "optional": false,
-          "schema": {
-            "kind": "string"
-          }
-        },
-        "text": {
           "optional": false,
           "schema": {
             "kind": "string"
@@ -2735,54 +3038,54 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "81"
+            "id": "95"
           }
         },
         "image": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "50"
+            "id": "40"
           }
         },
         "destination": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "86"
+            "id": "100"
           }
         },
         "kind": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "89"
+            "id": "103"
           }
         },
         "answer": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         }
       }
     },
-    "81": {
+    "95": {
       "kind": "array",
       "item": {
         "kind": "ref",
-        "id": "82"
+        "id": "96"
       }
     },
-    "82": {
+    "96": {
       "kind": "object",
       "properties": {
         "tool": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "83"
+            "id": "97"
           }
         },
         "color": {
@@ -2801,12 +3104,12 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "84"
+            "id": "98"
           }
         }
       }
     },
-    "83": {
+    "97": {
       "kind": "union",
       "options": [
         {
@@ -2823,14 +3126,14 @@
         }
       ]
     },
-    "84": {
+    "98": {
       "kind": "array",
       "item": {
         "kind": "ref",
-        "id": "85"
+        "id": "99"
       }
     },
-    "85": {
+    "99": {
       "kind": "object",
       "properties": {
         "x": {
@@ -2853,14 +3156,14 @@
         }
       }
     },
-    "86": {
+    "100": {
       "kind": "object",
       "properties": {
         "kind": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "87"
+            "id": "101"
           }
         },
         "vaultPath": {
@@ -2903,12 +3206,12 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "88"
+            "id": "102"
           }
         }
       }
     },
-    "87": {
+    "101": {
       "kind": "union",
       "options": [
         {
@@ -2925,7 +3228,7 @@
         }
       ]
     },
-    "88": {
+    "102": {
       "kind": "union",
       "options": [
         {
@@ -2938,7 +3241,7 @@
         }
       ]
     },
-    "89": {
+    "103": {
       "kind": "union",
       "options": [
         {
@@ -2958,7 +3261,7 @@
         }
       ]
     },
-    "90": {
+    "104": {
       "kind": "union",
       "options": [
         {
@@ -2969,7 +3272,7 @@
         }
       ]
     },
-    "91": {
+    "105": {
       "kind": "tuple",
       "items": [
         {
@@ -2978,7 +3281,7 @@
       ],
       "minimum": 1
     },
-    "92": {
+    "106": {
       "kind": "tuple",
       "items": [
         {
@@ -2987,7 +3290,7 @@
       ],
       "minimum": 1
     },
-    "93": {
+    "107": {
       "kind": "tuple",
       "items": [
         {
@@ -2996,7 +3299,7 @@
       ],
       "minimum": 1
     },
-    "94": {
+    "108": {
       "kind": "tuple",
       "items": [
         {
@@ -3005,12 +3308,12 @@
       ],
       "minimum": 1
     },
-    "95": {
+    "109": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "80"
+          "id": "94"
         },
         {
           "kind": "boolean"
@@ -3018,7 +3321,7 @@
       ],
       "minimum": 2
     },
-    "96": {
+    "110": {
       "kind": "tuple",
       "items": [
         {
@@ -3027,17 +3330,17 @@
       ],
       "minimum": 1
     },
-    "97": {
+    "111": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "98"
+          "id": "112"
         }
       ],
       "minimum": 1
     },
-    "98": {
+    "112": {
       "kind": "object",
       "properties": {
         "name": {
@@ -3056,19 +3359,19 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "50"
+            "id": "40"
           }
         },
         "parentId": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         }
       }
     },
-    "99": {
+    "113": {
       "kind": "tuple",
       "items": [
         {
@@ -3076,12 +3379,12 @@
         },
         {
           "kind": "ref",
-          "id": "98"
+          "id": "112"
         }
       ],
       "minimum": 2
     },
-    "100": {
+    "114": {
       "kind": "tuple",
       "items": [
         {
@@ -3093,7 +3396,7 @@
       ],
       "minimum": 2
     },
-    "101": {
+    "115": {
       "kind": "tuple",
       "items": [
         {
@@ -3102,17 +3405,17 @@
       ],
       "minimum": 1
     },
-    "102": {
+    "116": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "9"
+          "id": "10"
         }
       ],
       "minimum": 1
     },
-    "103": {
+    "117": {
       "kind": "tuple",
       "items": [
         {
@@ -3120,12 +3423,12 @@
         },
         {
           "kind": "ref",
-          "id": "49"
+          "id": "64"
         }
       ],
       "minimum": 2
     },
-    "104": {
+    "118": {
       "kind": "tuple",
       "items": [
         {
@@ -3137,24 +3440,24 @@
       ],
       "minimum": 2
     },
-    "105": {
+    "119": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "106"
+          "id": "120"
         }
       ],
       "minimum": 1
     },
-    "106": {
+    "120": {
       "kind": "object",
       "properties": {
         "categoryId": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "78"
+            "id": "92"
           }
         },
         "includeArchived": {
@@ -3165,17 +3468,17 @@
         }
       }
     },
-    "107": {
+    "121": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "108"
+          "id": "122"
         }
       ],
       "minimum": 1
     },
-    "108": {
+    "122": {
       "kind": "object",
       "properties": {
         "categoryId": {
@@ -3206,61 +3509,61 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         },
         "notesTargetType": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "109"
+            "id": "123"
           }
         },
         "notesTarget": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "50"
+            "id": "40"
           }
         },
         "notesVault": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "50"
+            "id": "40"
           }
         },
         "priorKnowledge": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "110"
+            "id": "124"
           }
         },
         "buildsOn": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "111"
+            "id": "125"
           }
         },
         "hoursBefore": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "78"
+            "id": "92"
           }
         },
         "newField": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "112"
+            "id": "126"
           }
         }
       }
     },
-    "109": {
+    "123": {
       "kind": "union",
       "options": [
         {
@@ -3277,7 +3580,7 @@
         }
       ]
     },
-    "110": {
+    "124": {
       "kind": "union",
       "options": [
         {
@@ -3305,7 +3608,7 @@
         }
       ]
     },
-    "111": {
+    "125": {
       "kind": "union",
       "options": [
         {
@@ -3313,11 +3616,11 @@
         },
         {
           "kind": "ref",
-          "id": "9"
+          "id": "10"
         }
       ]
     },
-    "112": {
+    "126": {
       "kind": "union",
       "options": [
         {
@@ -3337,7 +3640,7 @@
         }
       ]
     },
-    "113": {
+    "127": {
       "kind": "tuple",
       "items": [
         {
@@ -3345,12 +3648,12 @@
         },
         {
           "kind": "ref",
-          "id": "108"
+          "id": "122"
         }
       ],
       "minimum": 2
     },
-    "114": {
+    "128": {
       "kind": "tuple",
       "items": [
         {
@@ -3362,7 +3665,7 @@
       ],
       "minimum": 2
     },
-    "115": {
+    "129": {
       "kind": "tuple",
       "items": [
         {
@@ -3374,7 +3677,7 @@
       ],
       "minimum": 2
     },
-    "116": {
+    "130": {
       "kind": "tuple",
       "items": [
         {
@@ -3383,24 +3686,24 @@
       ],
       "minimum": 1
     },
-    "117": {
+    "131": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "118"
+          "id": "132"
         }
       ],
       "minimum": 1
     },
-    "118": {
+    "132": {
       "kind": "object",
       "properties": {
         "id": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "78"
+            "id": "92"
           }
         },
         "itemId": {
@@ -3423,7 +3726,7 @@
         }
       }
     },
-    "119": {
+    "133": {
       "kind": "tuple",
       "items": [
         {
@@ -3432,17 +3735,17 @@
       ],
       "minimum": 1
     },
-    "120": {
+    "134": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "9"
+          "id": "10"
         }
       ],
       "minimum": 1
     },
-    "121": {
+    "135": {
       "kind": "tuple",
       "items": [
         {
@@ -3451,21 +3754,21 @@
       ],
       "minimum": 1
     },
-    "122": {
+    "136": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "123"
+          "id": "137"
         },
         {
           "kind": "ref",
-          "id": "124"
+          "id": "138"
         }
       ],
       "minimum": 2
     },
-    "123": {
+    "137": {
       "kind": "union",
       "options": [
         {
@@ -3503,6 +3806,22 @@
         {
           "kind": "literal",
           "value": "foregroundTrackingTitlesEnabled"
+        },
+        {
+          "kind": "literal",
+          "value": "deskCheckEnabled"
+        },
+        {
+          "kind": "literal",
+          "value": "deskCheckConsentVersion"
+        },
+        {
+          "kind": "literal",
+          "value": "deskCheckCamera"
+        },
+        {
+          "kind": "literal",
+          "value": "deskCheckPlaces"
         },
         {
           "kind": "literal",
@@ -3710,7 +4029,7 @@
         }
       ]
     },
-    "124": {
+    "138": {
       "kind": "union",
       "options": [
         {
@@ -3733,74 +4052,78 @@
         },
         {
           "kind": "ref",
-          "id": "9"
+          "id": "10"
         },
         {
           "kind": "ref",
-          "id": "43"
+          "id": "58"
         },
         {
           "kind": "ref",
-          "id": "125"
+          "id": "139"
         },
         {
           "kind": "ref",
-          "id": "127"
+          "id": "141"
         },
         {
           "kind": "ref",
-          "id": "128"
+          "id": "144"
         },
         {
           "kind": "ref",
-          "id": "131"
+          "id": "145"
         },
         {
           "kind": "ref",
-          "id": "132"
+          "id": "148"
         },
         {
           "kind": "ref",
-          "id": "133"
+          "id": "149"
         },
         {
           "kind": "ref",
-          "id": "134"
+          "id": "150"
         },
         {
           "kind": "ref",
-          "id": "135"
+          "id": "151"
         },
         {
           "kind": "ref",
-          "id": "137"
+          "id": "152"
         },
         {
           "kind": "ref",
-          "id": "138"
+          "id": "154"
+        },
+        {
+          "kind": "ref",
+          "id": "155"
         }
       ]
     },
-    "125": {
+    "139": {
       "kind": "object",
       "properties": {
         "mode": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "126"
+            "id": "140"
           }
         },
         "ids": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "9"
+            "id": "10"
           }
         }
       }
     },
-    "126": {
+    "140": {
       "kind": "union",
       "options": [
         {
@@ -3821,7 +4144,51 @@
         }
       ]
     },
-    "127": {
+    "141": {
+      "kind": "array",
+      "item": {
+        "kind": "ref",
+        "id": "142"
+      }
+    },
+    "142": {
+      "kind": "object",
+      "properties": {
+        "kind": {
+          "optional": false,
+          "schema": {
+            "kind": "ref",
+            "id": "143"
+          }
+        },
+        "yaw": {
+          "optional": false,
+          "schema": {
+            "kind": "number"
+          }
+        },
+        "pitch": {
+          "optional": false,
+          "schema": {
+            "kind": "number"
+          }
+        }
+      }
+    },
+    "143": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": "screen"
+        },
+        {
+          "kind": "literal",
+          "value": "book"
+        }
+      ]
+    },
+    "144": {
       "kind": "object",
       "properties": {
         "x": {
@@ -3838,15 +4205,15 @@
         }
       }
     },
-    "128": {
+    "145": {
       "kind": "object",
       "properties": {},
       "index": {
         "kind": "ref",
-        "id": "129"
+        "id": "146"
       }
     },
-    "129": {
+    "146": {
       "kind": "union",
       "options": [
         {
@@ -3861,62 +4228,62 @@
         },
         {
           "kind": "ref",
-          "id": "43"
+          "id": "58"
         },
         {
           "kind": "ref",
-          "id": "130"
+          "id": "147"
         }
       ]
     },
-    "130": {
+    "147": {
       "kind": "object",
       "properties": {
         "amount": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         },
         "unit": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "50"
+            "id": "40"
           }
         },
         "from": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         },
         "to": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         }
       }
     },
-    "131": {
+    "148": {
       "kind": "object",
       "properties": {},
       "index": {
         "kind": "string"
       }
     },
-    "132": {
+    "149": {
       "kind": "object",
       "properties": {},
       "index": {
         "kind": "boolean"
       }
     },
-    "133": {
+    "150": {
       "kind": "object",
       "properties": {
         "minutesPerFive": {
@@ -3951,7 +4318,7 @@
         }
       }
     },
-    "134": {
+    "151": {
       "kind": "object",
       "properties": {
         "cleanMaxShare": {
@@ -3974,14 +4341,14 @@
         }
       }
     },
-    "135": {
+    "152": {
       "kind": "array",
       "item": {
         "kind": "ref",
-        "id": "136"
+        "id": "153"
       }
     },
-    "136": {
+    "153": {
       "kind": "object",
       "properties": {
         "id": {
@@ -4000,12 +4367,12 @@
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "33"
+            "id": "34"
           }
         }
       }
     },
-    "137": {
+    "154": {
       "kind": "object",
       "properties": {
         "stuck": {
@@ -4034,21 +4401,21 @@
         }
       }
     },
-    "138": {
+    "155": {
       "kind": "array",
       "item": {
         "kind": "ref",
-        "id": "139"
+        "id": "156"
       }
     },
-    "139": {
+    "156": {
       "kind": "object",
       "properties": {
         "untilHours": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         },
         "name": {
@@ -4059,38 +4426,38 @@
         }
       }
     },
-    "140": {
+    "157": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "141"
+          "id": "158"
         }
       ],
       "minimum": 1
     },
-    "141": {
+    "158": {
       "kind": "object",
       "properties": {
         "appIconTheme": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "142"
+            "id": "159"
           }
         },
         "sidebarStyle": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "143"
+            "id": "160"
           }
         },
         "sidebarTone": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "144"
+            "id": "161"
           }
         },
         "sidebarCollapsed": {
@@ -4109,28 +4476,28 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "145"
+            "id": "162"
           }
         },
         "customLight": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "146"
+            "id": "163"
           }
         },
         "customDark": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "146"
+            "id": "163"
           }
         },
         "mode": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "147"
+            "id": "164"
           }
         },
         "colourId": {
@@ -4161,14 +4528,14 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "148"
+            "id": "165"
           }
         },
         "stageOverrides": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "149"
+            "id": "166"
           }
         },
         "focusIsAccent": {
@@ -4181,7 +4548,7 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "151"
+            "id": "168"
           }
         },
         "highContrast": {
@@ -4206,14 +4573,14 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "153"
+            "id": "170"
           }
         },
         "panelTimerDisplay": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "154"
+            "id": "171"
           }
         },
         "panelOpacity": {
@@ -4250,19 +4617,19 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "155"
+            "id": "172"
           }
         },
         "lineCustom": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "156"
+            "id": "173"
           }
         }
       }
     },
-    "142": {
+    "159": {
       "kind": "union",
       "options": [
         {
@@ -4299,7 +4666,7 @@
         }
       ]
     },
-    "143": {
+    "160": {
       "kind": "union",
       "options": [
         {
@@ -4312,7 +4679,7 @@
         }
       ]
     },
-    "144": {
+    "161": {
       "kind": "union",
       "options": [
         {
@@ -4329,7 +4696,7 @@
         }
       ]
     },
-    "145": {
+    "162": {
       "kind": "union",
       "options": [
         {
@@ -4342,103 +4709,103 @@
         }
       ]
     },
-    "146": {
+    "163": {
       "kind": "object",
       "properties": {
         "bg": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "surface": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "surface2": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "border": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "text": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "muted": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "writingBg": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "writingText": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "onAccent": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "focus": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "recall": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "rest": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "overtime": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         }
       }
     },
-    "147": {
+    "164": {
       "kind": "union",
       "options": [
         {
@@ -4455,7 +4822,7 @@
         }
       ]
     },
-    "148": {
+    "165": {
       "kind": "union",
       "options": [
         {
@@ -4472,146 +4839,146 @@
         }
       ]
     },
-    "149": {
+    "166": {
       "kind": "object",
       "properties": {
         "light": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "150"
+            "id": "167"
           }
         },
         "dark": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "150"
+            "id": "167"
           }
         }
       }
     },
-    "150": {
+    "167": {
       "kind": "object",
       "properties": {
         "focus": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "recall": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "rest": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "overtime": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         }
       }
     },
-    "151": {
+    "168": {
       "kind": "object",
       "properties": {
         "light": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "152"
+            "id": "169"
           }
         },
         "dark": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "152"
+            "id": "169"
           }
         }
       }
     },
-    "152": {
+    "169": {
       "kind": "object",
       "properties": {
         "bg": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "surface": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "surface2": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "border": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "text": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "muted": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "writingBg": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "writingText": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "onAccent": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         }
       }
     },
-    "153": {
+    "170": {
       "kind": "union",
       "options": [
         {
@@ -4628,7 +4995,7 @@
         }
       ]
     },
-    "154": {
+    "171": {
       "kind": "union",
       "options": [
         {
@@ -4641,7 +5008,7 @@
         }
       ]
     },
-    "155": {
+    "172": {
       "kind": "union",
       "options": [
         {
@@ -4666,14 +5033,14 @@
         }
       ]
     },
-    "156": {
+    "173": {
       "kind": "object",
       "properties": {
         "focus": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "distracted": {
@@ -4696,249 +5063,55 @@
         }
       }
     },
-    "157": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "string"
-        },
-        {
-          "kind": "ref",
-          "id": "141"
-        }
-      ],
-      "minimum": 2
-    },
-    "158": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "string"
-        }
-      ],
-      "minimum": 1
-    },
-    "159": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "ref",
-          "id": "141"
-        }
-      ],
-      "minimum": 1
-    },
-    "160": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "number"
-        }
-      ],
-      "minimum": 1
-    },
-    "161": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "number"
-        }
-      ],
-      "minimum": 1
-    },
-    "162": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "number"
-        }
-      ],
-      "minimum": 1
-    },
-    "163": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "number"
-        }
-      ],
-      "minimum": 1
-    },
-    "164": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "number"
-        },
-        {
-          "kind": "json"
-        }
-      ],
-      "minimum": 2
-    },
-    "165": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "number"
-        },
-        {
-          "kind": "json"
-        }
-      ],
-      "minimum": 2
-    },
-    "166": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "number"
-        }
-      ],
-      "minimum": 1
-    },
-    "167": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "ref",
-          "id": "30"
-        }
-      ],
-      "minimum": 1
-    },
-    "168": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "number"
-        }
-      ],
-      "minimum": 1
-    },
-    "169": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "number"
-        }
-      ],
-      "minimum": 1
-    },
-    "170": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "ref",
-          "id": "171"
-        },
-        {
-          "kind": "number"
-        }
-      ],
-      "minimum": 2
-    },
-    "171": {
-      "kind": "union",
-      "options": [
-        {
-          "kind": "literal",
-          "value": "next"
-        },
-        {
-          "kind": "literal",
-          "value": "break"
-        },
-        {
-          "kind": "literal",
-          "value": "finish"
-        }
-      ]
-    },
-    "172": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "ref",
-          "id": "9"
-        }
-      ],
-      "minimum": 1
-    },
-    "173": {
-      "kind": "tuple",
-      "items": [
-        {
-          "kind": "ref",
-          "id": "9"
-        },
-        {
-          "kind": "ref",
-          "id": "43"
-        }
-      ],
-      "minimum": 2
-    },
     "174": {
       "kind": "tuple",
       "items": [
         {
+          "kind": "string"
+        },
+        {
           "kind": "ref",
-          "id": "9"
+          "id": "158"
         }
       ],
-      "minimum": 1
+      "minimum": 2
     },
     "175": {
       "kind": "tuple",
       "items": [
         {
           "kind": "string"
-        },
-        {
-          "kind": "string"
         }
       ],
-      "minimum": 2
+      "minimum": 1
     },
     "176": {
       "kind": "tuple",
       "items": [
         {
-          "kind": "string"
-        },
-        {
-          "kind": "string"
+          "kind": "ref",
+          "id": "158"
         }
       ],
-      "minimum": 2
+      "minimum": 1
     },
     "177": {
       "kind": "tuple",
       "items": [
         {
-          "kind": "string"
-        },
-        {
-          "kind": "string"
-        },
-        {
           "kind": "number"
         }
       ],
-      "minimum": 3
+      "minimum": 1
     },
     "178": {
       "kind": "tuple",
       "items": [
         {
           "kind": "number"
-        },
-        {
-          "kind": "string"
         }
       ],
-      "minimum": 2
+      "minimum": 1
     },
     "179": {
       "kind": "tuple",
@@ -4962,102 +5135,53 @@
       "kind": "tuple",
       "items": [
         {
-          "kind": "ref",
-          "id": "182"
+          "kind": "number"
+        },
+        {
+          "kind": "json"
+        }
+      ],
+      "minimum": 2
+    },
+    "182": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "json"
+        }
+      ],
+      "minimum": 2
+    },
+    "183": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
         }
       ],
       "minimum": 1
     },
-    "182": {
-      "kind": "object",
-      "properties": {
-        "id": {
-          "optional": true,
-          "schema": {
-            "kind": "ref",
-            "id": "78"
-          }
-        },
-        "matchType": {
-          "optional": false,
-          "schema": {
-            "kind": "ref",
-            "id": "183"
-          }
-        },
-        "pattern": {
-          "optional": false,
-          "schema": {
-            "kind": "string"
-          }
-        },
-        "classification": {
-          "optional": false,
-          "schema": {
-            "kind": "ref",
-            "id": "184"
-          }
-        },
-        "itemId": {
-          "optional": true,
-          "schema": {
-            "kind": "ref",
-            "id": "185"
-          }
-        },
-        "sessionId": {
-          "optional": true,
-          "schema": {
-            "kind": "ref",
-            "id": "185"
-          }
-        }
-      }
-    },
-    "183": {
-      "kind": "union",
-      "options": [
-        {
-          "kind": "literal",
-          "value": "title"
-        },
-        {
-          "kind": "literal",
-          "value": "process"
-        }
-      ]
-    },
     "184": {
-      "kind": "union",
-      "options": [
+      "kind": "tuple",
+      "items": [
         {
-          "kind": "literal",
-          "value": "study"
-        },
-        {
-          "kind": "literal",
-          "value": "distraction"
-        },
-        {
-          "kind": "literal",
-          "value": "ignore"
+          "kind": "ref",
+          "id": "31"
         }
-      ]
+      ],
+      "minimum": 1
     },
     "185": {
-      "kind": "union",
-      "options": [
-        {
-          "kind": "undefined"
-        },
-        {
-          "kind": "literal",
-          "value": null
-        },
+      "kind": "tuple",
+      "items": [
         {
           "kind": "number"
         }
-      ]
+      ],
+      "minimum": 1
     },
     "186": {
       "kind": "tuple",
@@ -5074,18 +5198,261 @@
         {
           "kind": "ref",
           "id": "188"
+        },
+        {
+          "kind": "number"
+        }
+      ],
+      "minimum": 2
+    },
+    "188": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": "next"
+        },
+        {
+          "kind": "literal",
+          "value": "break"
+        },
+        {
+          "kind": "literal",
+          "value": "finish"
+        }
+      ]
+    },
+    "189": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "10"
         }
       ],
       "minimum": 1
     },
-    "188": {
+    "190": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "10"
+        },
+        {
+          "kind": "ref",
+          "id": "58"
+        }
+      ],
+      "minimum": 2
+    },
+    "191": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "10"
+        }
+      ],
+      "minimum": 1
+    },
+    "192": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "string"
+        },
+        {
+          "kind": "string"
+        }
+      ],
+      "minimum": 2
+    },
+    "193": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "string"
+        },
+        {
+          "kind": "string"
+        }
+      ],
+      "minimum": 2
+    },
+    "194": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "string"
+        },
+        {
+          "kind": "string"
+        },
+        {
+          "kind": "number"
+        }
+      ],
+      "minimum": 3
+    },
+    "195": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "string"
+        }
+      ],
+      "minimum": 2
+    },
+    "196": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        }
+      ],
+      "minimum": 1
+    },
+    "197": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        }
+      ],
+      "minimum": 1
+    },
+    "198": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "199"
+        }
+      ],
+      "minimum": 1
+    },
+    "199": {
+      "kind": "object",
+      "properties": {
+        "id": {
+          "optional": true,
+          "schema": {
+            "kind": "ref",
+            "id": "92"
+          }
+        },
+        "matchType": {
+          "optional": false,
+          "schema": {
+            "kind": "ref",
+            "id": "200"
+          }
+        },
+        "pattern": {
+          "optional": false,
+          "schema": {
+            "kind": "string"
+          }
+        },
+        "classification": {
+          "optional": false,
+          "schema": {
+            "kind": "ref",
+            "id": "201"
+          }
+        },
+        "itemId": {
+          "optional": true,
+          "schema": {
+            "kind": "ref",
+            "id": "202"
+          }
+        },
+        "sessionId": {
+          "optional": true,
+          "schema": {
+            "kind": "ref",
+            "id": "202"
+          }
+        }
+      }
+    },
+    "200": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": "title"
+        },
+        {
+          "kind": "literal",
+          "value": "process"
+        }
+      ]
+    },
+    "201": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": "study"
+        },
+        {
+          "kind": "literal",
+          "value": "distraction"
+        },
+        {
+          "kind": "literal",
+          "value": "ignore"
+        }
+      ]
+    },
+    "202": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "undefined"
+        },
+        {
+          "kind": "literal",
+          "value": null
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    },
+    "203": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        }
+      ],
+      "minimum": 1
+    },
+    "204": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "205"
+        }
+      ],
+      "minimum": 1
+    },
+    "205": {
       "kind": "array",
       "item": {
         "kind": "ref",
-        "id": "182"
+        "id": "199"
       }
     },
-    "189": {
+    "206": {
       "kind": "tuple",
       "items": [
         {
@@ -5093,16 +5460,16 @@
         },
         {
           "kind": "ref",
-          "id": "190"
+          "id": "207"
         },
         {
           "kind": "ref",
-          "id": "191"
+          "id": "208"
         }
       ],
       "minimum": 3
     },
-    "190": {
+    "207": {
       "kind": "union",
       "options": [
         {
@@ -5119,26 +5486,26 @@
         }
       ]
     },
-    "191": {
+    "208": {
       "kind": "object",
       "properties": {
         "itemId": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         },
         "sessionId": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "49"
+            "id": "64"
           }
         }
       }
     },
-    "192": {
+    "209": {
       "kind": "tuple",
       "items": [
         {
@@ -5147,7 +5514,7 @@
       ],
       "minimum": 1
     },
-    "193": {
+    "210": {
       "kind": "tuple",
       "items": [
         {
@@ -5162,12 +5529,12 @@
       ],
       "minimum": 3
     },
-    "194": {
+    "211": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "9"
+          "id": "10"
         },
         {
           "kind": "string"
@@ -5181,7 +5548,7 @@
       ],
       "minimum": 4
     },
-    "195": {
+    "212": {
       "kind": "tuple",
       "items": [
         {
@@ -5196,7 +5563,7 @@
       ],
       "minimum": 3
     },
-    "196": {
+    "213": {
       "kind": "tuple",
       "items": [
         {
@@ -5204,12 +5571,12 @@
         },
         {
           "kind": "ref",
-          "id": "197"
+          "id": "214"
         }
       ],
       "minimum": 2
     },
-    "197": {
+    "214": {
       "kind": "union",
       "options": [
         {
@@ -5230,17 +5597,17 @@
         }
       ]
     },
-    "198": {
+    "215": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "199"
+          "id": "216"
         }
       ],
       "minimum": 1
     },
-    "199": {
+    "216": {
       "kind": "union",
       "options": [
         {
@@ -5253,21 +5620,21 @@
         }
       ]
     },
-    "200": {
+    "217": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "201"
+          "id": "218"
         },
         {
           "kind": "ref",
-          "id": "50"
+          "id": "40"
         }
       ],
       "minimum": 2
     },
-    "201": {
+    "218": {
       "kind": "union",
       "options": [
         {
@@ -5280,17 +5647,17 @@
         }
       ]
     },
-    "202": {
+    "219": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "203"
+          "id": "220"
         }
       ],
       "minimum": 1
     },
-    "203": {
+    "220": {
       "kind": "union",
       "options": [
         {
@@ -5303,17 +5670,17 @@
         }
       ]
     },
-    "204": {
+    "221": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "205"
+          "id": "222"
         }
       ],
       "minimum": 1
     },
-    "205": {
+    "222": {
       "kind": "union",
       "options": [
         {
@@ -5326,7 +5693,7 @@
         }
       ]
     },
-    "206": {
+    "223": {
       "kind": "tuple",
       "items": [
         {
@@ -5335,7 +5702,7 @@
       ],
       "minimum": 1
     },
-    "207": {
+    "224": {
       "kind": "tuple",
       "items": [
         {
@@ -5343,27 +5710,27 @@
         },
         {
           "kind": "ref",
-          "id": "128"
+          "id": "145"
         },
         {
           "kind": "ref",
-          "id": "208"
+          "id": "225"
         },
         {
           "kind": "ref",
-          "id": "111"
+          "id": "125"
         }
       ],
       "minimum": 3
     },
-    "208": {
+    "225": {
       "kind": "object",
       "properties": {},
       "index": {
         "kind": "string"
       }
     },
-    "209": {
+    "226": {
       "kind": "tuple",
       "items": [
         {
@@ -5372,28 +5739,227 @@
       ],
       "minimum": 1
     },
-    "210": {
+    "227": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "boolean"
+        }
+      ],
+      "minimum": 1
+    },
+    "228": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "boolean"
+        }
+      ],
+      "minimum": 1
+    },
+    "229": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "211"
+          "id": "10"
+        }
+      ],
+      "minimum": 1
+    },
+    "230": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
         },
         {
           "kind": "ref",
-          "id": "171"
+          "id": "231"
         }
       ],
       "minimum": 2
     },
-    "211": {
+    "231": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": "paper"
+        },
+        {
+          "kind": "literal",
+          "value": "desk"
+        },
+        {
+          "kind": "literal",
+          "value": "phone"
+        },
+        {
+          "kind": "literal",
+          "value": "aside"
+        },
+        {
+          "kind": "literal",
+          "value": "ceiling"
+        },
+        {
+          "kind": "literal",
+          "value": "up"
+        },
+        {
+          "kind": "literal",
+          "value": "away"
+        }
+      ]
+    },
+    "232": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "58"
+        }
+      ],
+      "minimum": 1
+    },
+    "233": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "234"
+        }
+      ],
+      "minimum": 1
+    },
+    "234": {
+      "kind": "object",
+      "properties": {
+        "dark": {
+          "optional": false,
+          "schema": {
+            "kind": "boolean"
+          }
+        },
+        "aspect": {
+          "optional": false,
+          "schema": {
+            "kind": "number"
+          }
+        },
+        "person": {
+          "optional": false,
+          "schema": {
+            "kind": "number"
+          }
+        },
+        "box": {
+          "optional": false,
+          "schema": {
+            "kind": "ref",
+            "id": "235"
+          }
+        },
+        "phone": {
+          "optional": false,
+          "schema": {
+            "kind": "number"
+          }
+        },
+        "zoom": {
+          "optional": false,
+          "schema": {
+            "kind": "number"
+          }
+        },
+        "phoneBox": {
+          "optional": false,
+          "schema": {
+            "kind": "ref",
+            "id": "235"
+          }
+        },
+        "pose": {
+          "optional": false,
+          "schema": {
+            "kind": "ref",
+            "id": "236"
+          }
+        },
+        "gaze": {
+          "optional": false,
+          "schema": {
+            "kind": "ref",
+            "id": "235"
+          }
+        }
+      }
+    },
+    "235": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": null
+        },
+        {
+          "kind": "ref",
+          "id": "10"
+        }
+      ]
+    },
+    "236": {
+      "kind": "union",
+      "options": [
+        {
+          "kind": "literal",
+          "value": null
+        },
+        {
+          "kind": "ref",
+          "id": "237"
+        }
+      ]
+    },
+    "237": {
       "kind": "array",
       "item": {
         "kind": "ref",
-        "id": "212"
+        "id": "10"
       }
     },
-    "212": {
+    "238": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "string"
+        }
+      ],
+      "minimum": 1
+    },
+    "239": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "ref",
+          "id": "240"
+        },
+        {
+          "kind": "ref",
+          "id": "188"
+        }
+      ],
+      "minimum": 2
+    },
+    "240": {
+      "kind": "array",
+      "item": {
+        "kind": "ref",
+        "id": "241"
+      }
+    },
+    "241": {
       "kind": "object",
       "properties": {
         "blockId": {
@@ -5406,36 +5972,36 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "128"
+            "id": "145"
           }
         },
         "notes": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "208"
+            "id": "225"
           }
         },
         "untouched": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "111"
+            "id": "125"
           }
         }
       }
     },
-    "213": {
+    "242": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "211"
+          "id": "240"
         }
       ],
       "minimum": 1
     },
-    "214": {
+    "243": {
       "kind": "tuple",
       "items": [
         {
@@ -5443,12 +6009,12 @@
         },
         {
           "kind": "ref",
-          "id": "215"
+          "id": "244"
         }
       ],
       "minimum": 2
     },
-    "215": {
+    "244": {
       "kind": "object",
       "properties": {
         "recallText": {
@@ -5467,21 +6033,21 @@
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "33"
+            "id": "34"
           }
         },
         "recallRating": {
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "216"
+            "id": "245"
           }
         },
         "recallRatingTouched": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "33"
+            "id": "34"
           }
         },
         "recallSeconds": {
@@ -5492,7 +6058,7 @@
         }
       }
     },
-    "216": {
+    "245": {
       "kind": "union",
       "options": [
         {
@@ -5521,7 +6087,7 @@
         }
       ]
     },
-    "217": {
+    "246": {
       "kind": "tuple",
       "items": [
         {
@@ -5533,7 +6099,7 @@
       ],
       "minimum": 2
     },
-    "218": {
+    "247": {
       "kind": "tuple",
       "items": [
         {
@@ -5542,24 +6108,24 @@
       ],
       "minimum": 1
     },
-    "219": {
+    "248": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "220"
+          "id": "249"
         }
       ],
       "minimum": 1
     },
-    "220": {
+    "249": {
       "kind": "object",
       "properties": {
         "id": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "78"
+            "id": "92"
           }
         },
         "name": {
@@ -5572,12 +6138,12 @@
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "221"
+            "id": "250"
           }
         }
       }
     },
-    "221": {
+    "250": {
       "kind": "union",
       "options": [
         {
@@ -5601,24 +6167,24 @@
         }
       ]
     },
-    "222": {
+    "251": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "223"
+          "id": "252"
         }
       ],
       "minimum": 1
     },
-    "223": {
+    "252": {
       "kind": "object",
       "properties": {
         "id": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "78"
+            "id": "92"
           }
         },
         "groupId": {
@@ -5637,19 +6203,19 @@
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "224"
+            "id": "253"
           }
         },
         "scale": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "225"
+            "id": "254"
           }
         }
       }
     },
-    "224": {
+    "253": {
       "kind": "union",
       "options": [
         {
@@ -5689,7 +6255,7 @@
         }
       ]
     },
-    "225": {
+    "254": {
       "kind": "union",
       "options": [
         {
@@ -5701,11 +6267,11 @@
         },
         {
           "kind": "ref",
-          "id": "226"
+          "id": "255"
         }
       ]
     },
-    "226": {
+    "255": {
       "kind": "object",
       "properties": {
         "min": {
@@ -5724,26 +6290,26 @@
           "optional": false,
           "schema": {
             "kind": "ref",
-            "id": "43"
+            "id": "58"
           }
         },
         "step": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "78"
+            "id": "92"
           }
         },
         "unit": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         }
       }
     },
-    "227": {
+    "256": {
       "kind": "tuple",
       "items": [
         {
@@ -5751,19 +6317,19 @@
         },
         {
           "kind": "ref",
-          "id": "228"
+          "id": "257"
         }
       ],
       "minimum": 2
     },
-    "228": {
+    "257": {
       "kind": "array",
       "item": {
         "kind": "ref",
-        "id": "229"
+        "id": "258"
       }
     },
-    "229": {
+    "258": {
       "kind": "object",
       "properties": {
         "id": {
@@ -5782,26 +6348,26 @@
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "33"
+            "id": "34"
           }
         },
         "defaultUnit": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "units": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "230"
+            "id": "259"
           }
         }
       }
     },
-    "230": {
+    "259": {
       "kind": "union",
       "options": [
         {
@@ -5809,11 +6375,11 @@
         },
         {
           "kind": "ref",
-          "id": "43"
+          "id": "58"
         }
       ]
     },
-    "231": {
+    "260": {
       "kind": "tuple",
       "items": [
         {
@@ -5825,12 +6391,12 @@
       ],
       "minimum": 2
     },
-    "232": {
+    "261": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "233"
+          "id": "262"
         },
         {
           "kind": "number"
@@ -5841,7 +6407,7 @@
       ],
       "minimum": 3
     },
-    "233": {
+    "262": {
       "kind": "union",
       "options": [
         {
@@ -5854,21 +6420,21 @@
         }
       ]
     },
-    "234": {
+    "263": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "233"
+          "id": "262"
         },
         {
           "kind": "ref",
-          "id": "9"
+          "id": "10"
         }
       ],
       "minimum": 2
     },
-    "235": {
+    "264": {
       "kind": "tuple",
       "items": [
         {
@@ -5876,73 +6442,73 @@
         },
         {
           "kind": "ref",
-          "id": "236"
+          "id": "265"
         }
       ],
       "minimum": 2
     },
-    "236": {
+    "265": {
       "kind": "object",
       "properties": {
         "itemId": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "78"
+            "id": "92"
           }
         },
         "focusStartedAt": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "focusEndedAt": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "90"
+            "id": "104"
           }
         },
         "recallText": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "32"
+            "id": "33"
           }
         },
         "toReviewText": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "32"
+            "id": "33"
           }
         },
         "reviewMarked": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "33"
+            "id": "34"
           }
         },
         "recallRating": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "237"
+            "id": "266"
           }
         },
         "recallRatingTouched": {
           "optional": true,
           "schema": {
             "kind": "ref",
-            "id": "33"
+            "id": "34"
           }
         }
       }
     },
-    "237": {
+    "266": {
       "kind": "union",
       "options": [
         {
@@ -5974,7 +6540,7 @@
         }
       ]
     },
-    "238": {
+    "267": {
       "kind": "tuple",
       "items": [
         {
@@ -5982,20 +6548,20 @@
         },
         {
           "kind": "ref",
-          "id": "128"
+          "id": "145"
         },
         {
           "kind": "ref",
-          "id": "208"
+          "id": "225"
         },
         {
           "kind": "ref",
-          "id": "111"
+          "id": "125"
         }
       ],
       "minimum": 3
     },
-    "239": {
+    "268": {
       "kind": "tuple",
       "items": [
         {
@@ -6004,7 +6570,7 @@
       ],
       "minimum": 1
     },
-    "240": {
+    "269": {
       "kind": "tuple",
       "items": [
         {
@@ -6013,7 +6579,7 @@
       ],
       "minimum": 1
     },
-    "241": {
+    "270": {
       "kind": "tuple",
       "items": [
         {
@@ -6025,17 +6591,17 @@
       ],
       "minimum": 2
     },
-    "242": {
+    "271": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "199"
+          "id": "216"
         }
       ],
       "minimum": 1
     },
-    "243": {
+    "272": {
       "kind": "tuple",
       "items": [
         {
@@ -6044,7 +6610,7 @@
       ],
       "minimum": 1
     },
-    "244": {
+    "273": {
       "kind": "tuple",
       "items": [
         {
@@ -6053,17 +6619,17 @@
       ],
       "minimum": 1
     },
-    "245": {
+    "274": {
       "kind": "tuple",
       "items": [
         {
           "kind": "ref",
-          "id": "50"
+          "id": "40"
         }
       ],
       "minimum": 1
     },
-    "246": {
+    "275": {
       "kind": "tuple",
       "items": [
         {
@@ -6072,7 +6638,7 @@
       ],
       "minimum": 1
     },
-    "247": {
+    "276": {
       "kind": "tuple",
       "items": [
         {
@@ -6081,7 +6647,7 @@
       ],
       "minimum": 1
     },
-    "248": {
+    "277": {
       "kind": "union",
       "options": [
         {
@@ -6094,7 +6660,7 @@
         }
       ]
     },
-    "249": {
+    "278": {
       "kind": "union",
       "options": [
         {
@@ -6127,7 +6693,7 @@
         }
       ]
     },
-    "250": {
+    "279": {
       "kind": "union",
       "options": [
         {
@@ -6140,7 +6706,7 @@
         }
       ]
     },
-    "251": {
+    "280": {
       "kind": "union",
       "options": [
         {
@@ -6153,7 +6719,7 @@
         }
       ]
     },
-    "252": {
+    "281": {
       "kind": "union",
       "options": [
         {
@@ -6162,11 +6728,11 @@
         },
         {
           "kind": "ref",
-          "id": "127"
+          "id": "144"
         }
       ]
     },
-    "253": {
+    "282": {
       "kind": "union",
       "options": [
         {
@@ -6187,19 +6753,19 @@
         },
         {
           "kind": "literal",
+          "value": 6
+        },
+        {
+          "kind": "literal",
           "value": 4
         },
         {
           "kind": "literal",
           "value": 5
-        },
-        {
-          "kind": "literal",
-          "value": 6
         }
       ]
     },
-    "254": {
+    "283": {
       "kind": "union",
       "options": [
         {
@@ -6212,7 +6778,7 @@
         }
       ]
     },
-    "255": {
+    "284": {
       "kind": "union",
       "options": [
         {
@@ -6221,11 +6787,11 @@
         },
         {
           "kind": "ref",
-          "id": "128"
+          "id": "145"
         }
       ]
     },
-    "256": {
+    "285": {
       "kind": "union",
       "options": [
         {
@@ -6246,7 +6812,7 @@
         }
       ]
     },
-    "257": {
+    "286": {
       "kind": "union",
       "options": [
         {

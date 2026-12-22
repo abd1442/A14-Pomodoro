@@ -1,11 +1,21 @@
-export type RendererRole = 'main'|'panel'|'reasons'|'capture'
+export type RendererRole = 'main'|'panel'|'reasons'|'capture'|'camera'|'lock'
 const common = ['appearance:get','session:get','settings:getAll','reasons:counts']
+const cameraOnly = ['desk:config','desk:cameras','desk:look','desk:failed']
+const lockOnly = ['lock:info','lock:open']
 const helpers: Record<Exclude<RendererRole,'main'>,readonly string[]> = {
-  panel:['advice:choose','advice:less','advice:reset','preparation:get','preparation:begin','preparation:confirm','preparation:cancel','window:showMain','session:toggleDistracted','ui:openSwitch','session:finish','panel:close','panel:hover','rest:endEarly','rest:startNextBlock','capture:open','settings:set','library:listPickerItems','shell:open'],
+  panel:['desk:status','desk:pause','advice:choose','advice:less','advice:reset','preparation:get','preparation:begin','preparation:confirm','preparation:cancel','window:showMain','session:toggleDistracted','ui:openSwitch','session:finish','panel:close','panel:hover','rest:endEarly','rest:startNextBlock','capture:open','settings:set','library:listPickerItems','shell:open'],
   reasons:['popup:ready','reasons:counts','reasons:hide','distraction:label','session:longAbsence'],
+  camera:cameraOnly,
+  lock:lockOnly,
   capture:['popup:ready','capture:close','capture:mark','notes:quick']
 }
 export function roleCanInvoke(role:RendererRole,channel:string,args:unknown[]):boolean {
+  // The camera page can report looks and do nothing else; no other window can pretend to be it.
+  if(role==='camera')return cameraOnly.includes(channel)
+  if(cameraOnly.includes(channel))return false
+  // The unlock page knows nothing yet and may only unlock.
+  if(role==='lock')return lockOnly.includes(channel)
+  if(lockOnly.includes(channel))return false
   if(role==='main')return true
   if(role==='panel'&&['session:quickAction','session:finishStudying'].includes(channel))return true
   if(!common.includes(channel)&&!helpers[role].includes(channel))return false

@@ -33,7 +33,10 @@ export function SessionBar({
       {mixed ? (
         segments.map((s) => <div key={s.key} className="h-full" style={{ width: `${(s.seconds / scale) * 100}%`, background: s.color }} />)
       ) : (
-        <div className="h-full rounded-full" style={{ width: `${Math.min(1, total / Math.max(1, block.targetSeconds)) * 100}%`, background: 'var(--tf-line-focus)' }} />
+        <div
+          className="h-full w-full origin-left rounded-full rtl:origin-right"
+          style={{ transform: `scaleX(${Math.min(1, total / Math.max(1, block.targetSeconds))})`, background: 'var(--tf-line-focus)' }}
+        />
       )}
     </div>
   )

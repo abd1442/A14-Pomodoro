@@ -7,7 +7,7 @@ import { LanguageSettings } from '../components/LanguageSettings'
 import { AdviceSettings } from '../components/AdviceSettings'
 import { RestMusicControls } from '../components/RestMusic'
 import { confirmAction } from '../components/appDialogs'
-import { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
+import { createContext, lazy, Suspense, useContext, useEffect, useId, useRef, useState } from 'react'
 import { normalizeStages, type StageStep } from '@core/learning'
 import { checkLink } from '@core/links'
 import { LinkStatus } from '../components/LinkStatus'
@@ -16,8 +16,8 @@ import type { Weekday } from '@core/studyDay'
 import { playChime } from '../sound'
 import { useUi } from '../store/ui'
 import { useLogSchema } from '../store/logSchema'
-import { LogQuestions } from './LogQuestions'
 import { AutomaticTrackingCard, DistractionSettings } from './DistractionSettings'
+import { DeskCheckCard } from '../components/DeskCheckCard'
 import { STARTER_GUIDE_EVENT } from '../components/StarterGuide'
 import { LengthChips, ModeControl } from '../components/TimerControls'
 import { NumberStepper, TimeInput } from '../components/NumberInputs'
@@ -31,8 +31,12 @@ import { TimelineColours } from '../components/TimelineColours'
 import { SettingsGuide } from '../components/SettingsGuide'
 import { RestExample } from '../components/SettingsExamples'
 import { BackupSettings } from '../components/BackupSettings'
+import { ProtectionCard } from '../components/ProtectionCard'
+import { ExportCard } from '../components/ExportCard'
 import { StudyReminderSettings } from '../components/StudyReminderSettings'
-import { AboutA14Pomodoro } from '../components/AboutA14Pomodoro'
+
+const LogQuestions = lazy(() => import('./LogQuestions').then((m) => ({ default: m.LogQuestions })))
+const AboutA14Pomodoro = lazy(() => import('../components/AboutA14Pomodoro').then((m) => ({ default: m.AboutA14Pomodoro })))
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
@@ -121,7 +125,7 @@ export function SettingsTab(): React.JSX.Element {
         {!searching && <SettingsGuide page={page} onChange={setPage}/>}
         {searching ? (
           <div className="flex flex-col gap-8">
-            {matches(query,'about A14 Pomodoro creator why privacy local data donation donate support ko-fi feedback')&&<AboutA14Pomodoro/>}
+            {matches(query,'about A14 Pomodoro creator why privacy local data donation donate support ko-fi feedback')&&<Suspense fallback={null}><AboutA14Pomodoro/></Suspense>}
 
             {schema.fields.some(f=>!f.archived&&matches(query,f.label,f.key??'',f.options.map(o=>o.label).join(' '),'log question answers'))&&<section className="rounded-2xl border border-line bg-surface p-5"><h2 className="text-lg font-semibold">{uiText("Log questions")}</h2><div className="mt-3 flex flex-wrap gap-2">{schema.fields.filter(f=>!f.archived&&schema.groups.some(g=>g.id===f.groupId&&!g.archived)&&matches(query,f.label,f.key??'',f.options.map(o=>o.label).join(' '),'log question answers')).map(f=><Button key={f.id} onClick={()=>pick('log-question-'+f.id,'log')}>{f.label}</Button>)}</div></section>}
             <SearchContext.Provider value={{ query, page: 'general', pick }}>
@@ -134,7 +138,7 @@ export function SettingsTab(): React.JSX.Element {
           </div>
         ) : (
           <SearchContext.Provider value={{ query: '', page, pick }}>
-            <div key={page} id="settings-page-content" role="region" aria-labelledby={`settings-page-${page}`} className="tf-fade-in flex flex-col gap-8">{page === 'general' ? <GeneralPage /> : page === 'log' ? <LogQuestions /> : page === 'about' ? <AboutA14Pomodoro/> : <AppearancePage />}</div>
+            <div key={page} id="settings-page-content" role="region" aria-labelledby={`settings-page-${page}`} className="tf-fade-in flex flex-col gap-8"><Suspense fallback={null}>{page === 'general' ? <GeneralPage /> : page === 'log' ? <LogQuestions /> : page === 'about' ? <AboutA14Pomodoro/> : <AppearancePage />}</Suspense></div>
           </SearchContext.Provider>
         )}
       </div>
@@ -148,16 +152,17 @@ function GeneralPage(): React.JSX.Element {
   const { settings, set } = useSettings()
   return (
     <>
-      <nav aria-label={uiText('General settings sections')} className="flex flex-wrap gap-2">{['Study experience','Home','Automatic tracking','Focus','Notes','Sound'].map(label=><Button key={label} size="sm" variant="quiet" onClick={()=>{const target=document.getElementById(label==='Study experience'?slug(label):'general-'+slug(label));target?.scrollIntoView({block:'start'});target?.focus({preventScroll:true})}}>{uiText(label)} →</Button>)}</nav>
+      <nav aria-label={uiText('General settings sections')} className="flex flex-wrap gap-2">{['Study experience','Home','Automatic tracking','Desk Check','Focus','Notes','Sound','Data'].map(label=><Button key={label} size="sm" variant="quiet" onClick={()=>{const target=document.getElementById(label==='Study experience'?slug(label):'general-'+slug(label));target?.scrollIntoView({block:'start'});target?.focus({preventScroll:true})}}>{uiText(label)} →</Button>)}</nav>
       <SettingGroup label="Language" keywords="language العربية Español Français 简体中文 Português Deutsch English" flush><LanguageSettings /></SettingGroup>
       <div className="divide-y divide-line rounded-2xl border border-line bg-surface [&:not(:has([data-row]))]:hidden"><SettingGroup label="Study experience" keywords="quick full minimal timer workflow"><StudyExperience framed={false}/></SettingGroup>{settings.studyExperience==='full'&&<Row label="Quick preparation before studying" hint={uiText("Optional checklist before the timer starts.")}>
           <Toggle label={uiText('Quick preparation before studying')} checked={settings.preparationEnabled} onChange={v=>set('preparationEnabled',v)}/>
         </Row>}</div>
-      <div className="rounded-2xl border border-line bg-surface [&:not(:has([data-row]))]:hidden"><SettingGroup label="A14 Coach" keywords="sync connection study records automatic" flush><CoachConnection/></SettingGroup></div>
+      <div className="rounded-2xl border border-line bg-surface [&:not(:has([data-row]))]:hidden"><SettingGroup label="A14 LifeOS" keywords="coach sync connection study records automatic share code link" flush><CoachConnection/></SettingGroup></div>
       <div className="rounded-2xl border border-line bg-surface [&:not(:has([data-row]))]:hidden"><SettingGroup label="Study suggestions" keywords="advice tips reset topics history"><AdviceSettings/></SettingGroup></div>
       <Section title="Home"><Row label="Show Today Check" hint={uiText('Show the optional daily check-in on Home. Skipping hides it until local midnight.')}><Toggle label={uiText('Show Today Check')} checked={settings.showTodayCheck} onChange={v=>void set('showTodayCheck',v)}/></Row></Section>
       <Section title="Getting started"><SettingGroup label="Starter guide" keywords="welcome help first use basics tutorial"><div className="flex flex-wrap items-center justify-between gap-4"><p className="text-muted">{uiText("A quick tour of studying, review, tracking and insights.")}</p><Button onClick={()=>window.dispatchEvent(new Event(STARTER_GUIDE_EVENT))}>{uiText("Open starter guide")}</Button></div></SettingGroup></Section>
       <Section title="Automatic tracking" plain><SettingGroup label="Automatic tracking" keywords="privacy apps windows titles foreground distraction" flush><AutomaticTrackingCard/></SettingGroup></Section>
+      <Section title="Desk Check" plain><SettingGroup label="Desk Check" keywords="camera webcam phone away book paper privacy tracking" flush><DeskCheckCard/></SettingGroup></Section>
       <Section title="Focus">
         <p className="px-6 py-4 text-sm text-muted">{uiText("Screen locking also interrupts tracking, even if you continue studying on paper. Resume when you return; locked time is not credited as Focus.")}</p>
         <Row label="Default focus target" hint={uiText("Flow counts up toward this, then keeps going.")}>
@@ -358,6 +363,8 @@ function DataSection(): React.JSX.Element {
   }
   return (
     <Section title="Data">
+      <SettingGroup label="Data protection" keywords="encryption encrypt lock password recovery code security stolen hacked" flush><ProtectionCard/></SettingGroup>
+      <SettingGroup label="Export my data" keywords="claude ai chatgpt json markdown copy share other apps lifeos coach" flush><ExportCard/></SettingGroup>
       <SettingGroup label="Backup and restore" keywords="back up snapshot restore recovery database"><BackupSettings/></SettingGroup>
       <Row
         label={demo ? 'You are looking at demo data' : 'Demo data'}

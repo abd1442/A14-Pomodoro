@@ -1,6 +1,5 @@
 import { useToday } from '../store/studyDay'
 import { memo, useEffect, useMemo, useState, type CSSProperties } from 'react'
-import sakuraArtwork from './sakura-goal.svg?raw'
 import { dailyGoalProgress } from '@core/dailyGoal'
 import { useNow } from '../hooks'
 import { useBlocks } from '../store/blocks'
@@ -9,11 +8,23 @@ import { t, formatDuration } from '../i18n'
 import { Button, inputBase } from './ui'
 import './dailyGoal.css'
 
+let cachedSakuraSvg = ''
 const SakuraSvg = memo(function SakuraSvg({ stage, progress }: { stage: number; progress: number }): React.JSX.Element {
-  // Thousands of petals: drawn once the page itself is up, in the space already kept for them.
-  const [drawn, draw] = useState(false)
-  useEffect(() => { const id = requestIdleCallback(() => draw(true), { timeout: 1500 }); return () => cancelIdleCallback(id) }, [])
-  return <div aria-hidden="true" className="goal-sakura" data-stage={stage} style={{'--progress':progress} as CSSProperties} dangerouslySetInnerHTML={{__html:drawn?sakuraArtwork:''}}/>
+  // Thousands of petals: loaded and drawn only when the daily goal is enabled,
+  // once the page itself is up, in the space already kept for them.
+  const [svg, setSvg] = useState(cachedSakuraSvg)
+  useEffect(() => {
+    if (cachedSakuraSvg) { setSvg(cachedSakuraSvg); return }
+    let live = true
+    const id = requestIdleCallback(() => {
+      void import('./sakura-goal.svg?raw').then((m) => {
+        cachedSakuraSvg = m.default
+        if (live) setSvg(m.default)
+      })
+    }, { timeout: 1500 })
+    return () => { live = false; cancelIdleCallback(id) }
+  }, [])
+  return <div aria-hidden="true" className="goal-sakura" data-stage={stage} style={{'--progress':progress} as CSSProperties} dangerouslySetInnerHTML={{__html:svg}}/>
 })
 
 export function DailyStudyGoal():React.JSX.Element {

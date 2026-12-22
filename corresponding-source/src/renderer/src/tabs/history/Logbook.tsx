@@ -49,7 +49,8 @@ export function Logbook({ blocks, unranged, today, by, itemId, onItem, open, onO
   const list = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(60)
   const [goal, setGoal] = useState<string | null>(open === null ? null : `history-session-${open}`)
-  const groups = useMemo(() => { const cat = new Map(items.map((i) => [i.id, i.categoryId])); return groupSessionsBy(blocks, by, (id) => cat.get(id)) }, [blocks, by, items])
+  const itemById = useMemo(() => new Map(items.map((i) => [i.id, i])), [items])
+  const groups = useMemo(() => groupSessionsBy(blocks, by, (id) => itemById.get(id)?.categoryId), [blocks, by, itemById])
   const ordered = useMemo(() => groups.flatMap((g) => g.sessions.map((s) => ({ g: g.key, id: s.id }))), [groups])
   // A session or day asked for from elsewhere is always inside what is drawn.
   const wanted = goal?.startsWith('history-day-') ? ordered.findIndex((o) => `history-day-${o.g}` === goal) : goal ? ordered.findIndex((o) => `history-session-${o.id}` === goal) : -1
@@ -63,7 +64,7 @@ export function Logbook({ blocks, unranged, today, by, itemId, onItem, open, onO
   const perItem = useMemo(() => { const m = new Map<Id, number>(); for (const b of unranged) m.set(b.itemId, (m.get(b.itemId) ?? 0) + (b.focusSeconds ?? 0)); return [...m].sort((a, b) => b[1] - a[1]) }, [unranged])
   const notes = useMemo(() => { const m = new Map<Id, NotebookEntry[]>(); for (const e of entries) if (e.sessionId !== null) { const own = m.get(e.sessionId); if (own) own.push(e); else m.set(e.sessionId, [e]) } return m }, [entries])
   const longest = Math.max(60, ...blocks.map((b) => b.focusSeconds ?? 0))
-  const title = (key: string): string => (by === 'day' ? dayName(key, today) : by === 'subject' ? items.find((i) => i.id === Number(key))?.name ?? t('Deleted subject') : key ? categoryPathLabel(categories, Number(key)) : t('No category'))
+  const title = (key: string): string => (by === 'day' ? dayName(key, today) : by === 'subject' ? itemById.get(Number(key))?.name ?? t('Deleted subject') : key ? categoryPathLabel(categories, Number(key)) : t('No category'))
   const words = (s: DaySession): string => {
     const own = notes.get(s.id) ?? []
     const texts = [...own.filter((e) => e.source === 'recall').map((e) => e.text), ...s.parts.map((p) => blockWrittenText(p, schema)), ...own.map((e) => e.text)].filter((x) => x.trim())
@@ -78,7 +79,7 @@ export function Logbook({ blocks, unranged, today, by, itemId, onItem, open, onO
         <MiniMonth days={perDay} today={today} onPick={(d) => { if (by === 'day') setGoal(`history-day-${d}`); else { const s = blocks.find((b) => b.day === d); if (s) setGoal(`history-session-${s.sessionId}`) } }} />
         <h2>{t('Subjects')}</h2>
         <ul><li><button type="button" aria-pressed={itemId === null} onClick={() => onItem(null)}><i className="nb-dot nb-dot-all" /><span>{t('All subjects')}</span></button></li>
-          {perItem.map(([id, seconds]) => { const i = items.find((x) => x.id === id); return <li key={id}><button type="button" aria-pressed={itemId === id} onClick={() => onItem(itemId === id ? null : id)}><i className="nb-dot" style={{ background: i?.color }} /><span dir="auto">{i?.name ?? t('Deleted subject')}</span><b>{timeOrDash(seconds)}</b></button></li> })}</ul>
+          {perItem.map(([id, seconds]) => { const i = itemById.get(id); return <li key={id}><button type="button" aria-pressed={itemId === id} onClick={() => onItem(itemId === id ? null : id)}><i className="nb-dot" style={{ background: i?.color }} /><span dir="auto">{i?.name ?? t('Deleted subject')}</span><b>{timeOrDash(seconds)}</b></button></li> })}</ul>
       </nav>
       <div className="hl-list" ref={list}>
         {!groups.length && <div className="hs-none"><p>{t('No sessions match.')}</p></div>}
@@ -89,7 +90,7 @@ export function Logbook({ blocks, unranged, today, by, itemId, onItem, open, onO
           return (
             <section key={g.key} id={`history-day-${g.key}`}>
               <h3><span dir="auto">{title(g.key)}</span><span>{timeOrDash(g.focusSeconds)}</span></h3>
-              {by === 'day' && (milestones.get(g.key) ?? []).filter((m) => g.sessions.some((s) => s.parts.some((p) => p.itemId === m.itemId))).map((m) => <p key={`${m.itemId}-${m.hours}`} className="hl-mile"><i style={{ background: items.find((i) => i.id === m.itemId)?.color }} /><span dir="auto">{t('{subject} reached {hours} hours: {stage}', { subject: items.find((i) => i.id === m.itemId)?.name ?? '', hours: m.hours, stage: t(m.stage) })}</span></p>)}
+              {by === 'day' && (milestones.get(g.key) ?? []).filter((m) => g.sessions.some((s) => s.parts.some((p) => p.itemId === m.itemId))).map((m) => <p key={`${m.itemId}-${m.hours}`} className="hl-mile"><i style={{ background: itemById.get(m.itemId)?.color }} /><span dir="auto">{t('{subject} reached {hours} hours: {stage}', { subject: itemById.get(m.itemId)?.name ?? '', hours: m.hours, stage: t(m.stage) })}</span></p>)}
               {sessions.map((s) => {
                 const on = open === s.id, n = notes.get(s.id)?.length ?? 0
                 return (
@@ -128,7 +129,9 @@ function useStageMilestones(): Map<string, StageCrossing[]> {
     const boundary = parseDayStart(settings.dayStart)
     for (const c of crossings) {
       const day = studyDayKey(new Date(c.at), boundary)
-      out.set(day, [...(out.get(day) ?? []), c])
+      let list = out.get(day)
+      if (!list) out.set(day, (list = []))
+      list.push(c)
     }
     return out
   }, [blocks, items, settings.learningStages, settings.dayStart])

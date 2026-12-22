@@ -5,7 +5,7 @@ import {randomUUID} from 'node:crypto'
 /** Local protocol v1. Signals carry no study text and never modify the SQLite database. */
 interface StudySignal {version:1;producer:'a14-pomodoro';instance:string;revision:number;updatedAt:string;changedAt:string;online:boolean}
 interface StudyAck {version:1;instance:string;revision:number;checkedAt:string}
-export interface StudySyncStatus {state:'synced'|'waiting'|'offline'|'error';auto:true;producerOnline:boolean;lastSyncAt?:string;changedAt?:string;revision?:number;message?:string}
+export interface StudySyncStatus {state:'synced'|'waiting'|'offline'|'error';auto:true;producerOnline:boolean;lastSyncAt?:string;changedAt?:string;revision?:number;message?:string;locked?:boolean}
 const signalPath=(file:string)=>file+'.coach-sync.json',ackPath=(file:string)=>file+'.coach-ack.json'
 function json(file: string): Record<string, unknown> | undefined {
   try {

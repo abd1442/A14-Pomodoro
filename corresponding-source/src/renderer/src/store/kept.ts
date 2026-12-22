@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { create } from 'zustand'
 import type { HistorySitting } from '@core/blocks'
-import type { StatsRaw } from '@core/statsData'
+import { buildStatSessions, type FactorDef, type StatSession, type StatsRaw, type StatsSettings } from '@core/statsData'
 import { useLibrary } from './library'
 
 interface Kept<T> { data: T | null; error: string }
@@ -59,3 +59,30 @@ const names = (): string => { const { items, categories } = useLibrary.getState(
 
 export const useStatsRaw = keep<StatsRaw>(() => window.api.invoke('stats:raw'))
 export const useHistoryList = keep<HistorySitting[]>(() => window.api.invoke('history:list'))
+
+/** Share built StatSessions across Learn and Stats so both never rebuild the same raw dataset. */
+let builtCache: {
+  raw: StatsRaw
+  dayStart: string
+  stages: StatsSettings['stages']
+  quality: StatsSettings['quality']
+  result: { sessions: StatSession[]; factors: FactorDef[] }
+} | null = null
+
+export function useBuiltStats(raw: StatsRaw | null, settings: StatsSettings): { sessions: StatSession[]; factors: FactorDef[] } | null {
+  return useMemo(() => {
+    if (!raw) return null
+    if (
+      builtCache &&
+      builtCache.raw === raw &&
+      builtCache.dayStart === settings.dayStart &&
+      builtCache.stages === settings.stages &&
+      builtCache.quality === settings.quality
+    ) {
+      return builtCache.result
+    }
+    const result = buildStatSessions(raw, settings)
+    builtCache = { raw, dayStart: settings.dayStart, stages: settings.stages, quality: settings.quality, result }
+    return result
+  }, [raw, settings.dayStart, settings.stages, settings.quality])
+}

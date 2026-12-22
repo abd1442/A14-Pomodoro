@@ -29,7 +29,7 @@ it('preserves actual study history, recall and local notes through snapshot and 
 })
 it('rolls back a failing migration that attempted to change saved local notes and history',()=>{
   db=openDatabase(file);studyData(db);db.close()
-  const failing=[...migrations,{version:16,name:'injected failure',up:(connection:Db)=>{connection.exec("UPDATE study_notes SET text='corrupted'; UPDATE blocks SET focus_seconds=0;");throw new Error('injected migration failure')}}]
+  const failing=[...migrations,{version:18,name:'injected failure',up:(connection:Db)=>{connection.exec("UPDATE study_notes SET text='corrupted'; UPDATE blocks SET focus_seconds=0;");throw new Error('injected migration failure')}}]
   expect(()=>openDatabase(file,{migrationList:failing})).toThrow('injected migration failure')
   db=openDatabase(file);expect(db.prepare('SELECT text FROM study_notes').get()).toEqual({text:'Local words'})
   expect(db.prepare('SELECT focus_seconds FROM blocks WHERE id=100').get()).toEqual({focus_seconds:600})
@@ -42,11 +42,11 @@ it('does not back up first initialization or unchanged launches',()=>{
 it('includes committed WAL data while live; rejects overwrite and damaged/future files',()=>{
   db=openDatabase(file);db.pragma('wal_autocheckpoint=0');data(db)
   const backup=join(folder,'manual.db');snapshot(db,backup)
-  expect(validateBackup(backup).schema).toBe(15)
+  expect(validateBackup(backup).schema).toBe(17)
   const reader=new Database(backup,{readonly:true});expect(value(reader)).toBe('important');reader.close()
   expect(()=>snapshot(db!,backup)).toThrow('already exists')
   writeFileSync(join(folder,'bad.db'),'not sqlite');expect(()=>validateBackup(join(folder,'bad.db'))).toThrow()
-  const future=new Database(backup);future.prepare("INSERT INTO schema_migrations(version,name,applied_at) VALUES(16,'future','2026')").run();future.close()
+  const future=new Database(backup);future.prepare("INSERT INTO schema_migrations(version,name,applied_at) VALUES(18,'future','2026')").run();future.close()
   expect(()=>validateBackup(backup)).toThrow('unsupported')
 })
 it('backs up an older compatible database before migration and retains its content',()=>{
@@ -61,7 +61,7 @@ it('backup failure aborts migration without changing the old schema or data',()=
 })
 it('failed migration leaves a validated pre-migration backup and rolls back that migration',()=>{
   db=openDatabase(file);data(db);db.close()
-  expect(()=>openDatabase(file,{migrationList:[...migrations,{version:16,name:'failure',up:(c)=>{c.prepare("DELETE FROM settings WHERE key='qa'").run();throw new Error('injected')}}]})).toThrow('injected')
+  expect(()=>openDatabase(file,{migrationList:[...migrations,{version:18,name:'failure',up:(c)=>{c.prepare("DELETE FROM settings WHERE key='qa'").run();throw new Error('injected')}}]})).toThrow('injected')
   db=new Database(file);expect(value(db)).toBe('important')
   const files=readdirSync(backupFolder(file,'automatic'));expect(files).toHaveLength(1);validateBackup(join(backupFolder(file,'automatic'),files[0]))
 })
@@ -88,7 +88,7 @@ it('invalid backup never changes current data; supports an older restore through
   db=openDatabase(file);data(db,'current');const invalid=join(folder,'invalid.db');writeFileSync(invalid,'invalid')
   expect(()=>prepareRestore(db!,file,invalid)).toThrow();expect(value(db)).toBe('current')
   const old=join(folder,'old.db'),older=openDatabase(old,{migrationList:migrations.slice(0,12)});data(older,'legacy');older.close()
-  prepareRestore(db,file,old);db.close();db=installPendingRestore(file,openDatabase);expect(value(db!)).toBe('legacy');expect(validateBackup(file).schema).toBe(15)
+  prepareRestore(db,file,old);db.close();db=installPendingRestore(file,openDatabase);expect(value(db!)).toBe('legacy');expect(validateBackup(file).schema).toBe(17)
 })
 it('interrupted installation resumes from staged file or rolls back from the durable journal',()=>{
   db=openDatabase(file);data(db,'old');const backup=join(folder,'manual.db');snapshot(db,backup);data(db,'new');prepareRestore(db,file,backup);db.close()

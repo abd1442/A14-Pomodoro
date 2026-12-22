@@ -1,9 +1,10 @@
 import { unsafeRuntimeSwitches } from '@core/runtimeSecurity'
 declare const __FOCUSRECALL_QA__: boolean
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, renameSync, rmSync, statSync } from 'node:fs'
 import {StudyPublisher} from './coachSync'
-import { join } from 'node:path'
-import { app, BrowserWindow, dialog, globalShortcut, Menu, nativeTheme, Notification, powerMonitor, screen, shell, session as electronSession } from 'electron'
+import {LifeosShare} from './lifeosShare'
+import { dirname, join } from 'node:path'
+import { app, BrowserWindow, dialog, globalShortcut, Menu, nativeTheme, Notification, powerMonitor, safeStorage, screen, shell, session as electronSession } from 'electron'
 import { electronApp, optimizer } from '@electron-toolkit/utils'
 import { paletteFor, type Appearance } from '@core/appearance'
 import type { Stage } from '@core/session'
@@ -11,7 +12,11 @@ import type { AppSettings, SettingKey } from '@core/settings'
 import { RestMusic } from './restMusic'
 import { formatDuration } from '@core/timer'
 import { openDatabase, type Db } from './db/database'
-import { installPendingRestore } from './db/backups'
+import { backupFolder, installPendingRestore } from './db/backups'
+import { encryptBackups, encryptFile, isPlainDatabase, keyOpens, setDatabaseKey } from './db/cipher'
+import { askForKey, showLock } from './lock'
+import { Protection } from './protection'
+import { Vault } from './vault'
 import { BlocksRepo } from './repos/blocks'
 import { DistractionRepo } from './repos/distractions'
 import { LogRepo } from './repos/logs'
@@ -34,6 +39,9 @@ import { ReasonPopup } from './reasons'
 import { CaptureBox } from './capture'
 import { CaptureRepo } from './repos/captures'
 import { Tracker } from './tracking'
+import { DeskCheck } from './deskCheck'
+import { PresenceRepo } from './repos/presence'
+import { deskConsented } from '@core/deskCheck'
 import { TrayController } from './tray'
 import { StatsRepo } from './repos/stats'
 import { databaseFile, readConfig, seedDemo, writeConfig } from './demo'
@@ -50,12 +58,14 @@ let engine: SessionEngine | null = null
 let tray: TrayController | null = null
 let panel: PanelController | null = null
 let tracker: Tracker | null = null
+let desk: DeskCheck | null = null
 let reasons: ReasonPopup | null = null
 let captureBox: CaptureBox | null = null
 let mainWin: BrowserWindow | null = null
 let settingsRepo: SettingsRepo | null = null
 let quitting = false
 let coachLink:StudyPublisher|null=null
+let lifeosShare:LifeosShare|null=null
 let reminders:StudyReminderService|null=null
 
 // A test run with its own data folder also gets its own Chromium profile, so it
@@ -75,7 +85,7 @@ app.setName(PRODUCT_NAME)
 if (!app.requestSingleInstanceLock()) {
   app.quit()
 } else {
-  app.on('second-instance', () => showMain())
+  app.on('second-instance', () => { if (settingsRepo) showMain(); else showLock() })
   app.whenReady().then(start).catch(async (error) => {
     const dataDir=startupDataDirectory || app.getPath('userData')
     const result=await dialog.showMessageBox({type:'error',title:'A14 Pomodoro data recovery',message:'A14 Pomodoro could not safely open your study data.',detail:`${error instanceof Error?error.message:String(error)}\n\nNo data reset was performed. Keep your data folder and backups. If restoration was rolled back, restart to use your previous data.`,buttons:['Open backup folder','Quit'],defaultId:1,cancelId:1})
@@ -135,6 +145,16 @@ function openMainWindow(): void {
       .finally(()=>{askingAboutNote=false})
   })
 
+  // Pause 1-second UI ticks in the main window while it is minimised or hidden
+  // (backgroundThrottling stays off so chimes still play on time).
+  const sendVisible = (visible: boolean): void => {
+    if (mainWin && !mainWin.isDestroyed()) mainWin.webContents.send('window:visible', visible)
+  }
+  mainWin.on('minimize', () => sendVisible(false))
+  mainWin.on('hide', () => sendVisible(false))
+  mainWin.on('restore', () => sendVisible(true))
+  mainWin.on('show', () => sendVisible(true))
+
   // Active study and explicitly enabled reminders continue in the tray.
   mainWin.on('close', (e) => {
     const all=s.getAll()
@@ -150,7 +170,25 @@ function openMainWindow(): void {
   })
 }
 
-function start(): void {
+/** Get the key before anything reads the study database. Windows gives it silently, unless a
+ * password is set or Windows can no longer open it; then the person is asked. */
+async function openVault(dataDir: string, file: string): Promise<{ vault: Vault; close: () => void }> {
+  let vault = new Vault(dataDir, safeStorage)
+  const encrypted = existsSync(file) && statSync(file).size > 0 && !isPlainDatabase(file)
+  const opens = (key: string): boolean => encrypted ? keyOpens(file, key) : vault.passwordOn
+  let key = vault.openWithWindows(), close = (): void => undefined
+  if (key && encrypted && !opens(key)) key = null
+  if (!key && !encrypted && !vault.passwordOn) {
+    // Nothing is locked yet: a first start, or the first start of a version that locks.
+    if (vault.exists) { if (existsSync(vault.path)) renameSync(vault.path, `${vault.path}.old-${Date.now()}`); rmSync(join(dataDir, 'backups', 'vault.json'), { force: true }); vault = new Vault(dataDir, safeStorage) }
+    key = vault.create()
+  }
+  if (!key) ({ key, close } = await askForKey(vault, vault.passwordOn ? 'password' : 'windows', opens))
+  setDatabaseKey(key)
+  return { vault, close }
+}
+
+async function start(): Promise<void> {
   setCatalogLoader(loadMainCatalog)
   electronApp.setAppUserModelId(runtimeAppId(__FOCUSRECALL_QA__))
   // No application menu: it only carried zoom and reload shortcuts.
@@ -168,16 +206,29 @@ function start(): void {
   mkdirSync(dataDir, { recursive: true })
   const config = readConfig(dataDir)
   const file=databaseFile(dataDir,config.demo)
+  // Made-up demo and test data stay readable; a test profile can ask for the lock to test it.
+  let vault: Vault | null = null, closeLock = (): void => undefined, openBackups = 0
+  if (!config.demo && (!startupDataDirectory || process.env.A14_LOCK_TEST_PROFILE === '1') && safeStorage.isEncryptionAvailable()) {
+    const opened = await openVault(dataDir, file)
+    vault = opened.vault
+    closeLock = opened.close
+    // A failed attempt changes nothing: the readable database still opens, and Settings says so.
+    try { encryptFile(file) } catch (error) { console.error('A14 Pomodoro could not lock the study database.', error) }
+    openBackups = encryptBackups(dirname(backupFolder(file, 'manual'))).plain
+  }
   db = installPendingRestore(file,openDatabase) ?? openDatabase(file)
   if (config.demo) seedDemo(db)
-  if(!config.demo&&!startupDataDirectory){coachLink=new StudyPublisher(file);coachLink.start()}
+  // A locked database cannot be read by another program; LifeOS gets its own small file instead, if the user shares it.
+  if(!config.demo&&!startupDataDirectory&&!vault){coachLink=new StudyPublisher(file);coachLink.start()}
 
   const settings = (settingsRepo = new SettingsRepo(db))
+  if(vault){lifeosShare=new LifeosShare(db,file,settings);lifeosShare.start()}
   nativeTheme.on('updated', () => syncMainWindowChrome(settings.getAppearance()))
   const library = new LibraryRepo(db)
   const logs = new LogRepo(db)
   const blocks = new BlocksRepo(db, logs)
   const distractions = new DistractionRepo(db)
+  const presence = new PresenceRepo(db, distractions)
   const captures = new CaptureRepo(db)
   const sessionRepo = new SessionRepo(db)
   const statsRepo = new StatsRepo(db, logs)
@@ -204,8 +255,11 @@ function start(): void {
   tracker = new Tracker(watcher, distractions, (appName) => {
     broadcast('rest:nudge', { app: appName })
     windowsNotifier.quiet('Rest works better away from screens', `${appName} pulls you back into focus mode. Rest works better away from it.`)
-  }, () => { engine?.get() })
-  engine.on('timingInterrupted', ({ at }) => tracker?.interrupt(at))
+  }, () => { engine?.get() }, (start, end) => desk?.verdict(start, end) ?? null)
+  desk = new DeskCheck(presence, (status) => broadcast('desk:changed', status), (look) => broadcast('desk:seen', look), (config) => broadcast('desk:configure', config))
+  const applyDesk = (s: AppSettings): void => desk?.setEnabled(deskConsented(s), s.deskCheckCamera, s.deskCheckPlaces)
+  applyDesk(settings.getAll())
+  engine.on('timingInterrupted', ({ at }) => { desk?.interrupt(at); tracker?.interrupt(at) })
   tracker.setEnabled(trackingConsented(settings.getAll()),settings.getAll().foregroundTrackingTitlesEnabled)
   watcher.on('status', (status) => broadcast('tracking:changed', status))
 
@@ -256,16 +310,18 @@ function start(): void {
   hotkeys.configure(keysOf(settings.getAll()))
 
   /** The single place settings change: persist, apply to the panel, tell every window. */
-  function setSetting<K extends SettingKey>(key: K, value: AppSettings[K]): AppSettings {
+  function setSetting<K extends SettingKey>(key: K, value: AppSettings[K], deferPanel = false): AppSettings {
     if (key === 'foregroundTrackingEnabled' && typeof value !== 'boolean') throw new Error('Choose on or off for automatic tracking.')
     persistTrackingPreference(key,()=>settings.set(key,value),()=>settings.getAll(),(enabled,titles)=>tracker?.setEnabled(enabled,titles))
+    if (key.startsWith('deskCheck')) applyDesk(settings.getAll())
     if(key.startsWith('studyReminder'))reminders?.invalidate()
     const all = settings.getAll()
     if (key === 'hotkeyDistracted' || key === 'hotkeySwitch' || key === 'hotkeyStuck' || key === 'hotkeyResisted' || key === 'hotkeyNote' || key === 'captures') {
       hotkeys.configure(keysOf(all))
       broadcast('hotkeys:changed', hotkeys.status())
     }
-    panel?.sync(all, settings.getAppearance())
+    if (deferPanel) setImmediate(() => panel?.sync(settings.getAll(), settings.getAppearance()))
+    else panel?.sync(all, settings.getAppearance())
     tray?.setPanelOpen(all.panelOpen)
     broadcast('settings:changed', all)
     return all
@@ -303,6 +359,7 @@ function start(): void {
     reminders?.invalidate()
     broadcast('session:changed', state)
     tray?.update(state)
+    desk?.sync(state)
     tracker?.sync(state)
     if (state.running) hotkeys.activate()
     else hotkeys.deactivate()
@@ -313,7 +370,8 @@ function start(): void {
     const all = settings.getAll()
     if (state.stage === 'focus' && lastStage !== 'focus') {
       // A block starts: show the panel and get the main window out of the way (both are settings).
-      if ((all.studyExperience==='quick'||all.panelAutoShow) && !all.panelOpen) setSetting('panelOpen', true)
+      // Create the panel window after the start IPC returns so Focus renders at once.
+      if ((all.studyExperience==='quick'||all.panelAutoShow) && !all.panelOpen) setSetting('panelOpen', true, true)
       if (all.minimizeOnStart && all.starterGuideCompleted && mainWin && !mainWin.isDestroyed() && !mainWin.isMinimized()) mainWin.minimize()
     } else if (lastStage === 'focus' && state.stage !== 'focus'&&all.studyExperience!=='quick') {
       // Focus ended (Finish here or on the panel): the panel goes, the main window comes back for recall.
@@ -330,6 +388,7 @@ function start(): void {
   engine.on('restEnded', () => { void music.end() })
   app.once('before-quit', () => { void music.end() })
   engine.on('partEnded', ({ blockId, endedAt }) => {
+    desk?.partEnded(blockId, endedAt)
     tracker?.partEnded(blockId, endedAt)
     const sessionId=distractions.sessionOfBlock(blockId)
     if(sessionId!==null)distractions.refreshSessionStats(sessionId)
@@ -362,7 +421,9 @@ function start(): void {
     patterns:()=>[] // Retired personal scheduling; no hidden Stats rebuild.
   })
   registerIpc({
-    coachSync:()=>coachLink?.status()??{state:'offline',auto:true,producerOnline:false,message:'Local sync is isolated from demo and QA profiles.'},
+    coachSync:()=>lifeosShare?.status()??coachLink?.status()??{state:'offline',auto:true,producerOnline:false,message:'Local sync is isolated from demo and QA profiles.'},
+    lifeosShare,
+    protection: new Protection(vault, config.demo, () => !isPlainDatabase(file), openBackups),
     music,
     reminders,
     databaseFile:file,
@@ -389,6 +450,8 @@ function start(): void {
     popupReady: (which) => (which === 'reasons' ? reasons?.markReady() : captureBox?.markReady()),
     hotkeyStatus: () => hotkeys.status(),
     trackingStatus: () => watcher.status(),
+    desk,
+    presence,
     togglePanel,
     closePanel,
     preparationPanel: (open) => {panel?.setPreparing(open,open&&mainWin&&!mainWin.isDestroyed()?screen.getDisplayMatching(mainWin.getBounds()).workArea:undefined);panel?.sync(settings.getAll(),settings.getAppearance());if(open&&settings.getAll().minimizeOnStart&&settings.getAll().starterGuideCompleted&&mainWin&&!mainWin.isDestroyed()&&!mainWin.isMinimized())mainWin.minimize()},
@@ -408,12 +471,20 @@ function start(): void {
     setAppearance
   })
 
+  const keepHint = (): void => {
+    const p = paletteFor(settings.getAppearance(), nativeTheme.shouldUseDarkColors)
+    vault?.setHint({ language: settings.getAll().language, dark: nativeTheme.shouldUseDarkColors, colors: { bg: p.bg, surface: p.surface, border: p.border, text: p.text, muted: p.muted, accent: p.focus, onAccent: p.onAccent } })
+  }
+  keepHint()
+  app.once('before-quit', keepHint)
   openMainWindow()
+  closeLock()
   Notification.handleActivation(openFromReminder)
   // Popups (reasons, captureBox) and a closed floating panel create their
   // Chromium windows lazily on first use, avoiding 3 idle renderer processes at startup.
   const all = settings.getAll()
   tray.update(engine.get())
+  desk.sync(engine.get())
   tracker.sync(engine.get())
   tray.setPanelOpen(all.panelOpen)
   panel.sync(all, settings.getAppearance())
@@ -456,7 +527,9 @@ app.on('window-all-closed', () => {
 app.on('will-quit', () => {
   reminders?.dispose()
   coachLink?.stop()
+  lifeosShare?.stop()
   engine?.dispose()
+  desk?.dispose()
   tracker?.dispose()
   reasons?.destroy()
   captureBox?.destroy()

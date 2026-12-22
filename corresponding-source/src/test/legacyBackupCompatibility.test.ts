@@ -20,8 +20,8 @@ it.each(migrations.map(m=>m.version))('accepts genuine historical ledger at sche
  expect(validateBackup(file).schema).toBe(version);expect(createHash('sha256').update(readFileSync(file)).digest('hex')).toBe(hash)
  let db=openDatabase(file);expect(JSON.parse((db.prepare("SELECT value FROM settings WHERE key='fictional-sentinel'").get() as {value:string}).value).rating).toBe(4)
  if(version<15){const backups=readdirSync(backupFolder(file,'automatic'));expect(backups).toHaveLength(1);expect(validateBackup(join(backupFolder(file,'automatic'),backups[0])).schema).toBe(version)}
- const copy=join(folder,'manual.db');snapshot(db,copy);db.close();expect(validateBackup(copy).schema).toBe(15)
- db=openDatabase(file);expect((db.prepare('SELECT MAX(version) v FROM schema_migrations').get() as {v:number}).v).toBe(15);db.close()
+ const copy=join(folder,'manual.db');snapshot(db,copy);db.close();expect(validateBackup(copy).schema).toBe(17)
+ db=openDatabase(file);expect((db.prepare('SELECT MAX(version) v FROM schema_migrations').get() as {v:number}).v).toBe(17);db.close()
 }))
 it('retains legacy study rows and notes through migration, restart, manual backup and staged restore',()=>fixture(folder=>{
  const file=join(folder,'legacy.db');legacy(file,13);let db=openDatabase(file)
@@ -47,11 +47,11 @@ it('upgrades genuine first-generation study history through all data conversions
  db=openDatabase(file);expect(db.prepare('SELECT focus_seconds,recall_text,recall_rating FROM blocks WHERE id=900').get()).toEqual({focus_seconds:600,recall_text:'First retained recall',recall_rating:4})
  const answers=db.prepare('SELECT f.key,v.value FROM block_log_values v JOIN log_fields f ON f.id=v.field_id WHERE v.block_id=900').all() as {key:string;value:string}[]
  expect(answers.some(a=>a.key==='note'&&JSON.parse(a.value)==='First retained log note')).toBe(true);expect(answers.some(a=>a.key==='focus'&&JSON.parse(a.value)===4)).toBe(true)
- expect(db.prepare('SELECT COUNT(*) n FROM sessions WHERE id=900').get()).toEqual({n:1});db.close();expect(validateBackup(file).schema).toBe(15)
+ expect(db.prepare('SELECT COUNT(*) n FROM sessions WHERE id=900').get()).toEqual({n:1});db.close();expect(validateBackup(file).schema).toBe(17)
 }))
 it('takes the verified historical safety snapshot and rolls back a failing future migration',()=>fixture(folder=>{
- const file=join(folder,'legacy.db');legacy(file,15)
- expect(()=>openDatabase(file,{migrationList:[...migrations,{version:16,name:'fictional rollback',up:db=>{db.exec("DELETE FROM settings WHERE key='fictional-sentinel'");throw Error('fictional migration failure')}}]})).toThrow('fictional migration failure')
- const db=new Database(file,{readonly:true});expect(db.prepare("SELECT value FROM settings WHERE key='fictional-sentinel'").get()).toEqual({value:'{"notes":"Preserved fictional words","rating":4}'});expect(db.prepare('SELECT MAX(version) v FROM schema_migrations').get()).toEqual({v:15});db.close()
- const names=readdirSync(backupFolder(file,'automatic'));expect(names).toHaveLength(1);expect(validateBackup(join(backupFolder(file,'automatic'),names[0])).schema).toBe(15)
+ const file=join(folder,'legacy.db');legacy(file,17)
+ expect(()=>openDatabase(file,{migrationList:[...migrations,{version:18,name:'fictional rollback',up:db=>{db.exec("DELETE FROM settings WHERE key='fictional-sentinel'");throw Error('fictional migration failure')}}]})).toThrow('fictional migration failure')
+ const db=new Database(file,{readonly:true});expect(db.prepare("SELECT value FROM settings WHERE key='fictional-sentinel'").get()).toEqual({value:'{"notes":"Preserved fictional words","rating":4}'});expect(db.prepare('SELECT MAX(version) v FROM schema_migrations').get()).toEqual({v:17});db.close()
+ const names=readdirSync(backupFolder(file,'automatic'));expect(names).toHaveLength(1);expect(validateBackup(join(backupFolder(file,'automatic'),names[0])).schema).toBe(17)
 }))

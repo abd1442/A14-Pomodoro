@@ -296,5 +296,31 @@ export const migrations: Migration[] = [
     ALTER TABLE study_notes ADD COLUMN due_at TEXT;
     ALTER TABLE study_notes ADD COLUMN created_at TEXT;
     UPDATE study_notes SET created_at = updated_at;`
+  },
+  {
+    version: 16,
+    name: 'desk check log',
+    sql: `CREATE TABLE presence_log (
+      id INTEGER PRIMARY KEY,
+      block_id INTEGER NOT NULL REFERENCES blocks(id) ON DELETE CASCADE,
+      state TEXT NOT NULL CHECK (state IN ('desk','paper','phone','up','away')),
+      started_at TEXT NOT NULL,
+      ended_at TEXT NOT NULL
+    ); CREATE INDEX presence_log_block ON presence_log(block_id);`
+  },
+  {
+    version: 17,
+    name: 'desk check directions',
+    sql: `CREATE TABLE presence_log_new (
+      id INTEGER PRIMARY KEY,
+      block_id INTEGER NOT NULL REFERENCES blocks(id) ON DELETE CASCADE,
+      state TEXT NOT NULL CHECK (state IN ('desk','paper','phone','aside','ceiling','up','away')),
+      started_at TEXT NOT NULL,
+      ended_at TEXT NOT NULL
+    );
+    INSERT INTO presence_log_new SELECT id, block_id, state, started_at, ended_at FROM presence_log;
+    DROP TABLE presence_log;
+    ALTER TABLE presence_log_new RENAME TO presence_log;
+    CREATE INDEX presence_log_block ON presence_log(block_id);`
   }
 ]

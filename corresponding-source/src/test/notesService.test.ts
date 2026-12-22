@@ -80,8 +80,8 @@ describe('notes backend and migration',()=>{
     expect(()=>service.quick(100,100,{kind:'note',text:'  ',answer:''})).toThrow('Write something')
     service.delete(saved.id);expect(service.get(saved.id)).toBeNull()
   })
-  it('migrates through version 15 and writes/updates a real Markdown file without losing other content',async()=>{
-    expect((db.prepare('SELECT MAX(version) as version FROM schema_migrations').get() as {version:number}).version).toBe(15)
+  it('migrates through version 16 and writes/updates a real Markdown file without losing other content',async()=>{
+    expect((db.prepare('SELECT MAX(version) as version FROM schema_migrations').get() as {version:number}).version).toBe(17)
     const service=new NotesService(db,settings),path=join(folder,'Math.md');writeFileSync(path,'# Math\n\n## Study\nOther notes stay.\n')
     const input=note({destination:{...EMPTY_DESTINATION,kind:'obsidian',vaultPath:folder,vaultName:'QA',file:'Math.md',heading:'Study'}})
     expect((await service.save(input,true)).status).toBe('synced')
