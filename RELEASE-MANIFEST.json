@@ -1,33 +1,44 @@
-﻿{
-    "schemaVersion":  1,
-    "title":  "A14 Pomodoro v0.4.0",
-    "version":  "0.4.0",
-    "tag":  "0.4.0",
-    "website":  "https://abd1442.github.io/A14-Pomodoro/",
-    "license":  "GPL-3.0-only",
-    "sourceCommit":  "ff96aff7901ebeacd65b0003a9650fcb11dd38d3",
-    "sourceFolder":  "corresponding-source",
-    "sourceManifestSHA256":  "8bc6f674c7676cce1e9d6d12fa387769d8986e1d441a43749187f7c5d8ac7d8e",
-    "artifacts":  [
-                      {
-                          "platform":  "windows-x64",
-                          "file":  "A14.Pomodoro.Setup.0.4.0.exe",
-                          "version":  "0.4.0",
-                          "sourceCommit":  "ff96aff7901ebeacd65b0003a9650fcb11dd38d3",
-                          "sourceFolder":  "corresponding-source",
-                          "bytes":  115288626,
-                          "sha256":  "93e9c6b823f9a1a7e166791a8f8c04098715373581ad1e97758abb1774e2146d"
-                      }
-                  ],
-    "verification":  {
-                         "testFiles":  92,
-                         "testsPassed":  1234,
-                         "typecheck":  true,
-                         "architectureCheck":  true,
-                         "localizationCheck":  true,
-                         "productionBuild":  true,
-                         "physicalLifecycleCertified":  false,
-                         "nativeAssistiveTechnologyCertified":  false
-                     },
-    "otherPlatforms":  "Windows x64 only."
+{
+  "schemaVersion": 1,
+  "title": "A14 Pomodoro v0.5.0",
+  "version": "0.5.0",
+  "tag": "v0.5.0",
+  "website": "https://abd1442.github.io/A14-Pomodoro/",
+  "license": "GPL-3.0-only",
+  "sourceCommit": "f993cbf04d668a0fafafacc14871441f570f9874",
+  "sourceFolder": "corresponding-source",
+  "sourceManifestSHA256": "1bac0eb2f46dbbd2413e9990649c69b252475727d8fb2460bfd4d99adac0dcb3",
+  "artifacts": [
+    {
+      "platform": "windows-x64",
+      "file": "A14-Pomodoro-0.5.0-setup.exe",
+      "version": "0.5.0",
+      "sourceCommit": "f993cbf04d668a0fafafacc14871441f570f9874",
+      "sourceFolder": "corresponding-source",
+      "bytes": 115393396,
+      "sha256": "42ef21fb945c610197b5ed32d01c0acd69fb75b4860a9e7f224193e9d4e42ba1"
+    }
+  ],
+  "verification": {
+    "testFiles": 94,
+    "testsPassed": 1248,
+    "testsSkipped": 3,
+    "typecheck": true,
+    "architectureCheck": true,
+    "localizationCheck": true,
+    "productionBuild": true,
+    "physicalLifecycleCertified": false,
+    "nativeAssistiveTechnologyCertified": false
+  },
+  "otherPlatforms": "Windows x64 only.",
+  "sourceDelivery": {
+    "file": "A14-Pomodoro-0.5.0-Source.zip",
+    "bytes": 137108907,
+    "sha256": "1267e0b086f65477306c42ab5524a4488db036ab4118d858d4b592ac308ad110"
+  },
+  "notices": {
+    "file": "A14-Pomodoro-0.5.0-Notices.zip",
+    "bytes": 2170282,
+    "sha256": "3921d7288f5cc2ad999415d51854db8e89f3ba139f753b8f566ac737aa165b31"
+  }
 }
