@@ -145,7 +145,7 @@ describe('resilient settings reads', () => {
 
 describe('recall-note draft safety', () => {
   const draft:NoteInput = {id:'recall-10',itemId:1,blockId:10,title:'Fictional recall',text:'New recall',strokes:[],image:null,destination:{...EMPTY_DESTINATION}}
-  const note:StudyNote = {...draft,text:'Stored recall',updatedAt:'2026-10-16',link:null,status:'local',error:null}
+  const note:StudyNote = {...draft,text:'Stored recall',updatedAt:'2026-10-16',link:null,status:'local',error:null,kind:'note',answer:'',pinned:false,createdAt:'2026-10-16'}
   it('selects canonical recall by identity and ownership, never by list order', () => {
     const unrelated={...note,id:'independent-note',text:'Must remain separate'}
     expect(findRecallNote([unrelated],1,10)).toBeUndefined()

@@ -1,0 +1,19 @@
+{count} to recall|{count} للاسترجاع|{count} por recordar|{count} à se rappeler|{count} 项待回忆|{count} para recordar|{count} abzurufen
+{done} of {total}|{done} من {total}|{done} de {total}|{done} sur {total}|{done}/{total}|{done} de {total}|{done} von {total}
+A usual week is {time}|الأسبوع المعتاد {time}|Una semana habitual: {time}|Une semaine habituelle : {time}|平常每周 {time}|Uma semana comum: {time}|Übliche Woche: {time}
+Add a link or file|إضافة رابط أو ملف|Añadir un enlace o archivo|Ajouter un lien ou un fichier|添加链接或文件|Adicionar um link ou arquivo|Link oder Datei hinzufügen
+Add a subject to see your notes, sessions and progress here.|أضف مادة لترى ملاحظاتك وجلساتك وتقدّمك هنا.|Añade una materia para ver aquí tus notas, sesiones y progreso.|Ajoutez une matière pour voir ici vos notes, vos séances et vos progrès.|添加一个科目，即可在此查看笔记、学习时段和进度。|Adicione uma matéria para ver aqui suas notas, sessões e progresso.|Füge ein Fach hinzu, um hier deine Notizen, Sitzungen und Fortschritte zu sehen.
+Check what I wrote|عرض ما كتبته|Ver lo que escribí|Voir ce que j’ai écrit|查看我写的内容|Ver o que escrevi|Ansehen, was ich schrieb
+Cover it|إخفاؤه|Taparlo|Masquer|遮住|Cobrir|Verdecken
+Find a subject…|ابحث عن مادة…|Buscar una materia…|Trouver une matière…|查找科目…|Encontrar uma matéria…|Fach suchen…
+Links and files|الروابط والملفات|Enlaces y archivos|Liens et fichiers|链接和文件|Links e arquivos|Links und Dateien
+No subject matches.|لا توجد مادة مطابقة.|Ninguna materia coincide.|Aucune matière ne correspond.|没有匹配的科目。|Nenhuma matéria corresponde.|Kein passendes Fach.
+Not recalled|دون استرجاع|Sin recordar|Sans rappel|未回忆|Sem recordar|Nicht abgerufen
+Not yet|ليس بعد|Todavía no|Pas encore|尚未开始|Ainda não|Noch nicht
+Nothing studied in the last six weeks.|لم تُدرس هذه المادة في الأسابيع الستة الماضية.|Nada estudiado en las últimas seis semanas.|Rien d’étudié ces six dernières semaines.|过去六周没有学习记录。|Nada estudado nas últimas seis semanas.|In den letzten sechs Wochen nichts gelernt.
+Open in Notes|فتح في الملاحظات|Abrir en Notas|Ouvrir dans Notes|在笔记中打开|Abrir em Notas|In Notizen öffnen
+Options for {name}|خيارات {name}|Opciones de {name}|Options pour {name}|{name} 的选项|Opções de {name}|Optionen für {name}
+Recalled from memory|مسترجَع من الذاكرة|Recordado de memoria|Rappelé de mémoire|凭记忆回忆|Recordado de memória|Aus dem Gedächtnis abgerufen
+Set a total to track progress|حدّد مجموعًا لمتابعة التقدّم|Fija un total para seguir el progreso|Fixez un total pour suivre vos progrès|设置总量以跟踪进度|Defina um total para acompanhar o progresso|Gesamtmenge festlegen, um den Fortschritt zu sehen
+Study days in the last six weeks|أيام الدراسة في الأسابيع الستة الماضية|Días de estudio en las últimas seis semanas|Jours d’étude des six dernières semaines|过去六周的学习日|Dias de estudo nas últimas seis semanas|Lerntage der letzten sechs Wochen
+What do you still remember?|ماذا ما زلت تتذكّر؟|¿Qué recuerdas todavía?|De quoi vous souvenez-vous encore ?|你还记得什么？|Do que você ainda se lembra?|Woran erinnerst du dich noch?

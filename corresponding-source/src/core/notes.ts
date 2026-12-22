@@ -3,8 +3,13 @@ export interface StrokePoint { x: number; y: number; pressure: number }
 export interface Stroke { tool: 'pen' | 'highlighter' | 'eraser'; color: string; width: number; points: StrokePoint[] }
 export interface NoteDestination { kind: 'none' | 'obsidian' | 'notion'; vaultPath: string; vaultName: string; file: string; heading: string; page: string; parentBlock: string; placement: 'inside' | 'after' }
 export const EMPTY_DESTINATION: NoteDestination = { kind: 'none', vaultPath: '', vaultName: '', file: '', heading: '', page: '', parentBlock: '', placement: 'inside' }
-export interface StudyNote { id: string; itemId: number; blockId: number | null; title: string; text: string; strokes: Stroke[]; image: string | null; destination: NoteDestination; updatedAt: string; link: string | null; status: 'local' | 'synced' | 'failed'; error: string | null }
-export type NoteInput = Pick<StudyNote, 'id' | 'itemId' | 'blockId' | 'title' | 'text' | 'strokes' | 'image' | 'destination'>
+/** What a note is for: a plain note, a question to answer later, or a key point to rebuild. */
+export type NoteKind = 'note' | 'question' | 'key'
+export interface StudyNote { id: string; itemId: number; blockId: number | null; title: string; text: string; strokes: Stroke[]; image: string | null; destination: NoteDestination; updatedAt: string; link: string | null; status: 'local' | 'synced' | 'failed'; error: string | null; kind: NoteKind; answer: string; pinned: boolean; createdAt: string }
+export type NoteInput = Pick<StudyNote, 'id' | 'itemId' | 'blockId' | 'title' | 'text' | 'strokes' | 'image' | 'destination'> & Partial<Pick<StudyNote, 'kind' | 'answer'>>
+/** A note typed while the timer runs; it is filed under the running subject and session. */
+export interface QuickNoteInput { kind: NoteKind; text: string; answer: string }
+export const isRecallNote = (id: string): boolean => id.startsWith('recall-')
 
 /** A session can contain several independent notes. Only its canonical recall
  * note may seed recall text/drawings or be updated by the recall whiteboard. */

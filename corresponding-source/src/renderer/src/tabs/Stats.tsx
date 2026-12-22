@@ -5,7 +5,7 @@ import { displayField , formatDate } from '../i18n'
 import { t as uiText } from '../i18n'
 import { validateView } from '@core/studyTools'
 import { showMessage } from '../components/appDialogs'
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { PersonalInsight } from '@core/personalInsights'
 import type { PersonalAnalysisJob } from '@core/statsAnalysis'
 import { AnalysisAnnouncement, AnalysisStatus } from './stats/AnalysisStatus'
@@ -19,10 +19,11 @@ import { reasonLabel as baseReasonLabel } from '@core/distractions'
 import { DEFAULT_ANALYSIS, type AnalysisOptions } from '@core/insights'
 import { categoryTree } from '@core/library'
 import { fieldByKey } from '@core/logfields'
-import { buildStatSessions, filterSessions, NO_FILTER, type StatsFilter, type StatsRaw } from '@core/statsData'
+import { buildStatSessions, filterSessions, NO_FILTER, type StatsFilter } from '@core/statsData'
 import { addDays } from '@core/studyDay'
 import { rangeFor } from '@core/history'
 import { useBlocks } from '../store/blocks'
+import { useStatsRaw } from '../store/kept'
 import { useLibrary } from '../store/library'
 import { useLogSchema } from '../store/logSchema'
 import { useSettings } from '../store/session'
@@ -83,7 +84,7 @@ const selectClass = 'min-h-11 rounded-lg border border-line bg-surface-2/60 px-3
  * activity), the "within the same subject" switch and the untouched-default rule.
  */
 export function StatsTab(): React.JSX.Element {
-  const [raw, setRaw] = useState<StatsRaw | null>(null)
+  const { data: raw, error, refresh: load } = useStatsRaw()
   const settings = useSettings((s) => s.settings)
   const schema = useLogSchema((s) => s.schema)
   const items = useLibrary((s) => s.items)
@@ -101,15 +102,6 @@ export function StatsTab(): React.JSX.Element {
   const openTool=(tab:StudyToolTab):void=>{setToolTab(tab);setToolsOpen(true)}
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [custom, setCustom] = useState({ from: addDays(today, -29), to: today })
-  const [error, setError] = useState<string | null>(null)
-
-  const request=useRef(0)
-  const load = useCallback(async () => {const id=++request.current; try { const result=await window.api.invoke('stats:raw');if(id===request.current){setRaw(result);setError(null)} } catch (err) { if(id===request.current)setError(err instanceof Error ? err.message : String(err)) } }, [])
-  useEffect(() => {
-    void load()
-    const off = [window.api.on('study:changed',()=>void load()),window.api.on('log:schemaChanged',()=>void load()),window.api.on('distractions:changed', () => void load()), window.api.on('session:changed', (s) => s.stage === 'idle' && void load())]
-    return () => off.forEach((f) => f())
-  }, [load])
 
   const built = useMemo(
     () => (raw ? buildStatSessions(raw, { dayStart: settings.dayStart, stages: settings.learningStages, quality: settings.quality }) : null),

@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { LEARN_LESSONS, learnLesson, learnRefreshDelay, type LessonId } from '@core/learn'
-import { parseDayStart, studyDayKey } from '@core/studyDay'
-import { useSettings } from '../store/session'
+import { LEARN_LESSONS, learnLesson, type LessonId } from '@core/learn'
 import { ADVICE_CATALOG, ADVICE_SOURCES, adviceConcept } from '@core/adviceCatalog'
 import { adviceText } from '@core/adviceText'
 import { adviceBrief } from '@core/adviceBrief'
 import { t, useLanguage } from '../i18n'
 import { useLearn } from '../store/learn'
 import { Button, inputClass } from '../components/ui'
-import { PrincipleVisual, ideaTitle } from '../components/learn/PrincipleVisual'
+import { PrincipleVisual } from '../components/learn/PrincipleVisual'
 import { FieldVisual } from '../components/learn/FieldVisual'
 import { StrategyVisual } from '../components/learn/StrategyVisual'
 import type { StrategyVisualId } from '@core/strategyVisuals'
 import { expansionText, isExpansion, EXPANSION_SOURCES } from '@core/learnExpansion'
+import { ForYou } from '../components/learn/ForYou'
+import { Lab } from '../components/learn/Lab'
+import { lessonAction, lessonDetail, lessonTitle } from '../components/learn/lessonCopy'
 import './learn.css'
 
 const topics={retrieval:'Retrieval',spacing:'Spacing',understanding:'Understanding',examples:'Examples and mixed practice',feedback:'Feedback',metacognition:'Checking your understanding',planning:'Planning',attention:'Attention',rest:'Rest'}
@@ -21,49 +22,37 @@ const visualTopics:Partial<Record<LessonId,keyof typeof topics>>={chunking:'unde
 const collections={understand:'Understand and connect',remember:'Remember over time',practice:'Practise with purpose',adapt:'Start, pause and adapt',notice:'Notice what you know'}
 function Visual({id,compact=false}:{id:LessonId;compact?:boolean}):React.JSX.Element {return isExpansion(id)?<FieldVisual id={id} compact={compact}/>:<PrincipleVisual id={id} compact={compact}/>}
 
+const VIEWS=[['you','For you'],['lab','Experiments'],['guide','All ideas'],['saved','Saved']] as const
+/** Learn: what your own sessions show first; experiments and the full library beside it. */
 export default function LearnTab():React.JSX.Element {
  const s=useLearn(),root=useRef<HTMLDivElement>(null),[resetting,setResetting]=useState(false)
- const dayStart=useSettings(s=>s.settings.dayStart)
  useLanguage()
- useEffect(()=>{void useLearn.getState().load().then(()=>{if(useLearn.getState().data)void useLearn.getState().act({type:'today'})})},[])
- useEffect(()=>{
-  let timer:ReturnType<typeof setTimeout>
-  const refresh=():void=>{const store=useLearn.getState();if(document.visibilityState==='visible'&&store.data&&store.view==='today'&&store.data.today.day!==studyDayKey(new Date(),parseDayStart(dayStart)))void store.act({type:'today'})}
-  const tick=():void=>{refresh();timer=setTimeout(tick,learnRefreshDelay(new Date(),dayStart))}
-  tick();document.addEventListener('visibilitychange',refresh);window.addEventListener('focus',refresh)
-  return()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',refresh);window.removeEventListener('focus',refresh)}
- },[dayStart])
- const route=s.lesson??(s.view==='today'?`today:${s.data?.today.id}`:s.view),previous=useRef(route)
- useEffect(()=>{if(route!==previous.current){const prior=previous.current;previous.current=route;root.current?.scrollTo({top:s.lesson||s.view==='today'?0:s.scroll});(root.current?.querySelector<HTMLElement>(s.lesson||s.view==='today'?'.learn-idea-heading h2':`[data-idea-card="${prior}"]`)??root.current?.querySelector<HTMLElement>('h1'))?.focus({preventScroll:true})}},[route,s.lesson,s.view])
- return <div className="learn-page" ref={root} data-learn-page><div className="learn-shell">
-  <header className={`learn-header ${s.lesson?'learn-detail-header':''}`}><div><h1 tabIndex={-1}>{t(s.lesson?'Learn':'Small ideas for better studying')}</h1></div><div className="flex gap-2">{s.lesson&&<><Button onClick={s.close}>{t('Back to Learn')}</Button><Button onClick={()=>s.navigate('saved')}>{t('Saved')}</Button></>}</div></header>
-  {!s.lesson&&<nav className="learn-nav" aria-label={t('Learn views')}><Button aria-pressed={s.view==='today'} onClick={()=>s.navigate('today')}>{t('Today')}</Button><Button aria-pressed={s.view!=='today'&&s.view!=='saved'} onClick={()=>s.navigate('guide')}>{t('Explore')}</Button><Button aria-pressed={s.view==='saved'} onClick={()=>s.navigate('saved')}>{t('Saved')}</Button></nav>}
-  {s.error&&<div role="alert" className="text-status-error"><p>{t(s.error)}</p><Button onClick={()=>void s.load()}>{t('Retry')}</Button></div>}
-  {!s.data?<p role="status">{t('Loading…')}</p>:s.lesson?<Explainer id={s.lesson}/>:s.view==='today'?<Today/>:<Explore/>}
-  <footer className="learn-footer"><span>{t('Offline. At your own pace.')}</span><details><summary>{t('Learn progress and privacy')}</summary><p>{t('Bookmarks and previously saved Learn activity stay on this device. There are no required activities or completion targets.')}</p>{resetting?<><Button disabled={s.busy} onClick={()=>void s.act({type:'reset'}).then(ok=>{if(ok){setResetting(false);void s.act({type:'today'})}})}>{t('Confirm Learn reset')}</Button><Button onClick={()=>setResetting(false)}>{t('Cancel')}</Button></>:<Button onClick={()=>setResetting(true)}>{t('Reset Learn progress')}</Button>}</details></footer>
- </div></div>
+ useEffect(()=>{void useLearn.getState().load()},[])
+ const route=s.lesson??s.view,previous=useRef<string>(route)
+ useEffect(()=>{if(route!==previous.current){const prior=previous.current;previous.current=route;root.current?.scrollTo({top:s.lesson?0:s.scroll});(root.current?.querySelector<HTMLElement>(s.lesson?'.learn-idea-heading h2':`[data-idea-card="${prior}"]`)??root.current?.querySelector<HTMLElement>('h1'))?.focus({preventScroll:true})}},[route,s.lesson,s.scroll])
+ const wide=!s.lesson&&(s.view==='you'||s.view==='lab')
+ return <div className="learn-page" ref={root} data-learn-page data-wide={wide||undefined}>
+  <header className="learn-top"><h1 tabIndex={-1}>{t('Learn')}</h1><nav aria-label={t('Learn views')}>{VIEWS.map(([id,label])=><button key={id} type="button" aria-current={(s.view===id||(id==='guide'&&s.view==='strategies'))&&!s.lesson?'page':undefined} onClick={()=>s.navigate(id)}>{t(label)}</button>)}</nav><span className="flex-1"/>{s.lesson&&<Button onClick={s.close}>{t('Back')}</Button>}</header>
+  {s.error&&<div role="alert" className="learn-alert text-status-error"><p>{t(s.error)}</p><Button onClick={()=>void s.load()}>{t('Retry')}</Button></div>}
+  {!s.data?<p role="status" className="learn-shell">{t('Loading…')}</p>:wide?(s.view==='lab'?<Lab/>:<ForYou/>):<div className="learn-shell">{s.lesson?<Explainer id={s.lesson}/>:<Explore/>}
+  <footer className="learn-footer"><details><summary>{t('Learn progress and privacy')}</summary><p>{t('Bookmarks and previously saved Learn activity stay on this device. There are no required activities or completion targets.')}</p>{resetting?<><Button disabled={s.busy} onClick={()=>void s.act({type:'reset'}).then(ok=>{if(ok)setResetting(false)})}>{t('Confirm Learn reset')}</Button><Button onClick={()=>setResetting(false)}>{t('Cancel')}</Button></>:<Button onClick={()=>setResetting(true)}>{t('Reset Learn progress')}</Button>}</details></footer></div>}
+ </div>
 }
 function Save({id}:{id:string}):React.JSX.Element {
  const s=useLearn(),saved=s.data?.saved.includes(id)
  return <Button aria-pressed={!!saved} disabled={s.busy} onClick={()=>void s.act({type:'save',id})}>{t(saved?'Unsave':'Save')}</Button>
 }
-function Today():React.JSX.Element {
- const s=useLearn(),id=learnLesson(s.data!.today.id??'')?.id
- const visit=useRef(''),key=`${s.data!.today.day}:${id}`
- useEffect(()=>{if(id&&!s.data!.today.hidden&&visit.current!==key){visit.current=key;void s.act({type:'view',id}).then(ok=>{if(!ok)visit.current=''})}},[id,key,s.data!.today.hidden])
- return <>{id&&!s.data!.today.hidden?<><div className="learn-today-tools"><p className="learn-eyebrow" role="status">{t('One idea for today')} · {t(s.data!.today.revisiting?'Previously shown':'New idea')}</p><div className="learn-toolbar"><Button disabled={s.busy} onClick={()=>void s.act({type:'another'})}>{t('Another idea')}</Button><Button variant="ghost" disabled={s.busy} onClick={()=>void s.act({type:'hide'})}>{t('Hide today’s idea')}</Button></div></div><Explainer id={id} today/></>:<section className="learn-quiet"><span aria-hidden="true">◌</span><h2>{t('A quiet Today')}</h2><p>{t('Nothing to catch up on. Browse an idea whenever it is useful.')}</p><Button onClick={()=>s.navigate('guide')}>{t('Explore')}</Button><Button disabled={s.busy} onClick={()=>void s.act({type:'another'})}>{t('Another idea')}</Button></section>}</>
-}
-function Explainer({id}:{id:LessonId;today?:boolean}):React.JSX.Element {
- const language=useLanguage(),lesson=learnLesson(id)!,copy=isExpansion(id)?expansionText(id,language):adviceText(lesson.concept,language)
- return <article className="learn-explainer" data-learn-idea={id}><div className="learn-idea-heading"><h2 tabIndex={-1}>{isExpansion(id)?expansionText(id,language).title:t(ideaTitle[id])}</h2><Save id={'lesson:'+id}/></div><Visual id={id}/><div className="learn-takeaway"><span className="learn-eyebrow">{t('For your next study session')}</span><p>{copy.action}</p></div>
-  <details className="learn-deeper"><summary>{t('A little deeper')}</summary><p>{copy.detail}</p><div className="learn-related">{lesson.related.map(concept=><div key={concept}><p>{adviceText(concept,language).action}</p><Save id={'concept:'+concept}/></div>)}</div></details>
+function Explainer({id}:{id:LessonId}):React.JSX.Element {
+ const language=useLanguage(),lesson=learnLesson(id)!
+ return <article className="learn-explainer" data-learn-idea={id}><div className="learn-idea-heading"><h2 tabIndex={-1}>{lessonTitle(id,language)}</h2><Save id={'lesson:'+id}/></div><Visual id={id}/><div className="learn-takeaway"><span className="learn-eyebrow">{t('For your next study session')}</span><p>{lessonAction(id,language)}</p></div>
+  <details className="learn-deeper"><summary>{t('A little deeper')}</summary><p>{lessonDetail(id,language)}</p><div className="learn-related">{lesson.related.map(concept=><div key={concept}><p>{adviceText(concept,language).action}</p><Save id={'concept:'+concept}/></div>)}</div></details>
   <details className="learn-deeper"><summary>{t('Research and limitations')}</summary><Sources ids={[lesson.concept,...lesson.related]} lessonId={id}/></details>
  </article>
 }
 function Explore():React.JSX.Element {
  const s=useLearn(),language=useLanguage(),saved=s.view==='saved',q=s.query.trim().toLocaleLowerCase(language)
  const matches=(value:string)=>!q||value.toLocaleLowerCase(language).includes(q)
- const title=(id:LessonId)=>isExpansion(id)?expansionText(id,language).title:t(ideaTitle[id])
+ const title=(id:LessonId)=>lessonTitle(id,language)
  const matchedLessons=LEARN_LESSONS.filter(l=>matches(title(l.id)+' '+(isExpansion(l.id)?Object.values(expansionText(l.id,language)).join(' '):adviceText(l.concept,language).detail+' '+adviceText(l.concept,language).action))&&(!saved||s.data!.saved.includes('lesson:'+l.id))&&(!s.topic||(visualTopics[l.id]??adviceConcept(l.concept)?.topic)===s.topic))
  const matchedConcepts=ADVICE_CATALOG.filter(c=>{const copy=adviceText(c.id,language);return matches(copy.action+' '+copy.detail+' '+t(topics[c.topic]))&&(!saved||s.data!.saved.includes('concept:'+c.id))&&(!s.topic||s.topic===c.topic)})
  const lessons=matchedLessons.filter(l=>!s.collection||l.group===s.collection),concepts=!s.collection||s.collection==='strategies'?matchedConcepts:[]

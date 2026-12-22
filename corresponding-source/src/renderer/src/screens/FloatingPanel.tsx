@@ -187,6 +187,16 @@ export function FloatingPanel(): React.JSX.Element {
           </svg>
         </button>
       )}
+      {state.running && !state.recovery && (
+        <button type="button" className="fp-icon" style={noDrag}
+          title={hint('Write a note for this session', settings.hotkeyNote)}
+          aria-label={uiText('Write a note for this session')}
+          onClick={call(()=>window.api.invoke('capture:open','note'))}>
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M8 13.5h5.5M10.6 2.9l2.5 2.5L6 12.5l-3.2.7.7-3.2z"/>
+          </svg>
+        </button>
+      )}
       {expanded && <button type="button" className="fp-icon" style={noDrag} onClick={openMain}
         title={uiText('Open A14 Pomodoro')} aria-label={uiText('Open A14 Pomodoro')}>
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

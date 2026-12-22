@@ -1,10 +1,10 @@
 {
   "productName": "A14 Pomodoro",
-  "version": "0.4.0",
-  "captured": "2026-12-20",
+  "version": "0.5.0",
+  "captured": "2026-12-22",
   "fictionalOnly": true,
-  "mainTheme": "t3-dark (Neutral Pro Dark \u2014 Black + Rose Crimson)",
-  "lightTheme": "t3-light (Neutral Pro Light \u2014 refined deep rose #BE123C + charcoal nav)",
+  "mainTheme": "t3-dark (Neutral Pro Dark — Black + Rose Crimson)",
+  "lightTheme": "t3-light (Neutral Pro Light — refined deep rose #BE123C + charcoal nav)",
   "method": "Off-screen Electron windows at (-6000,-6000) with CDP Emulation.setDeviceMetricsOverride (deviceScaleFactor=2) in an ordinary isolated fictional profile; composed with assets/readme/build_images.py.",
   "images": [
     {
@@ -14,46 +14,46 @@
       "sha256": "4beba2902b3eb1d75252010aaa146886584d25f1a612ac94c7146260f70f3f5b"
     },
     {
-      "file": "history-review.png",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "4b897b5bb791bc29fb76fd527e6354dffccfe3267fb43ecb95d76a5420b87022"
-    },
-    {
       "file": "history.png",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "5469f9a7b8790445ffa93428f59a0f4b9da440da943860ee8826000945c44920"
+      "width": 3414,
+      "height": 2062,
+      "sha256": "de0d857e68ee47c55ac54a610a3f52a81265627e23a78894b677c14b05cb8c53"
     },
     {
       "file": "home-dark.png",
       "width": 2880,
       "height": 2000,
-      "sha256": "8e51ca84bba39bc2c78dd89fb5cf6b47b2f0d9754fd921604eadf95b05f492ce"
+      "sha256": "a986be3cc72f38c64159476a608f139d1311c6c75b4ba67422d0b190d4f24f38"
     },
     {
       "file": "home-light.png",
       "width": 2880,
       "height": 2000,
-      "sha256": "fa02d156825ff3708a8d3c94215f75f833ac7c18b5fcfe0d370dc39f223618ee"
+      "sha256": "a13ea2f12b8e3cbc9f3abe692444a1fc87a51af137aabd2aa0433cdb9158bd0b"
     },
     {
       "file": "home.png",
       "width": 2880,
       "height": 2000,
-      "sha256": "8e51ca84bba39bc2c78dd89fb5cf6b47b2f0d9754fd921604eadf95b05f492ce"
+      "sha256": "a986be3cc72f38c64159476a608f139d1311c6c75b4ba67422d0b190d4f24f38"
     },
     {
       "file": "learn.png",
-      "width": 2880,
-      "height": 2000,
-      "sha256": "d42494da917baacdecbd98bc4e15376b77c6baaa6d0c9c8f95ec1709a101c6ad"
+      "width": 3414,
+      "height": 2062,
+      "sha256": "297ab71a3c9cad5154479c131dd90cd79e54fb659d9347f6bfb7124b0856cbe5"
     },
     {
       "file": "log-narrow.png",
       "width": 1920,
       "height": 3000,
       "sha256": "9fd2bb3c1b1f7785ef0dbde87b7ed207f063d1e2c8f1e8c144b31b007f98ea36"
+    },
+    {
+      "file": "notes.png",
+      "width": 3414,
+      "height": 2062,
+      "sha256": "001e4ea729c794c401d5f99d4228d974630d79000329433ab643c97353d521a2"
     },
     {
       "file": "panel-circular-dark.png",
@@ -116,6 +116,12 @@
       "sha256": "7618e53e5d9e1518417e6297db394ceb2b9afccfb9174c777cd9dbe4ad895486"
     },
     {
+      "file": "subjects.png",
+      "width": 3414,
+      "height": 2062,
+      "sha256": "5734f6d3b4dba2bfd048c808dc5eafa1e621ce0f788c0ea4b11f8fcce7df240b"
+    },
+    {
       "file": "theme-gallery-darkslot.png",
       "width": 2224,
       "height": 2042,
@@ -127,5 +133,7 @@
       "height": 2042,
       "sha256": "37062e170d22c10caceb3d95ac07f0f5e833b9e6391f33ae172298b94d325ea4"
     }
-  ]
+  ],
+  "status": "unreleased-development",
+  "note": "Home, Notes, History, Subjects and Learn were captured from 0.5.0. The other captures are from 0.4.0, whose screens are unchanged apart from the sidebar."
 }

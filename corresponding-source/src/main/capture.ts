@@ -5,12 +5,13 @@ import { is } from '@electron-toolkit/utils'
 import { PANEL_SIZES, type PanelSize } from '@core/appearance'
 import { lockPageZoom } from './windows'
 import { appIconPath } from './brand'
+import type { CaptureMode } from '@core/api'
 import type { AppIconTheme } from '@core/brand'
 
-// Design size; the window is this times the panel size factor, like the panel.
-const SIZE = { width: 420, height: 132 }
+// Design sizes; the window is this times the panel size factor, like the panel.
+const SIZES: Record<CaptureMode, { width: number; height: number }> = { stuck: { width: 420, height: 132 }, note: { width: 420, height: 292 } }
 
-/** Optional stuck-marker note. Takes keyboard focus temporarily. */
+/** A note for the running session, or an optional stuck-marker note. Takes keyboard focus temporarily. */
 export class CaptureBox {
   private win: BrowserWindow | null = null
   private listening = false
@@ -29,10 +30,10 @@ export class CaptureBox {
     return this.listening ? Promise.resolve() : new Promise((resolve) => this.waiters.push(resolve))
   }
 
-  async show(mode: 'stuck', opts: { panelBounds: Electron.Rectangle | null; panelSize: PanelSize }): Promise<void> {
+  async show(mode: CaptureMode, opts: { panelBounds: Electron.Rectangle | null; panelSize: PanelSize }): Promise<void> {
     const k = PANEL_SIZES[opts.panelSize]
-    const width = Math.round(SIZE.width * k)
-    const height = Math.round(SIZE.height * k)
+    const width = Math.round(SIZES[mode].width * k)
+    const height = Math.round(SIZES[mode].height * k)
     const win = this.ensure(width, height)
     const display = opts.panelBounds ? screen.getDisplayMatching(opts.panelBounds) : screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
     const work = display.workArea

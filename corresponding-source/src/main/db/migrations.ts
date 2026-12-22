@@ -285,5 +285,16 @@ export const migrations: Migration[] = [
       FROM blocks b WHERE b.session_id IS NULL AND (
         EXISTS (SELECT 1 FROM window_activity w WHERE w.block_id=b.id AND w.window_title IS NULL) OR
         EXISTS (SELECT 1 FROM distractions d WHERE d.block_id=b.id AND d.source='auto' AND d.window_title IS NULL));`
+  },
+  {
+    version: 15,
+    name: 'note kinds, answers, pins and review timing',
+    sql: `ALTER TABLE study_notes ADD COLUMN kind TEXT NOT NULL DEFAULT 'note';
+    ALTER TABLE study_notes ADD COLUMN answer TEXT NOT NULL DEFAULT '';
+    ALTER TABLE study_notes ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE study_notes ADD COLUMN review_box INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE study_notes ADD COLUMN due_at TEXT;
+    ALTER TABLE study_notes ADD COLUMN created_at TEXT;
+    UPDATE study_notes SET created_at = updated_at;`
   }
 ]

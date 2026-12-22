@@ -28,6 +28,8 @@ for (const file of walk('src').filter(f=>/\.tsx?$/.test(f)&&!f.endsWith('.test.t
     else if(ts.isArrayLiteralExpression(n))n.elements.forEach(literal);
   };
   const visit = n => {
+    // These files keep their copy in tables that are passed to t() later.
+    if(/components\/(learn\/(checkCopy|Lab|CheckDrawing|CheckChart|ForYou)|notebook\/(parts|QuickNote|Board|Notebook))\.tsx?$|tabs\/Learn\.tsx$/.test(file.replaceAll('\\','/'))&&ts.isStringLiteral(n)&&/^[A-Z0-9{].*[a-z]/.test(n.text)&&!ts.isJsxAttribute(n.parent)&&!ts.isImportDeclaration(n.parent)&&!/^(Arrow|Escape$|Enter$|2-digit$)/.test(n.text))add(n.text,file);
     if(file.endsWith('localizedThemes.ts')&&ts.isVariableDeclaration(n)&&n.name.getText(sf)==='THEME_COLOUR_NAMES')literal(n.initializer);
     if(/appearance\.ts|journalColours\.ts|themeSeeds\.ts/.test(file)&&ts.isPropertyAssignment(n)&&n.name.getText(sf).replace(/"/g,'')==='name')literal(n.initializer);
     if(ts.isPropertyAssignment(n)&&['label','hint','lead'].includes(n.name.getText(sf))&&(file.includes('renderer')||/statsData|statsSections/.test(file)))literal(n.initializer);

@@ -3,7 +3,6 @@ import type { LegacyLessonId } from '@core/learn'
 import { t } from '../../i18n'
 import { ReadingExample } from './ReadingExample'
 
-export const ideaTitle:Record<LegacyLessonId,string>={familiarity:'Familiar ≠ remembered',retrieve:'Recall, then check',spacing:'Give ideas another day',explain:'Connect the steps',examples:'Support, then independence',feedback:'Make feedback usable',mix:'Practice choosing a method',reflect:'A small plan can change'}
 const captions:Record<LegacyLessonId|'attention'|'rest',string>={
  attention:'Give the task a clear space. Park unrelated thoughts somewhere you can return to.',
  rest:'A break is a chance to recover. Choose something accessible and return with one small step.',

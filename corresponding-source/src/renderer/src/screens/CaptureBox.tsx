@@ -1,16 +1,22 @@
 import { t as uiText, useLanguage } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
+import type { CaptureMode } from '@core/api'
+import { QuickNote } from '../components/notebook/QuickNote'
 
-/** Optional note for a stuck marker. Enter saves; Escape closes. */
+/** A note for the running session, or an optional note for a stuck marker. Escape closes. */
 export function CaptureBox(): React.JSX.Element {
   useLanguage()
   const [text, setText] = useState('')
   const [saving,setSaving] = useState(false)
   const [failed,setFailed] = useState(false)
   const input = useRef<HTMLInputElement>(null)
+  const [mode, setMode] = useState<CaptureMode>('stuck')
+  const [saved, setSaved] = useState(false)
 
   useEffect(() => {
-    const off = window.api.on('capture:show', () => {
+    const off = window.api.on('capture:show', ({ mode }) => {
+      setMode(mode)
+      setSaved(false)
       setText('')
       setFailed(false)
       setTimeout(() => input.current?.focus(), 30)
@@ -32,6 +38,18 @@ export function CaptureBox(): React.JSX.Element {
       setSaving(false)
     }
   }
+
+  // An unsaved note stays typed when the box loses focus and opens again.
+  if (mode === 'note') return (
+    <div className="flex h-viewport flex-col gap-2 overflow-y-auto rounded-2xl border border-line bg-surface px-4 py-3" onKeyDown={(e) => { if (e.key === 'Escape') void window.api.invoke('capture:close') }}>
+      <div className="flex items-center justify-between text-sm">
+        <span className="font-medium">{uiText('Note for this session')}</span>
+        <span role="status" className="text-rest">{saved ? uiText('Saved') : ''}</span>
+        <button type="button" className="px-2 text-muted hover:text-ink" onClick={() => void window.api.invoke('capture:close')}>{uiText('Close')}</button>
+      </div>
+      <QuickNote autoFocus onSaved={() => { setSaved(true); setTimeout(() => void window.api.invoke('capture:close'), 500) }} />
+    </div>
+  )
 
   return (
     <div className="flex h-viewport flex-col gap-2 overflow-y-auto rounded-2xl border border-line bg-surface px-4 py-3">

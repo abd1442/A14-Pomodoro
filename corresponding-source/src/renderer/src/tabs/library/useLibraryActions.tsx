@@ -13,6 +13,7 @@ type ItemDialog = { mode: 'new'; categoryId: Id } | { mode: 'edit'; item: Item }
 export function useLibraryActions(): {
   dialogs: React.ReactNode
   categoryMenu: (c: Category, siblings: Category[]) => React.ComponentProps<typeof Menu>['items']
+  editSubject: (i: Item) => void
   subjectMenu: (i: Item) => React.ComponentProps<typeof Menu>['items']
   newCategory: (parentId: Id | null) => void
   newSubject: (categoryId: Id) => void
@@ -46,6 +47,7 @@ export function useLibraryActions(): {
     dialogs,
     newCategory: (parentId) => setCatDialog({ mode: 'new', parentId }),
     newSubject: (categoryId) => setItemDialog({ mode: 'new', categoryId }),
+    editSubject: (item) => setItemDialog({ mode: 'edit', item }),
     categoryMenu: (c, siblings) => {
       const ids = siblings.map((s) => s.id)
       const i = ids.indexOf(c.id)

@@ -17,12 +17,18 @@ export type LessonId=typeof LEARN_LESSONS[number]['id']
 export type LearnKind=typeof LEARN_LESSONS[number]['kind']
 export const learnLesson=(id:string)=>LEARN_LESSONS.find(l=>l.id===id)
 export interface LessonProgress {version:1; viewedAt:number; activityAt:number; completedAt:number; checks:number; lastCheck:number|null; revisitAt:number; revisitCount:number; revisitEnabled:boolean; draft:number[]}
-export interface LearnState {version:5;lessons:Partial<Record<LessonId,LessonProgress>>;saved:string[];exposures:{id:LessonId;day:string}[];today:{day:string;id:string|null;hidden:boolean;seen:string[];revisiting?:boolean};lastLesson:LessonId|null}
+export interface LearnState {version:5;lessons:Partial<Record<LessonId,LessonProgress>>;saved:string[];exposures:{id:LessonId;day:string}[];today:{day:string;id:string|null;hidden:boolean;seen:string[];revisiting?:boolean};lastLesson:LessonId|null;trying?:{id:LessonId;since:number;last?:number};tried?:Partial<Record<LessonId,number>>;lab?:Partial<Record<LabId,LabResult>>}
+/** Small experiments to run on yourself. A result is two numbers to compare, never a score of ability. */
+const LAB_IDS=['switch','sure','chunk'] as const
+export type LabId=typeof LAB_IDS[number]
+export interface LabResult {at:number;first:number;second:number;runs:number}
 export type LearnAction=
   |{type:'view'|'activity'|'complete'|'revisit'|'remind';id:LessonId}
   |{type:'check';id:LessonId;choice:number}
   |{type:'draft';id:LessonId;values:number[]}
   |{type:'save';id:string}
+  |{type:'try';id:LessonId|null}|{type:'tried'}
+  |{type:'lab';id:LabId;first:number;second:number}
   |{type:'today'}|{type:'another'}|{type:'hide'}|{type:'reset'}
 export const LEARN_POLICY={revisitDays:[2,7,21,60],freshDays:14} as const
 // Start with the core, qualified learning concepts; expansion ideas follow.
@@ -59,7 +65,12 @@ export function normalizeLearn(raw:unknown,now=Date.now()):LearnState {
   const unique=(a:unknown,valid:(v:string)=>boolean)=>Array.isArray(a)?[...new Set(a.filter((v):v is string=>typeof v==='string'&&valid(v)))]:[]
   const today=o.today&&typeof o.today==='object'?o.today:undefined
   const exposures=(Array.isArray(o.exposures)?o.exposures:[]).filter(e=>e&&learnLesson(e.id)&&validDay(e.day)).slice(-32).map(e=>({id:learnLesson(e.id)!.id,day:e.day}))
-  return {version:5,lessons,saved:unique(o.saved,id=>contentIds.has(id)).slice(0,contentIds.size),exposures,today:{day:validDay(today?.day)?today.day:'',id:typeof today?.id==='string'&&!!learnLesson(today.id)?today.id:null,hidden:today?.hidden===true,seen:unique(today?.seen,id=>!!learnLesson(id)).slice(-LEARN_LESSONS.length),revisiting:today?.revisiting===true||(today?.revisiting===undefined&&!!today?.id&&!!lessons[today.id as LessonId]?.viewedAt)},lastLesson:typeof o.lastLesson==='string'?learnLesson(o.lastLesson)?.id??null:null}
+  const count=(n:unknown)=>typeof n==='number'&&Number.isSafeInteger(n)?Math.max(0,Math.min(10000,n)):0
+  const tried:LearnState['tried']={},lab:LearnState['lab']={}
+  for(const l of LEARN_LESSONS){const n=count(o.tried?.[l.id]);if(n)tried[l.id]=n}
+  for(const id of LAB_IDS){const r=o.lab?.[id];if(r&&typeof r==='object'&&stamp(r.at))lab[id]={at:stamp(r.at),first:count(r.first),second:count(r.second),runs:count(r.runs)}}
+  const trying=o.trying&&learnLesson(o.trying.id)&&stamp(o.trying.since)?{id:o.trying.id,since:stamp(o.trying.since),...(stamp(o.trying.last)?{last:stamp(o.trying.last)}:{})}:undefined
+  return {...(trying?{trying}:{}),...(Object.keys(tried).length?{tried}:{}),...(Object.keys(lab).length?{lab}:{}),version:5,lessons,saved:unique(o.saved,id=>contentIds.has(id)).slice(0,contentIds.size),exposures,today:{day:validDay(today?.day)?today.day:'',id:typeof today?.id==='string'&&!!learnLesson(today.id)?today.id:null,hidden:today?.hidden===true,seen:unique(today?.seen,id=>!!learnLesson(id)).slice(-LEARN_LESSONS.length),revisiting:today?.revisiting===true||(today?.revisiting===undefined&&!!today?.id&&!!lessons[today.id as LessonId]?.viewedAt)},lastLesson:typeof o.lastLesson==='string'?learnLesson(o.lastLesson)?.id??null:null}
 }
 export function readyRevisit(state:LearnState,now=Date.now()):LessonId|null {
   return LEARN_LESSONS.filter(l=>{const p=state.lessons[l.id];return p?.revisitEnabled&&p.activityAt&&now-Math.max(p.activityAt,p.revisitAt)>=LEARN_POLICY.revisitDays[Math.min(p.revisitCount,3)]*86400000}).sort((a,b)=>(state.lessons[a.id]?.revisitAt??0)-(state.lessons[b.id]?.revisitAt??0))[0]?.id??null
@@ -84,6 +95,21 @@ export function updateLearn(raw:unknown,action:LearnAction,day:string,now=Date.n
     const exposure=(id:LessonId)=>state.exposures.findLastIndex(e=>e.id===id)
     candidates.sort((a,b)=>Number(previouslyShown(state,a.id))-Number(previouslyShown(state,b.id))||exposure(a.id)-exposure(b.id)||(state.lessons[a.id]?.viewedAt??0)-(state.lessons[b.id]?.viewedAt??0)||rank(a.id)-rank(b.id))
     const id=candidates[0].id,revisiting=previouslyShown(state,id);state.today={day,id,hidden:false,seen:[...seen,id].slice(-LEARN_LESSONS.length),revisiting};state.exposures=[...state.exposures,{id,day}].slice(-32);return state
+  }
+  if(action.type==='tried'){
+    // The change stays on, so its before and after can be read, until it is stopped.
+    if(state.trying){state.tried={...state.tried,[state.trying.id]:Math.min(10000,(state.tried?.[state.trying.id]??0)+1)};state.trying={...state.trying,last:now}}
+    return state
+  }
+  if(action.type==='lab'){
+    if(!LAB_IDS.includes(action.id)||![action.first,action.second].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10000))throw Error('Invalid Learn activity.')
+    state.lab={...state.lab,[action.id]:{at:now,first:action.first,second:action.second,runs:Math.min(10000,(state.lab?.[action.id]?.runs??0)+1)}};return state
+  }
+  if(action.type==='try'){
+    if(action.id===null)delete state.trying
+    else if(!learnLesson(action.id))throw Error('Unknown Learn lesson.')
+    else state.trying={id:action.id,since:now}
+    return state
   }
   if(!learnLesson(action.id))throw Error('Unknown Learn lesson.')
   const p=state.lessons[action.id]??emptyProgress();state.lessons[action.id]=p

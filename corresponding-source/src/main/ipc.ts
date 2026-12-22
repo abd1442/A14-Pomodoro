@@ -12,7 +12,7 @@ import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron'
 import type { ArgsOf, Channel, EventContract, EventName, ResultOf } from '@core/api'
 import { normalizeAppearance, type Appearance } from '@core/appearance'
 import type { AppSettings, SettingKey } from '@core/settings'
-import type { HotkeyStatus, TrackingStatus } from '@core/api'
+import type { CaptureMode, HotkeyStatus, TrackingStatus } from '@core/api'
 import type { BlocksRepo } from './repos/blocks'
 import type { CaptureRepo } from './repos/captures'
 import type { DistractionRepo } from './repos/distractions'
@@ -39,7 +39,7 @@ function handle<C extends Channel>(
   channel: C,
   fn: (...args: ArgsOf<C>) => ResultOf<C> | Promise<ResultOf<C>>
 ): void {
-  const changesStudy=['history:updateBlock','history:saveLog','history:deleteBlock','history:deleteSession','notes:delete','day:save','day:skip']
+  const changesStudy=['history:updateBlock','history:saveLog','history:deleteBlock','history:deleteSession','notes:delete','day:save','day:skip','history:setToReviewDone','session:setGoalResult']
   ipcMain.handle(channel, async (event, ...args) => {
     try {
     assertCaller(event,channel,args)
@@ -90,7 +90,7 @@ export function registerIpc(deps: {
   sessions: SessionRepo
   stats: StatsRepo
   showMain: () => void
-  openCapture: (mode: 'stuck') => void
+  openCapture: (mode: CaptureMode) => void
   closeCapture: () => void
   popupReady: (which: 'reasons' | 'capture') => void
   openSwitch: () => void
@@ -156,8 +156,19 @@ export function registerIpc(deps: {
   handle('tools:remove',(kind,id)=>changedTools(tools.remove(kind,id)))
   handle('notes:search',query=>notes.search(query))
   handle('notes:list',(itemId,blockId)=>notes.list(itemId,blockId))
-  handle('notes:save',(note,sync)=>notes.save(note,sync))
-  handle('notes:delete',id=>notes.delete(id))
+  handle('notes:feed',()=>notes.feed())
+  handle('notes:get',id=>notes.get(id))
+  handle('notes:quick',input=>{
+    const running=session.get().running
+    if(!running)throw new Error('Start a session to add a note to it.')
+    const saved=notes.quick(running.itemId,running.id,input)
+    broadcast('notes:changed',null)
+    return saved
+  })
+  handle('notes:pin',(id,pinned)=>{notes.pin(id,pinned);broadcast('notes:changed',null)})
+  handle('notes:review',(id,grade)=>{notes.review(id,grade);broadcast('notes:changed',null)})
+  handle('notes:save',async(note,sync)=>{const saved=await notes.save(note,sync);broadcast('notes:changed',null);return saved})
+  handle('notes:delete',id=>{notes.delete(id);broadcast('notes:changed',null)})
   handle('notes:connection',()=>notes.configured())
   handle('notes:setToken',(token)=>notes.setToken(token))
   handle('notes:testNotion',(page)=>notes.sections(page))

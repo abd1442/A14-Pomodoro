@@ -1,7 +1,7 @@
 import { t as uiText } from '../i18n'
 import { confirmAction } from './appDialogs'
 import { useEffect, useRef, useState } from 'react'
-import { EMPTY_DESTINATION, loadRecallNoteDraft, noteDraftSignature, type NoteDestination, type StudyNote, type NoteInput, type Stroke } from '@core/notes'
+import { EMPTY_DESTINATION, isRecallNote, loadRecallNoteDraft, noteDraftSignature, type NoteDestination, type StudyNote, type NoteInput, type Stroke } from '@core/notes'
 import { useLibrary } from '../store/library'
 import { useSettings } from '../store/session'
 import { useBlocks } from '../store/blocks'
@@ -40,7 +40,7 @@ export function NotesEditor({ itemId, blockId = null, initialText, initialDrawin
   const save=async(sync:boolean)=>run(async()=>{const saved=await window.api.invoke('notes:save',draft,sync);setHasLocal(true);setDraft(saved);lastSaved.current=noteDraftSignature(saved);onSaved?.(saved);void useBlocks.getState().refresh();if(saved.status==='failed'){setError(uiText('Saved in A14 Pomodoro. Sending failed: {error}',{error:saved.error}));setMessage('')}else setMessage(uiText(saved.status==='synced'?'Saved in A14 Pomodoro and Obsidian.':'Saved in A14 Pomodoro.'));})
   const closeEditor=async()=>{if(busy)return;if(lastSaved.current!==noteDraftSignature(draft)&&!await confirmAction(uiText('Close without saving your note changes?'),uiText('Discard changes'),uiText('Unsaved note'),true))return;onClose()}
   const deleteLocal=async()=>{
-    if(busy||!hasLocal||draft.blockId!==null)return
+    if(busy||!hasLocal||isRecallNote(draft.id))return
     if(!await confirmAction(uiText('Delete this note from A14 Pomodoro? Exported copies are kept.'),'Delete local note','Delete local note',true))return
     await run(async()=>{await window.api.invoke('notes:delete',draft.id);lastSaved.current=noteDraftSignature(draft);setHasLocal(false);onClose()})
   }
@@ -53,7 +53,7 @@ export function NotesEditor({ itemId, blockId = null, initialText, initialDrawin
         {draft.destination.kind==='obsidian'&&<><div className="flex gap-2"><input aria-label={uiText("Obsidian vault folder")} className={`${inputClass} flex-1`} placeholder={uiText("Vault folder")} value={draft.destination.vaultPath} onChange={(e)=>dest({vaultPath:e.target.value})}/><Button disabled={busy} onClick={()=>void run(async()=>{const path=await window.api.invoke('notes:pickVault');if(path)dest({vaultPath:path,vaultName:path.split(/[\\/]/).pop()??''})})}>{uiText("Choose vault")}</Button></div><input aria-label={uiText("Obsidian vault name")} className={inputClass} placeholder={uiText("Vault name in Obsidian")} value={draft.destination.vaultName} onChange={(e)=>dest({vaultName:e.target.value})}/><div className="flex gap-2"><input aria-label={uiText("Obsidian note file")} className={`${inputClass} flex-1`} placeholder={uiText("Folder/Subject.md")} value={draft.destination.file} onChange={(e)=>dest({file:e.target.value})}/><Button disabled={busy} onClick={()=>void run(async()=>{const file=await window.api.invoke('notes:pickFile',draft.destination.vaultPath);if(file)dest({file})})}>{uiText("Choose file")}</Button></div><input aria-label={uiText("Obsidian section heading")} className={inputClass} placeholder={uiText("Section heading (optional, e.g. Study notes)")} value={draft.destination.heading} onChange={(e)=>dest({heading:e.target.value})}/><p className="text-sm text-muted">{uiText("Adds this note under the chosen heading, or at the end. Creates a missing file or heading. Saving again updates this note and keeps the rest of the file.")}</p></>}
       </div></details>
       {error&&<p role="alert" className="text-status-error">{error}</p>}
-      <div className="flex flex-wrap justify-end gap-3">{hasLocal&&draft.blockId===null&&<Button variant="ghost" disabled={busy} onClick={()=>void deleteLocal()}>{uiText('Delete local note')}</Button>}<Button disabled={busy} onClick={closeEditor}>{uiText("Close")}</Button><Button disabled={busy} onClick={()=>void run(async()=>window.api.invoke('notes:copy',draft,false))}>{uiText("Copy text")}</Button>{draft.image&&<Button disabled={busy} onClick={()=>void run(async()=>window.api.invoke('notes:copy',draft,true))}>{uiText("Copy drawing")}</Button>}<Button variant="primary" disabled={busy} onClick={()=>void save(false)}>{busy?uiText("Saving…"):uiText("Save in A14 Pomodoro")}</Button>{draft.destination.kind==='obsidian'&&<Button disabled={busy} onClick={()=>void save(true)}>{uiText("Send to Obsidian")}</Button>}</div>
+      <div className="flex flex-wrap justify-end gap-3">{hasLocal&&!isRecallNote(draft.id)&&<Button variant="ghost" disabled={busy} onClick={()=>void deleteLocal()}>{uiText('Delete local note')}</Button>}<Button disabled={busy} onClick={closeEditor}>{uiText("Close")}</Button><Button disabled={busy} onClick={()=>void run(async()=>window.api.invoke('notes:copy',draft,false))}>{uiText("Copy text")}</Button>{draft.image&&<Button disabled={busy} onClick={()=>void run(async()=>window.api.invoke('notes:copy',draft,true))}>{uiText("Copy drawing")}</Button>}<Button variant="primary" disabled={busy} onClick={()=>void save(false)}>{busy?uiText("Saving…"):uiText("Save in A14 Pomodoro")}</Button>{draft.destination.kind==='obsidian'&&<Button disabled={busy} onClick={()=>void save(true)}>{uiText("Send to Obsidian")}</Button>}</div>
     </div>}
   </Dialog>
 }

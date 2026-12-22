@@ -1,4 +1,4 @@
-﻿"""Compose README images for A14 Pomodoro from unedited application captures.
+"""Compose README images for A14 Pomodoro from unedited application captures.
 
 Usage: python build_images.py [capture folder] [output folder]
 Defaults: screenshots/readme-captures and this folder. Needs Pillow.
@@ -253,18 +253,6 @@ def theme_gallery():
     save(c, "theme-gallery.png")
 
 
-def history():
-    W, H = 2400, 1460
-    sessions = src("history.png").crop((450, 72, 2880, 1920))
-    review = src("history-review.png").crop((486, 290, 2830, 1420))
-    c = backdrop(W, H, SAND, SAND2)
-    s = fit(sessions, w=1560)
-    place(c, s, (70, 96), 22, border=DARK_LINE, blur=28, alpha=65)
-    rv = fit(review, w=940)
-    place(c, rv, (W - 70 - rv.width, 760), 22, border=DARK_LINE, blur=36, alpha=110, offset=(0, 18))
-    save(c, "history.png")
-
-
 def framed(name, out, box=None, width=2200, pad=0, border=DARK_LINE):
     im = src(name)
     if box:
@@ -281,8 +269,10 @@ timers()
 workflow()
 themes()
 theme_gallery()
-history()
+framed("notes.png", "notes.png", width=2200)
+framed("history.png", "history.png", width=2200)
+framed("subjects.png", "subjects.png", width=2200)
 framed("stats-tall.png", "stats.png", box=(450, 72, 2880, 3130), width=2200)
-framed("learn.png", "learn.png", box=(520, 92, 2780, 1790), width=1900)
+framed("learn.png", "learn.png", width=2200)
 framed("privacy.png", "privacy.png", width=2000, pad=28)
 framed("backup-done.png", "backup.png", width=2000, pad=28)

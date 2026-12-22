@@ -1,5 +1,5 @@
 import { useToday } from '../store/studyDay'
-import { memo, useMemo, useState, type CSSProperties } from 'react'
+import { memo, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import sakuraArtwork from './sakura-goal.svg?raw'
 import { dailyGoalProgress } from '@core/dailyGoal'
 import { useNow } from '../hooks'
@@ -10,7 +10,10 @@ import { Button, inputBase } from './ui'
 import './dailyGoal.css'
 
 const SakuraSvg = memo(function SakuraSvg({ stage, progress }: { stage: number; progress: number }): React.JSX.Element {
-  return <div aria-hidden="true" className="goal-sakura" data-stage={stage} style={{'--progress':progress} as CSSProperties} dangerouslySetInnerHTML={{__html:sakuraArtwork}}/>
+  // Thousands of petals: drawn once the page itself is up, in the space already kept for them.
+  const [drawn, draw] = useState(false)
+  useEffect(() => { const id = requestIdleCallback(() => draw(true), { timeout: 1500 }); return () => cancelIdleCallback(id) }, [])
+  return <div aria-hidden="true" className="goal-sakura" data-stage={stage} style={{'--progress':progress} as CSSProperties} dangerouslySetInnerHTML={{__html:drawn?sakuraArtwork:''}}/>
 })
 
 export function DailyStudyGoal():React.JSX.Element {

@@ -121,7 +121,7 @@ function Running({ rest }: { rest: RestState }): React.JSX.Element {
         <h1 className="text-lg text-muted">{uiText("Resting")}</h1>
         <div role="timer" aria-label={uiText("Resting")} className="font-timer text-[clamp(3rem,15vw,8rem)] leading-none font-normal text-rest tabular-nums">{formatClock(left)}</div>
         <div className="h-1.5 w-full max-w-xl overflow-hidden rounded-full bg-surface-2">
-          <div className="h-full rounded-full bg-rest transition-[width] duration-500" style={{ width: `${progress * 100}%` }} />
+          <div className="h-full rounded-full bg-rest" style={{ width: `${progress * 100}%` }} />
         </div>
         <div className="text-base text-muted">{uiText("of ")}{formatDuration(rest.plannedSeconds)}</div>
       </div>

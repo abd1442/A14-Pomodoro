@@ -44,7 +44,7 @@ it.each([false,true])('finds retained Trifocus data without moving or duplicatin
 it('restores an older-named backup and its pending journal without a format migration',()=>{
  const dir=create(),file=join(dir,DATA_IDENTITY.database);let db=openDatabase(file);const settings=new SettingsRepo(db)
  settings.writeRaw('qaBrandSentinel',{text:'Learnalyt saved value',vault:'fictional/vault',confirmed:false})
- const backup=join(dir,'Learnalyt-old-backup.db');snapshot(db,backup);const backupHash=sha(backup);expect(validateBackup(backup).schema).toBe(14)
+ const backup=join(dir,'Learnalyt-old-backup.db');snapshot(db,backup);const backupHash=sha(backup);expect(validateBackup(backup).schema).toBe(15)
  settings.writeRaw('qaBrandSentinel',{text:'newer value'});prepareRestore(db,file,backup);db.close()
  db=installPendingRestore(file,openDatabase)!;expect(JSON.parse((db.prepare('SELECT value FROM settings WHERE key=?').get('qaBrandSentinel') as {value:string}).value)).toEqual({text:'Learnalyt saved value',vault:'fictional/vault',confirmed:false});expect(sha(backup)).toBe(backupHash);expect(readdirSync(backupFolder(file,'safety')).length).toBeGreaterThan(0);db.close()
 })

@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <sub><b>Windows x64</b> &nbsp;·&nbsp; <b>v0.4.0</b> &nbsp;·&nbsp; <b>English</b> &nbsp;·&nbsp; <b>GPL-3.0-only</b></sub>
+  <sub><b>Windows x64</b> &nbsp;·&nbsp; <b>v0.5.0</b> &nbsp;·&nbsp; <b>English</b> &nbsp;·&nbsp; <b>GPL-3.0-only</b></sub>
 </p>
 
 <p align="center">
@@ -25,7 +25,9 @@
   <a href="#two-ways-to-study">Modes</a> &nbsp;·&nbsp;
   <a href="#a-full-mode-session">Study cycle</a> &nbsp;·&nbsp;
   <a href="#the-floating-timer">Timer</a> &nbsp;·&nbsp;
+  <a href="#notes">Notes</a> &nbsp;·&nbsp;
   <a href="#history-and-notes">History</a> &nbsp;·&nbsp;
+  <a href="#subjects">Subjects</a> &nbsp;·&nbsp;
   <a href="#stats">Stats</a> &nbsp;·&nbsp;
   <a href="#learn">Learn</a> &nbsp;·&nbsp;
   <a href="#themes-text-and-language">Themes</a> &nbsp;·&nbsp;
@@ -37,7 +39,7 @@
 <br>
 
 <p align="center">
-  <img src="assets/readme/hero.png" alt="A14 Pomodoro Home with the Building Physics subject selected, a 25-minute Flow target, the session goal Work one U-value example by hand and a three-hour daily study goal, beside the floating circular timer showing 22:26 of 25:00">
+  <img src="assets/readme/hero.png" alt="A14 Pomodoro Home with Building Physics ready to start, the daily study goal, the subject list and a year of study activity, beside the floating circular timer">
 </p>
 
 <br>
@@ -49,9 +51,9 @@ Use as much or as little of it as you like. Notes, ratings, rest timers and auto
 <table>
   <tr><td><b>Two modes</b></td><td>Quick Mode is a timer and nothing else. Full Mode adds recall, a short reflection log and timed rest.</td></tr>
   <tr><td><b>Floating timer</b></td><td>Digital or circular. Mark distractions, switch subjects, finish.</td></tr>
-  <tr><td><b>Recall notes</b></td><td>Typed or drawn, searchable in History, with follow-ups marked for review.</td></tr>
-  <tr><td><b>Study records</b></td><td>A calendar of study days, a daily goal, History, Library, and Stats that separate time from learning.</td></tr>
-  <tr><td><b>Learn</b></td><td>One short idea about studying each day, with the research behind it and its limits.</td></tr>
+  <tr><td><b>Notes</b></td><td>Recall notes, questions and key points in one place. Questions and key points come back for you to answer from memory.</td></tr>
+  <tr><td><b>Study records</b></td><td>A logbook, week and month calendars, a page for every subject, a daily goal, and Stats that separate time from learning.</td></tr>
+  <tr><td><b>Learn</b></td><td>Suggestions drawn from your own sessions, with the research behind each idea and its limits.</td></tr>
   <tr><td><b>Local and private</b></td><td>No telemetry, ads, cloud sync or account. Verified backups in one click.</td></tr>
 </table>
 
@@ -59,9 +61,9 @@ Use as much or as little of it as you like. Notes, ratings, rest timers and auto
 
 ## Downloads
 
-[**Download A14 Pomodoro v0.4.0 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/0.4.0)
+[**Download A14 Pomodoro v0.5.0 for Windows x64**](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.5.0)
 
-**0.4.0 · Windows x64 · Unsigned release.** [Release notes and limitations](RELEASE_NOTES.md) · [Matching source](SOURCE_NOTICE.md) · [Checksums](SHA256SUMS.txt).
+**0.5.0 · Windows x64 · Unsigned release.** [Release notes and limitations](RELEASE_NOTES.md) · [Matching source](SOURCE_NOTICE.md) · [Checksums](SHA256SUMS.txt).
 
 If you already use A14 Pomodoro, back up your records in Settings and quit through the tray icon before installing. Your study data is kept.
 
@@ -80,7 +82,7 @@ If you already use A14 Pomodoro, back up your records in Settings and quit throu
 | **After Focus** | Saved. Take a break if you want one | Optional recall notes, session log and timed rest |
 | **Extras on Home** | None, just the launcher | Study calendar, daily study goal, stage line |
 
-You choose a mode during setup and can change it later in **Settings** between sessions. Both modes share the same subjects, History, Stats, Learn and Library, and switching never rewrites your records.
+You choose a mode during setup and can change it later in **Settings** between sessions. Both modes share the same subjects, History, Stats, Learn, Notes and Subjects, and switching never rewrites your records.
 
 ### Quick Mode in five steps
 
@@ -112,7 +114,7 @@ A short, specific goal helps: *"Explain how insulation changes a wall's U-value"
 
 **2 · Focus.** Work wherever you normally do. The floating timer stays on top so you can see time and mark interruptions without switching windows. Details are in [The floating timer](#the-floating-timer).
 
-**3 · Recall.** After Focus, try to explain what you remember *before* checking your notes. Optionally start a short review timer, then **Type notes** or **Draw notes**, or use paper. Write the main idea and one thing you're unsure of. **Review later** turns that uncertainty into a reminder you can find in History. Rating how much you could recall is optional.
+**3 · Recall.** After Focus, try to explain what you remember *before* checking your notes. Optionally start a short review timer, then **Type notes** or **Draw notes**, or use paper. Write the main idea and one thing you're unsure of. **Review later** turns that uncertainty into a reminder you can find in Notes. Rating how much you could recall is optional.
 
 **4 · Reflect.** *How did it go?* asks a few optional questions, such as what you did, how focused you were and how well you understood it. Choose which questions appear in **Settings → Log questions**.
 
@@ -167,15 +169,39 @@ Subjects can be grouped into categories and sorted by **Manual**, **Alphabetical
 
 <br>
 
+## Notes
+
+<p align="center">
+  <img src="assets/readme/notes.png" alt="Notes with filters for questions, key points, recall and review later, a list of notes from several subjects, and one open question about insulation with its answer" width="820">
+</p>
+
+Everything you write is on one page. A note can be a plain **note**, a **question** with its answer, or a **key point**. You can add one from this page, from a subject's page, or while a session is running.
+
+- **Review** shows your questions and key points one at a time. Answer from memory, check, and the card returns sooner or later depending on how it went.
+- **List** shows filters, notes and the open note side by side. **Board** lays the same notes out as cards.
+- Notes from recall and anything you marked **Review later** appear here too.
+
+To keep a note in Obsidian, open it and choose **Draw or send to Obsidian**. Your vault needs its own backup, since A14 Pomodoro backups don't include it.
+
+<br>
+
 ## History and notes
 
 <p align="center">
-  <img src="assets/readme/history.png" alt="History for the last 30 days grouped by day, with sessions, quality labels and recall-note excerpts, beside the To review list headed by the follow-up about a brick wall with 50 and then 100 mm of mineral wool" width="820">
+  <img src="assets/readme/history.png" alt="The History logbook grouped by day, with a month calendar and subject totals at the side, and for each session its subject, length, distractions and the start of its recall note" width="820">
 </p>
 
-Filter by dates, subject, category or activity, and open any session with **View session**. Search covers recall and session notes. **Saved notes** collects everything you wrote; **To review** lists the follow-ups you marked. **Library** groups material by subject.
+History opens on the **Logbook**: each session on one line with its subject, length, focus and the first words of what you recalled. Pick a day or a subject at the side to narrow it, search sessions and notes, or open a session for its details. **Week** and **Month** show the same sessions on a calendar, and **Overview** sums them up.
 
-To keep a note in Obsidian, choose **Obsidian / save note** and pick a destination. Your vault needs its own backup, since A14 Pomodoro backups don't include it.
+<br>
+
+## Subjects
+
+<p align="center">
+  <img src="assets/readme/subjects.png" alt="Subjects with the subject list at the left and the Building Physics page open: where you stopped, notes, sessions and items to review, and a six-week chart of study days" width="820">
+</p>
+
+Your subjects stay in a list on the left, and the one you pick opens beside it. Its page shows where you stopped, its notes, sessions, reviews and stats, and its links and files. The six-week chart has one dot per study day: a bigger dot means more time, and a filled dot means you recalled something from memory that day.
 
 <br>
 
@@ -202,10 +228,10 @@ To judge learning, test yourself on the material later. A timer and a self-ratin
 ## Learn
 
 <p align="center">
-  <img src="assets/readme/learn.png" alt="Learn Today showing the idea Familiar is not remembered, an illustration comparing studying with and without notes, a suggestion for the next session, and the Research and limitations section" width="700">
+  <img src="assets/readme/learn.png" alt="Learn, For you: a list of what is worth changing and what is going well, with Some subjects are slipping away open, a chart of when each subject was studied, a drawing of why it matters and three things to do" width="820">
 </p>
 
-**Today** shows one idea about studying, with a short explanation, a suggestion to try in your next session and a **Research and limitations** section. **Explore** lets you browse all 27 ideas and **Saved** keeps the ones you bookmark. **Another idea** offers something new, then cycles back through ideas you've already seen.
+**For you** looks at your own recorded sessions and says what is worth changing and what is going well, with a chart, a drawing of the idea and something to do now, next session and this week. It works on your computer from your records only. **Experiments** lets you try an idea for yourself, **All ideas** is the full collection with research and limitations, and **Saved** keeps the ones you bookmark. These are suggestions, not proof of learning.
 
 <br>
 
@@ -292,7 +318,7 @@ The [user guide](docs/USER_GUIDE.md) has every screen in detail and more trouble
 
 A14 Pomodoro's original code is licensed **GPL-3.0-only**. [License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Source package information](SOURCE_NOTICE.md) · [Application source and build guide](corresponding-source/SOURCE_BUILD.md)
 
-The source on `main` and in the release's source package matches A14 Pomodoro v0.4.0, as explained in [SOURCE_NOTICE.md](SOURCE_NOTICE.md).
+The source on `main` and in the release's source package matches A14 Pomodoro v0.5.0, as explained in [SOURCE_NOTICE.md](SOURCE_NOTICE.md).
 
 Screenshots show a development capture running with a fictional profile: made-up subjects, sessions and notes. They are unedited captures, cropped and arranged for this page. [How they were made](screenshots/readme-captures/manifest.json).
 

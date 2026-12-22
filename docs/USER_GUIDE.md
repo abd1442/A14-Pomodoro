@@ -1,5 +1,7 @@
 # A14 Pomodoro user guide
 
+> **Version 0.5.0:** Notes is a new page, Library is now **Subjects**, and History and Learn were redesigned. Those sections below are up to date. Other sections and pictures were written for an earlier version, so small details may look different.
+
 This guide follows Windows **A14 Pomodoro Beta 5 (0.1.6-beta.5)**. Save for later on Recall/Log preserves unfinished drafts, History retains its browsing scope, saved notes offer Show more, and standalone notes can be deleted locally while exported copies remain. Parked Thoughts and automatic Resume reason prompts have been removed; the bottom calendar stays visible while scrolling. The Linux/macOS Beta 1 downloads are unchanged: [guide for that version](https://github.com/abd1442/A14-Pomodoro/blob/v0.1.1-beta.1/docs/USER_GUIDE.md).
 
 Beta 5 adds theme-matched Windows chrome, White and Black & White defaults, compact dropdowns, and a daily check-in that disappears from Home after saving. Existing saved theme choices remain selected.
@@ -105,7 +107,7 @@ If you finish a session very quickly, the app may ask whether to keep it. Choose
 
 Create subjects with **New subject**, and group them into categories if useful. Search and sort share one row: **Manual**, **Alphabetical**, **Recently studied** and **Most studied**. Manual order is saved and can be changed with the keyboard. Automatic sorts depend on the history available; they do not rename or remove subjects.
 
-These extra Home tools belong to **Full Mode**. Quick Mode keeps its launcher simple; shared History, Stats, Learn, Library and Settings remain available from the sidebar.
+These extra Home tools belong to **Full Mode**. Quick Mode keeps its launcher simple; shared History, Notes, Stats, Learn, Subjects and Settings remain available from the sidebar.
 
 ### Finish work saved for later
 
@@ -121,13 +123,17 @@ The line below a subject summarizes its study-time milestone, such as **First 20
 
 ## Find your sessions and notes
 
-Open **History** to revisit work. Choose a date range, narrow it to a subject or activity, and use **View session** to inspect the details. The search field finds recall and session notes.
+Open **History** to revisit work. The **Logbook** lists sessions by day; pick a day or subject at the side, search, or use **Filter**. Select a session to see its details. **Week**, **Month** and **Overview** show the same records in other ways.
 
-![Completed History session with recorded Focus time and a recall-note excerpt](../screenshots/current/history.png)
+![History logbook with a month calendar, subject totals and sessions grouped by day](../assets/readme/history.png)
 
-Use **Saved notes** to find retained writing and **To review** for marked follow-ups. For example, after checking the effect of humidity, return to the relevant session and review what you wrote. **Library** organizes material by subject.
+Open **Notes** for everything you wrote: notes, questions, key points, recall notes and follow-ups you marked **Review later**. **Review** brings questions and key points back for you to answer from memory. Switch between **List** and **Board** at the top.
 
-To send a note to Obsidian, choose **Obsidian / save note**, select the destination and save explicitly. Keep your vault backed up separately. Choosing an external destination does not make a A14 Pomodoro backup cover that destination.
+![Notes with filters, a list and one open question with its answer](../assets/readme/notes.png)
+
+Open **Subjects** for one subject at a time: where you stopped, its notes, sessions, reviews, stats, links and files.
+
+To send a note to Obsidian, open it, choose **Draw or send to Obsidian**, select the destination and save explicitly. Keep your vault backed up separately; A14 Pomodoro backups do not cover it.
 
 ## Read Stats
 
@@ -149,15 +155,11 @@ If you create an experiment or report, keep its observational limits in mind. Co
 
 ## Learn
 
-Open **Learn** for one idea on **Today**, browse **Explore**, or return to **Saved**. Each idea connects an explanation with a practical suggestion. Expand **Research and limitations** for context.
+Open **Learn** to see **For you**: what your own sessions show is worth changing, what is going well, and one thing to do now, next session or this week. **Experiments** lets you try an idea, **All ideas** is the full collection, and **Saved** keeps your bookmarks. Open **Research and limitations** on an idea for context.
 
-![Learn Today with an illustrated distinction between familiarity and remembering, a practical suggestion and expandable research notes](../screenshots/current/learn.png)
+![Learn, For you, with one suggestion open, a chart and three things to do](../assets/readme/learn.png)
 
-Today follows your configured study-day start. **Another idea** always offers an idea to learn or revisit; after the 27 ideas have been shown, it cycles through them again. **New idea** and **Previously shown** describe presentation history, not completion or mastery. Existing completion records and bookmarks are retained.
-
-![A previously shown idea offered again by the RC3 Learn cycle](../screenshots/current/learn-revisit.png)
-
-Learn's general research guidance is separate from Stats. Try ideas that suit your task, and revisit the explanation when you want more context.
+The suggestions describe your records. They do not measure learning, and they stay on your computer.
 
 ## Appearance and language
 
@@ -185,7 +187,7 @@ A14 Pomodoro does not encrypt local databases or backups. Protect your Windows a
 
 ## Install, update and protect your records
 
-Use the [current Windows release](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.1.6-beta.5), or choose Linux/macOS from the [older experimental release](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.1.1-beta.1), check its SHA-256 and follow its installation instructions. Windows is unsigned; Mac builds are not Developer ID signed or notarized. Keep operating-system protection enabled and stop on malware or damaged-app warnings. Linux/macOS still need real-world testing. [Availability](RELEASE_STATUS.md).
+Use the [current Windows release](https://github.com/abd1442/A14-Pomodoro/releases/latest), or choose Linux/macOS from the [older experimental release](https://github.com/abd1442/A14-Pomodoro/releases/tag/v0.1.1-beta.1), check its SHA-256 and follow its installation instructions. Windows is unsigned; Mac builds are not Developer ID signed or notarized. Keep operating-system protection enabled and stop on malware or damaged-app warnings. Linux/macOS still need real-world testing. [Availability](RELEASE_STATUS.md).
 
 For a first installation, run the verified installer, follow its prompts and open A14 Pomodoro. Choose Quick or Full Mode during setup; language and mode can be changed later in Settings. If you want to look around first, **Settings → General → Data → Open demo data** opens a separate fictional database.
 

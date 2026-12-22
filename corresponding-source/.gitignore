@@ -46,3 +46,7 @@ resources/native/
 *.cpuprofile
 *.heapprofile
 *.heapsnapshot
+
+# The copy the desktop launcher runs, rebuilt when the source changes.
+/.app/
+/.app-next/

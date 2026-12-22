@@ -8,6 +8,8 @@ import { SwitchDialog } from '../components/SwitchDialog'
 import { Button } from '../components/ui'
 import { useKey, useNow } from '../hooks'
 import { sessionCommand, useSettings } from '../store/session'
+import { SessionNotes } from '../components/notebook/SessionNotes'
+import { Divider, usePane } from '../components/Split'
 
 const MODE_NAMES = { flow: 'Flow', fixed: 'Fixed', adaptive: 'Adaptive' } as const
 
@@ -21,6 +23,8 @@ export function FocusScreen({ block }: { block: RunningBlock }): React.JSX.Eleme
   const keys = useSettings((s) => s.settings)
   const since = distractedSince(block)
   const distracted = since !== null
+  const notesOpen = keys.focusNotesOpen
+  const notesWidth = usePane('focus-notes', 440)
   const c = clockDisplay(block.timerMode, block.targetSeconds, sessionFocusSeconds(block, now))
   const stage = c.overtime ? 'overtime' : 'focus'
   const color = `var(--fr-stage-${stage})`
@@ -44,8 +48,10 @@ export function FocusScreen({ block }: { block: RunningBlock }): React.JSX.Eleme
   )
 
   return (
-    <div className="focus-stage relative flex h-full flex-col items-center justify-center overflow-y-auto px-6">
+    <div className="relative flex h-full">
       <div className="absolute inset-x-0 top-0 h-1" style={{ background: block.itemColor }} />
+    <div className="focus-stage relative flex h-full min-w-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6">
+      <Button variant="ghost" size="sm" className="absolute end-4 top-4" aria-expanded={notesOpen} onClick={() => void useSettings.getState().set('focusNotesOpen', !notesOpen)}>{uiText(notesOpen ? "Hide notes" : "Show notes")}</Button>
 
       <div className="flex flex-col items-center gap-2">
         <div className="flex max-w-full items-center gap-3 text-xl font-medium">
@@ -91,6 +97,8 @@ export function FocusScreen({ block }: { block: RunningBlock }): React.JSX.Eleme
       </div>
 
       {switching && <SwitchDialog currentId={block.itemId} onClose={() => setSwitching(false)} />}
+    </div>
+      {notesOpen && <><Divider id="focus-notes" initial={440} min={320} max={720} side="end" /><div className="shrink-0" style={{ width: notesWidth }}><SessionNotes sessionId={block.sessionId} itemId={block.itemId} /></div></>}
     </div>
   )
 }

@@ -12,7 +12,8 @@ import type { BlockSummary } from './stats'
 import type { StatsRaw } from './statsData'
 import type { Category, CategoryInput, Id, Item, ItemInput, ItemResource, ItemStats, PickerItem } from './types'
 import type { Appearance } from './appearance'
-import type { NoteInput, StudyNote } from './notes'
+import type { NoteInput, QuickNoteInput, StudyNote } from './notes'
+import type { NotebookEntry, ReviewGrade } from './notebook'
 import type { StudyToolsData, ComparisonView, StudyExperiment, WeeklyReflection } from './studyTools'
 import type { DistractionRow, HistorySitting, Rating, RecallInput } from './blocks'
 import type { AppRule, Classification, ProgramRow, RuleScope } from './tracking'
@@ -81,7 +82,11 @@ export interface HotkeyStatus {
   switch: { key: string; ok: boolean }
   stuck: { key: string; ok: boolean }
   resisted: { key: string; ok: boolean }
+  note: { key: string; ok: boolean }
 }
+
+/** What the small capture box asks for. */
+export type CaptureMode = 'stuck' | 'note'
 
 export type TrackingStatus = { state: 'stopped' } | { state: 'running' } | { state: 'failed'; reason: string }
 
@@ -115,6 +120,13 @@ export interface IpcContract {
   'tools:saveExperiment': { args: [experiment:StudyExperiment]; result:StudyToolsData }
   'tools:saveReview': { args: [review:WeeklyReflection]; result:StudyToolsData }
   'tools:remove': { args: [kind:'view'|'experiment',id:string]; result:StudyToolsData }
+  /** Everything written while studying, newest first. */
+  'notes:feed': {args:[];result:NotebookEntry[]}
+  'notes:get': {args:[id:string];result:StudyNote|null}
+  /** File a note under the subject and session running now. */
+  'notes:quick': {args:[input:QuickNoteInput];result:StudyNote}
+  'notes:pin': {args:[id:string,pinned:boolean];result:void}
+  'notes:review': {args:[id:string,grade:ReviewGrade];result:void}
   'notes:search': {args:[query:string];result:StudyNote[]}
   'notes:list': { args: [itemId: Id, blockId?: Id]; result: StudyNote[] }
   'notes:save': { args: [note: NoteInput, sync: boolean]; result: StudyNote }
@@ -215,7 +227,7 @@ export interface IpcContract {
   'reasons:counts': { args: []; result: Record<string, number> }
   'capture:mark': { args: [kind: MarkKind, note: string | null]; result: void }
   /** Open the small capture box (park a thought, or a note for a stuck marker). */
-  'capture:open': { args: [mode: 'stuck']; result: void }
+  'capture:open': { args: [mode: CaptureMode]; result: void }
   'capture:close': { args: []; result: void }
   /** The absence confirmation or the capture box has loaded and listens for 'reasons:show' / 'capture:show'. */
   'popup:ready': { args: [which: 'reasons' | 'capture']; result: void }
@@ -287,7 +299,9 @@ export interface EventContract {
   'ui:openSwitch': null
   /** For the long-absence confirmation window. */
   'reasons:show': { kind: 'absence'; minutes: number }
-  'capture:show': { mode: 'stuck' }
+  'capture:show': { mode: CaptureMode }
+  /** A note was saved, reviewed, pinned or deleted. */
+  'notes:changed': null
   /** A stuck or resisted marker was placed (the panel shows it briefly). */
   'capture:marked': { kind: MarkKind }
   /** A distraction app held the front for a while during a rest. */

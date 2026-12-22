@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { StatsAnalysisJob, StatsAnalysisResult } from '@core/statsAnalysis'
 
 export function useStatsAnalysis<J extends StatsAnalysisJob>(job: J | null): { result: StatsAnalysisResult<J> | null; failed: boolean; retry: () => void } {
   type Result=StatsAnalysisResult<J>
   const [attempt,setAttempt]=useState(0)
   const [completed,setCompleted]=useState<{job:J;result:Result|null;failed:boolean}|null>(null)
+  const done=useRef(completed)
+  done.current=completed
   useEffect(()=>{
-    if(!job)return
+    // Coming back to a page kept in memory: the answer for this job is already here.
+    if(!job||done.current?.job===job&&!done.current.failed)return
     let worker:Worker|undefined,alive=true
     const fail=():void=>{if(alive)setCompleted({job,result:null,failed:true});worker?.terminate()}
     try {

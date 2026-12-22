@@ -114,6 +114,9 @@ export function DistractionSettings({
         <Row label="Resisted hotkey" hint={uiText("Counts one 'I wanted to get distracted and did not'. Off until you choose a key.")}>
           <HotkeyField value={settings.hotkeyResisted} ok={status?.resisted.ok ?? true} onChange={(v) => set('hotkeyResisted', v)} />
         </Row>
+        <Row label="Note hotkey" hint={uiText("Opens a small note for the running session, over any app. Off until you choose a key.")}>
+          <HotkeyField value={settings.hotkeyNote} ok={status?.note.ok ?? true} onChange={(v) => set('hotkeyNote', v)} />
+        </Row>
         <Row label="Long absence after" hint={uiText("Back after more than this many minutes away asks whether to end the session where you left.")}>
           <SmallNumber value={settings.longAbsenceMinutes} min={1} max={240} unit="min" onCommit={(v) => set('longAbsenceMinutes', Math.round(v))} />
         </Row>

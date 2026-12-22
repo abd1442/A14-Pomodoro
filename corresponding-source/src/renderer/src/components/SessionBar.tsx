@@ -31,9 +31,9 @@ export function SessionBar({
       aria-valuenow={Math.round(Math.min(1, total / Math.max(1, block.targetSeconds)) * 100)}
     >
       {mixed ? (
-        segments.map((s) => <div key={s.key} className="h-full transition-[width] duration-700" style={{ width: `${(s.seconds / scale) * 100}%`, background: s.color }} />)
+        segments.map((s) => <div key={s.key} className="h-full" style={{ width: `${(s.seconds / scale) * 100}%`, background: s.color }} />)
       ) : (
-        <div className="h-full rounded-full transition-[width,background-color] duration-700" style={{ width: `${Math.min(1, total / Math.max(1, block.targetSeconds)) * 100}%`, background: 'var(--tf-line-focus)' }} />
+        <div className="h-full rounded-full" style={{ width: `${Math.min(1, total / Math.max(1, block.targetSeconds)) * 100}%`, background: 'var(--tf-line-focus)' }} />
       )}
     </div>
   )

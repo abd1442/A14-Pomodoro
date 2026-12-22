@@ -1,6 +1,6 @@
 import { useAppearance } from './store/appearance'
 import { t as uiText, useLanguage } from './i18n'
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { distractedSince, sessionFocusSeconds } from '@core/session'
 import { clockDisplay } from '@core/modes'
 import { formatClock } from '@core/timer'
@@ -11,27 +11,23 @@ import { useSession, useSettings } from './store/session'
 import { useUi, type Tab } from './store/ui'
 import { useNow } from './hooks'
 import { playChime } from './sound'
-import { HomeTab } from './tabs/Home'
+import { Pages } from './tabs/pages'
+import { ahead, readAhead } from './preload'
 import { WorkflowRecovery } from './components/WorkflowRecovery'
 import { AppVersion } from './components/AppVersion'
 import { StarterGuide } from './components/StarterGuide'
 import { AppBrandMark } from './components/AppBrandMark'
-const QuickStudy = lazy(() => import('./screens/QuickStudy').then(m => ({default:m.QuickStudy})))
-const SwitchDialog = lazy(() => import('./components/SwitchDialog').then(m => ({default:m.SwitchDialog})))
-const BetweenBlocksScreen = lazy(() => import('./screens/BetweenBlocks').then(m => ({default:m.BetweenBlocksScreen})))
-const FocusScreen = lazy(() => import('./screens/Focus').then(m => ({default:m.FocusScreen})))
-const AfterFocusScreen = lazy(() => import('./screens/AfterFocus').then(m => ({default:m.AfterFocusScreen})))
-const RecoveryScreen = lazy(() => import('./screens/Recovery').then(m => ({default:m.RecoveryScreen})))
-const RestScreen = lazy(() => import('./screens/Rest').then(m => ({default:m.RestScreen})))
-const HistoryTab = lazy(() => import('./tabs/History').then(m => ({default:m.HistoryTab})))
-const StatsTab = lazy(() => import('./tabs/Stats').then(m => ({default:m.StatsTab})))
-const LibraryTab = lazy(() => import('./tabs/Library').then(m => ({default:m.LibraryTab})))
-const SettingsTab = lazy(() => import('./tabs/Settings').then(m => ({default:m.SettingsTab})))
-const LearnTab=lazy(()=>import('./tabs/Learn'))
+const QuickStudy = ahead(() => import('./screens/QuickStudy').then((m) => m.QuickStudy))
+const SwitchDialog = ahead(() => import('./components/SwitchDialog').then((m) => m.SwitchDialog))
+const BetweenBlocksScreen = ahead(() => import('./screens/BetweenBlocks').then((m) => m.BetweenBlocksScreen))
+const FocusScreen = ahead(() => import('./screens/Focus').then((m) => m.FocusScreen))
+const AfterFocusScreen = ahead(() => import('./screens/AfterFocus').then((m) => m.AfterFocusScreen))
+const RecoveryScreen = ahead(() => import('./screens/Recovery').then((m) => m.RecoveryScreen))
+const RestScreen = ahead(() => import('./screens/Rest').then((m) => m.RestScreen))
 
 export function App(): React.JSX.Element {
   useLanguage()
-  const { tab, between, showBetween, setTab } = useUi()
+  const tab = useUi((s) => s.tab), between = useUi((s) => s.between), showBetween = useUi((s) => s.showBetween), setTab = useUi((s) => s.setTab)
   const { state, loaded } = useSession()
   const quick=useSettings(s=>s.settings.studyExperience==='quick')
   const [quickSwitch,setQuickSwitch]=useState(false)
@@ -50,7 +46,7 @@ export function App(): React.JSX.Element {
     // surviving navigation control, dialog, or deliberate input autofocus.
     const restore = (): boolean => {
       if (document.activeElement !== document.body) return true
-      const heading = contentRef.current?.querySelector<HTMLElement>('h1, h2')
+      const heading = [...contentRef.current?.querySelectorAll<HTMLElement>('h1, h2') ?? []].find((h) => h.offsetParent)
       if (!heading) return false
       heading.tabIndex = -1
       heading.focus({ preventScroll: true })
@@ -66,6 +62,7 @@ export function App(): React.JSX.Element {
     return () => observer.disconnect()
   }, [view, loaded])
 
+  useEffect(readAhead, [])
   useEffect(() => {
     void useLibrary.getState().refresh()
     const offTarget = window.api.on('session:targetReached', () => playChime())
@@ -94,18 +91,13 @@ export function App(): React.JSX.Element {
 
   if (!loaded) return <div role="status" className="h-full p-8">{uiText('Loading…')}</div>
 
-  let content: React.ReactNode
+  let content: React.ReactNode = null
   if (state.recovery) content = <RecoveryScreen prompt={state.recovery} />
   else if (state.running&&!quick) content = <FocusScreen block={state.running} />
   else if (state.stage === 'recall') content = <AfterFocusScreen finished={state.finished} step={state.step} />
   else if (!quick&&state.stage === 'rest' && state.rest) content = <RestScreen rest={state.rest} />
   else if (!quick&&between && sittingOpen) content = <BetweenBlocksScreen />
-  else if (tab === 'history') content = <HistoryTab />
-  else if (tab === 'stats') content = <StatsTab />
-  else if (tab === 'library') content = <LibraryTab />
-  else if (tab === 'settings') content = <SettingsTab />
-  else if (tab === 'learn') content = <LearnTab/>
-  else content = quick?<QuickStudy/>:<HomeTab />
+  else if (quick && tab === 'home') content = <QuickStudy />
 
   // Stage screens (focus, recall, log, between sessions) take the whole window.
   const inStage = !!(state.recovery || state.stage==='recall'||!quick&&(state.running || state.stage === 'rest' || (between && sittingOpen)))
@@ -122,7 +114,7 @@ export function App(): React.JSX.Element {
             <PanelToggle />
           </div>
         )}
-        <div ref={contentRef} onFocusCapture={e => { lastContentFocus.current = e.target as HTMLElement }} className="min-h-0 flex-1"><Suspense fallback={<div role="status" className="p-8">{uiText('Loading…')}</div>}>{content}</Suspense></div>
+        <div ref={contentRef} onFocusCapture={e => { lastContentFocus.current = e.target as HTMLElement }} className="min-h-0 flex-1"><Suspense fallback={<div role="status" className="p-8">{uiText('Loading…')}</div>}>{content}</Suspense><Pages tab={content ? null : tab} /></div>
       </main>
     </div>
   )
@@ -132,19 +124,20 @@ export function App(): React.JSX.Element {
 
 const NAV: { id: Tab; label: string; icon: React.ReactNode }[] = [
   { id: 'home', label: 'Home', icon: <path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z" /> },
+  { id: 'notes', label: 'Notes', icon: <><path d="M5 3h7.5L16 6.5V17H5z" /><path d="M12 3v4h4M8 10h5M8 13h3.5" /></> },
   { id: 'history', label: 'History', icon: <><rect x="3" y="4" width="14" height="13" rx="1.5" /><path d="M3 8h14M7 2.5v3M13 2.5v3" /></> },
-  { id: 'library', label: 'Library', icon: <path d="M4 3.5h3v13H4zM8.5 3.5h3v13h-3zM13 4.2l2.8-.7 2.4 12.6-2.8.7z" /> },
+  { id: 'library', label: 'Subjects', icon: <path d="M4 3.5h3v13H4zM8.5 3.5h3v13h-3zM13 4.2l2.8-.7 2.4 12.6-2.8.7z" /> },
   { id: 'stats', label: 'Stats', icon: <path d="M3.5 16.5h13M5.5 13.5v-4M9 13.5V5M12.5 13.5V8.5M16 13.5V11" /> },
   { id: 'learn', label: 'Learn', icon: <><path d="M10 5C7 3 4 3 2 4v12c3-1 5-1 8 1 3-2 5-2 8-1V4c-2-1-5-1-8 1zM10 5v12"/></> },
   { id: 'settings', label: 'Settings', icon: <><circle cx="10" cy="10" r="2.6" /><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" /></> }
 ]
 
 function Sidebar(): React.JSX.Element {
-  const tab=useUi(s=>s.tab),setTab=useUi(s=>s.setTab),openLibrary=useUi(s=>s.openLibrary)
+  const tab=useUi(s=>s.tab),setTab=useUi(s=>s.setTab)
   const {appearance:a,update}=useAppearance(),collapsed=a.sidebarCollapsed
   return <aside aria-label={uiText("Sidebar")} data-style={a.sidebarStyle} data-nav-tone={a.navTone} data-collapsed={collapsed} className="focusrecall-sidebar">
     <button type="button" onClick={()=>setTab('home')} aria-label={uiText("A14 Pomodoro, go to Home")} title={uiText("A14 Pomodoro, go to Home")} className="sidebar-brand"><Logo/><span className="brand-name" aria-hidden="true">A14 Pomodoro</span></button>
-    <nav className="sidebar-nav" aria-label={uiText("Main")}>{NAV.map(n=><button key={n.id} type="button" title={uiText(n.label)} aria-label={uiText(n.label)} aria-current={tab===n.id?'page':undefined} onClick={()=>n.id==='library'?openLibrary({kind:'root'}):setTab(n.id)} className="sidebar-link"><svg viewBox="0 0 20 20" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{n.icon}</svg><span className="sidebar-label">{uiText(n.label)}</span></button>)}</nav>
+    <nav className="sidebar-nav" aria-label={uiText("Main")}>{NAV.map(n=><button key={n.id} type="button" title={uiText(n.label)} aria-label={uiText(n.label)} aria-current={tab===n.id?'page':undefined} onClick={()=>setTab(n.id)} className="sidebar-link"><svg viewBox="0 0 20 20" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{n.icon}</svg><span className="sidebar-label">{uiText(n.label)}</span></button>)}</nav>
     <div className="sidebar-bottom"><DemoBadge/><SittingStatus/><PanelToggle wide/><div className="sidebar-footer"><div className="sidebar-version"><AppVersion/></div><button type="button" title={collapsed?uiText("Expand sidebar"):uiText("Collapse sidebar")} aria-label={collapsed?uiText("Expand sidebar"):uiText("Collapse sidebar")} aria-expanded={!collapsed} onClick={()=>void update({sidebarCollapsed:!collapsed})} className="sidebar-collapse"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={collapsed?'m7 4 6 6-6 6':'m13 4-6 6 6 6'}/></svg><span className="sidebar-label">{uiText("Collapse")}</span></button></div></div>
   </aside>
 }

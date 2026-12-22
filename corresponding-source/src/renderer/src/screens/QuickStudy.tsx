@@ -8,6 +8,7 @@ import { ItemPicker } from '../components/ItemPicker'
 import { LengthForMode, ModeControl } from '../components/TimerControls'
 import { Button } from '../components/ui'
 import { useNow } from '../hooks'
+import { SessionNotes } from '../components/notebook/SessionNotes'
 import './quickStudy.css'
 
 /**
@@ -30,7 +31,8 @@ export function QuickStudy():React.JSX.Element {
    {clock&&<p role="timer" aria-label={t('Focus')} aria-live="off" className="font-timer my-4 text-3xl tabular-nums"><span>{clock.main}</span> <span className="text-base text-muted">{t('Target: ')}{formatClock(state.running.targetSeconds)}</span></p>}
    <div className="ql-actions"><Button variant="primary" title={t(paused?'Back to studying':'Pause logs time as distracted.')} onClick={()=>void sessionCommand(()=>window.api.invoke('session:toggleDistracted'))}>{t(paused?'Resume':'Pause')}</Button><Button onClick={()=>action('break')}>{t('Break')}</Button>{!paused&&<Button onClick={()=>void window.api.invoke('ui:openSwitch')}>{t('Switch')}</Button>}<Button onClick={()=>action('finish')}>{t('Finish')}</Button></div>
    {showTimer}
-  </section></div></div>
+  </section>
+  <section className="ql-card" aria-label={t('Session notes')}><SessionNotes sessionId={state.running.sessionId} itemId={state.running.itemId}/></section></div></div>
  if(state.rest)return <div className="quick-launcher" data-state="rest"><div className="ql-frame ql-frame-single">{header}
   <section className="ql-card ql-live" aria-labelledby="ql-rest-title">
    <p className="ql-eyebrow"><span className="ql-dot" data-rest aria-hidden/>{t('Quick Mode')}</p>

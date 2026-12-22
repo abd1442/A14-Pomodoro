@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { t } from '../i18n'
 
-export function Menu({label,items}:{label:string;items:({label:string;onSelect:()=>void;disabled?:boolean;danger?:boolean}|'separator')[]}):React.JSX.Element {
+export function Menu({label,text,items}:{label:string;/** Shown on the button instead of the three dots. */text?:string;items:({label:string;onSelect:()=>void;disabled?:boolean;danger?:boolean}|'separator')[]}):React.JSX.Element {
   const [open,setOpen]=useState(false),[position,setPosition]=useState({left:0,top:0})
   const trigger=useRef<HTMLButtonElement>(null),menu=useRef<HTMLDivElement>(null)
   const close=()=>{setOpen(false);trigger.current?.focus()}
@@ -22,7 +23,7 @@ export function Menu({label,items}:{label:string;items:({label:string;onSelect:(
     return()=>{window.removeEventListener('mousedown',outside);window.removeEventListener('keydown',esc);window.removeEventListener('resize',place);window.removeEventListener('scroll',scroll,true)}
   },[open])
   return <div onClick={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>
-    <button ref={trigger} type="button" aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={()=>setOpen(!open)} className="grid size-10 place-items-center rounded-lg text-xl leading-none text-muted hover:bg-surface-2 hover:text-ink">⋯</button>
+    <button ref={trigger} type="button" aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={()=>setOpen(!open)} className={text?'min-h-10 rounded-lg border border-line px-4 text-base font-medium hover:bg-surface-2':'grid size-10 place-items-center rounded-lg text-xl leading-none text-muted hover:bg-surface-2 hover:text-ink'}>{text??'⋯'}</button>
     {open&&createPortal(<div ref={menu} role="menu" aria-label={label} style={{...position,maxHeight:'calc(100vh / var(--tf-zoom,1) - 1rem)',maxWidth:'calc(100vw / var(--tf-zoom,1) - 1rem)'}} className="fixed z-[90] min-w-52 overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-xl" onClick={e=>e.stopPropagation()} onKeyDown={e=>{
       e.stopPropagation();const buttons=[...menu.current!.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];const i=buttons.indexOf(document.activeElement as HTMLButtonElement)
       if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length]?.focus()}
@@ -31,7 +32,7 @@ export function Menu({label,items}:{label:string;items:({label:string;onSelect:(
       // portalled item is about to disappear and is not the logical tab anchor.
       if(e.key==='Tab')close()
     }}>
-      {items.map((it,i)=>it==='separator'?<div key={i} role="separator" className="my-1.5 h-px bg-line"/>:<button key={it.label} type="button" role="menuitem" disabled={it.disabled} onClick={()=>{close();it.onSelect()}} className={`flex min-h-10 w-full items-center rounded-lg px-3 text-left text-base hover:bg-surface-2 disabled:opacity-40 ${it.danger?'text-overtime':'text-ink'}`}>{it.label}</button>)}
+      {items.map((it,i)=>it==='separator'?<div key={i} role="separator" className="my-1.5 h-px bg-line"/>:<button key={it.label} type="button" role="menuitem" disabled={it.disabled} onClick={()=>{close();it.onSelect()}} className={`flex min-h-10 w-full items-center rounded-lg px-3 text-left text-base hover:bg-surface-2 disabled:opacity-40 ${it.danger?'text-overtime':'text-ink'}`}>{t(it.label)}</button>)}
     </div>,trigger.current?.closest('dialog[open]')??document.body)}
   </div>
 }

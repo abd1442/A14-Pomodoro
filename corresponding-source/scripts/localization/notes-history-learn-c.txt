@@ -1,0 +1,104 @@
+# Notes, History and shared
+{subject} reached {hours} hours: {stage}|{subject} بلغت {hours} ساعة: {stage}|{subject} llegó a {hours} horas: {stage}|{subject} a atteint {hours} heures : {stage}|“{subject}”达到 {hours} 小时：{stage}|{subject} chegou a {hours} horas: {stage}|{subject} hat {hours} Stunden erreicht: {stage}
+{time} of focus|{time} من التركيز|{time} de concentración|{time} de concentration|专注 {time}|{time} de foco|{time} Konzentration
+{value} an hour|{value} في الساعة|{value} por hora|{value} par heure|每小时 {value}|{value} por hora|{value} pro Stunde
+{value} days a week|{value} أيام في الأسبوع|{value} días por semana|{value} jours par semaine|每周 {value} 天|{value} dias por semana|{value} Tage pro Woche
+Answer in your head or out loud first.|أجب في ذهنك أو بصوت عالٍ أولًا.|Responde primero mentalmente o en voz alta.|Répondez d’abord dans votre tête ou à voix haute.|先在心里或大声回答。|Responda primeiro mentalmente ou em voz alta.|Antworte erst im Kopf oder laut.
+App Icon|أيقونة التطبيق|Icono de la app|Icône de l’app|应用图标|Ícone do app|App-Symbol
+Back to notes|العودة إلى الملاحظات|Volver a las notas|Retour aux notes|返回笔记|Voltar às notas|Zurück zu den Notizen
+Back to the week|العودة إلى الأسبوع|Volver a la semana|Retour à la semaine|返回本周|Voltar à semana|Zurück zur Woche
+Board|اللوحة|Tablero|Tableau|看板|Quadro|Tafel
+Breaks to check: {count}|انقطاعات للمراجعة: {count}|Interrupciones por revisar: {count}|Interruptions à vérifier : {count}|待核对的中断：{count}|Interrupções a conferir: {count}|Zu prüfende Unterbrechungen: {count}
+Browse notes as|تصفّح الملاحظات كـ|Ver las notas como|Parcourir les notes en|笔记浏览方式|Ver notas como|Notizen anzeigen als
+Cards you knew wait longer before they return. Missed cards return soon.|البطاقات التي عرفتها تنتظر أطول قبل أن تعود، والتي فاتتك تعود قريبًا.|Las tarjetas que sabías esperan más antes de volver. Las falladas vuelven pronto.|Les cartes connues attendent plus longtemps avant de revenir. Les cartes manquées reviennent vite.|答对的卡片会等更久才回来，没答出的很快回来。|Os cartões que você sabia esperam mais para voltar. Os que errou voltam logo.|Gewusste Karten warten länger. Verpasste kommen bald zurück.
+Choose the F04b Pomodoro mark used in the sidebar, title bar, tray and Windows taskbar.|اختر شعار F04b Pomodoro المستخدم في الشريط الجانبي وشريط العنوان وعلبة النظام وشريط مهام Windows.|Elige la marca F04b Pomodoro de la barra lateral, la barra de título, la bandeja y la barra de tareas de Windows.|Choisissez la marque F04b Pomodoro pour la barre latérale, la barre de titre, la zone de notification et la barre des tâches Windows.|选择在侧栏、标题栏、托盘和 Windows 任务栏中使用的 F04b Pomodoro 标志。|Escolha a marca F04b Pomodoro usada na barra lateral, na barra de título, na bandeja e na barra de tarefas do Windows.|Wähle das F04b-Pomodoro-Zeichen für Seitenleiste, Titelleiste, Infobereich und Windows-Taskleiste.
+Close editing|إغلاق التحرير|Cerrar edición|Fermer la modification|关闭编辑|Fechar edição|Bearbeitung schließen
+Close note|إغلاق الملاحظة|Cerrar nota|Fermer la note|关闭笔记|Fechar nota|Notiz schließen
+Compare with my notes|قارن بملاحظاتي|Comparar con mis notas|Comparer avec mes notes|与我的笔记对照|Comparar com minhas notas|Mit meinen Notizen vergleichen
+Delete note|حذف الملاحظة|Eliminar nota|Supprimer la note|删除笔记|Excluir nota|Notiz löschen
+Delete note?|حذف الملاحظة؟|¿Eliminar la nota?|Supprimer la note ?|删除笔记？|Excluir a nota?|Notiz löschen?
+Done this session|تم في هذه الجلسة|Hecho en esta sesión|Fait pendant cette séance|本次已完成|Feito nesta sessão|In dieser Sitzung erledigt
+Draw or send to Obsidian|ارسم أو أرسل إلى Obsidian|Dibujar o enviar a Obsidian|Dessiner ou envoyer vers Obsidian|绘图或发送到 Obsidian|Desenhar ou enviar ao Obsidian|Zeichnen oder an Obsidian senden
+Earlier|سابقًا|Anteriores|Plus anciens|更早|Anteriores|Früher
+Edit drawing|تعديل الرسم|Editar dibujo|Modifier le dessin|编辑绘图|Editar desenho|Zeichnung bearbeiten
+Edit session|تعديل الجلسة|Editar sesión|Modifier la séance|编辑学习记录|Editar sessão|Sitzung bearbeiten
+Filter|تصفية|Filtrar|Filtrer|筛选|Filtrar|Filtern
+Find a day or subject|ابحث عن يوم أو مادة|Buscar un día o materia|Trouver un jour ou une matière|查找日期或科目|Encontrar um dia ou matéria|Tag oder Fach finden
+From the same session|من الجلسة نفسها|De la misma sesión|De la même séance|来自同一次学习|Da mesma sessão|Aus derselben Sitzung
+Group by category|تجميع حسب الفئة|Agrupar por categoría|Grouper par catégorie|按类别分组|Agrupar por categoria|Nach Kategorie gruppieren
+Group by day|تجميع حسب اليوم|Agrupar por día|Grouper par jour|按天分组|Agrupar por dia|Nach Tag gruppieren
+Group by subject|تجميع حسب المادة|Agrupar por materia|Grouper par matière|按科目分组|Agrupar por matéria|Nach Fach gruppieren
+Hidden word. Show it.|كلمة مخفية. أظهرها.|Palabra oculta. Mostrarla.|Mot masqué. L’afficher.|隐藏的词。显示。|Palavra oculta. Mostrar.|Verdecktes Wort. Anzeigen.
+I did it|فعلتها|Lo hice|C’est fait|我做到了|Eu fiz|Erledigt
+I will get back about {value}%|سأسترجع نحو {value}%|Recordaré cerca del {value}%|Je retrouverai environ {value}%|我大约能回忆出 {value}%|Vou relembrar cerca de {value}%|Ich rufe etwa {value}% ab
+It shows beside the timer. Before and after appear here once there are enough sessions.|يظهر بجانب المؤقّت. تظهر المقارنة قبل وبعد هنا عند توفر جلسات كافية.|Aparece junto al temporizador. El antes y el después se verán aquí cuando haya sesiones suficientes.|Cela s’affiche à côté du minuteur. L’avant et l’après apparaîtront ici dès qu’il y aura assez de séances.|它会显示在计时器旁。学习次数足够后，这里会显示前后对比。|Aparece ao lado do timer. O antes e o depois surgem aqui quando houver sessões suficientes.|Es steht neben dem Timer. Vorher und Nachher erscheinen hier, sobald genug Sitzungen da sind.
+Keep this as a note|احتفظ بها كملاحظة|Guardar como nota|Garder comme note|保存为笔记|Guardar como nota|Als Notiz behalten
+List|القائمة|Lista|Liste|列表|Lista|Liste
+Logbook|السجل|Bitácora|Journal|日志|Diário|Logbuch
+Longest stretch|أطول فترة متواصلة|Tramo más largo|Plus longue période continue|最长连续时段|Trecho mais longo|Längste Strecke
+Make it a question|حوّلها إلى سؤال|Convertir en pregunta|En faire une question|变成问题|Transformar em pergunta|Zur Frage machen
+Mark as done|وضع علامة مكتمل|Marcar como hecho|Marquer comme fait|标为已完成|Marcar como feito|Als erledigt markieren
+Mark as not done|وضع علامة غير مكتمل|Marcar como no hecho|Marquer comme non fait|标为未完成|Marcar como não feito|Als offen markieren
+Month|الشهر|Mes|Mois|月|Mês|Monat
+Most of the lost time: {reason}.|معظم الوقت الضائع: {reason}.|La mayor parte del tiempo perdido: {reason}.|L’essentiel du temps perdu : {reason}.|损失时间最多的原因：{reason}。|A maior parte do tempo perdido: {reason}.|Der größte Teil der verlorenen Zeit: {reason}.
+Neutral Pro Dark|محايد احترافي داكن|Neutral Pro oscuro|Neutral Pro sombre|中性专业深色|Neutral Pro escuro|Neutral Pro Dunkel
+Neutral Pro Light|محايد احترافي فاتح|Neutral Pro claro|Neutral Pro clair|中性专业浅色|Neutral Pro claro|Neutral Pro Hell
+New note|ملاحظة جديدة|Nueva nota|Nouvelle note|新建笔记|Nova nota|Neue Notiz
+No answer saved yet. Check your material, then add it to the note.|لا إجابة محفوظة بعد. راجع مادتك ثم أضفها إلى الملاحظة.|Aún no hay respuesta guardada. Consulta tu material y añádela a la nota.|Pas encore de réponse enregistrée. Vérifiez votre support, puis ajoutez-la à la note.|还没有保存答案。请查看材料，再添加到笔记。|Ainda não há resposta salva. Consulte seu material e adicione à nota.|Noch keine Antwort gespeichert. Sieh im Material nach und ergänze sie.
+No category|بلا فئة|Sin categoría|Sans catégorie|无类别|Sem categoria|Ohne Kategorie
+No notes from this subject yet. Check against your material.|لا ملاحظات من هذه المادة بعد. راجع مادتك الدراسية.|Aún no hay notas de esta materia. Compruébalo con tu material.|Pas encore de notes pour cette matière. Vérifiez avec votre support.|该科目还没有笔记。请对照学习材料。|Ainda não há notas desta matéria. Confira com seu material.|Noch keine Notizen zu diesem Fach. Prüfe es mit deinem Material.
+Note for this session|ملاحظة لهذه الجلسة|Nota para esta sesión|Note pour cette séance|本次学习的笔记|Nota para esta sessão|Notiz zu dieser Sitzung
+Note hotkey|اختصار الملاحظة|Atajo de nota|Raccourci de note|笔记快捷键|Atalho de nota|Tastenkürzel für Notiz
+Notes filters|مرشّحات الملاحظات|Filtros de notas|Filtres des notes|笔记筛选|Filtros de notas|Notizfilter
+Notes you write here also appear in Notes and on the subject page.|الملاحظات التي تكتبها هنا تظهر أيضًا في صفحة الملاحظات وصفحة المادة.|Las notas que escribes aquí también aparecen en Notas y en la página de la materia.|Les notes écrites ici apparaissent aussi dans Notes et sur la page de la matière.|这里写的笔记也会出现在“笔记”和科目页面。|As notas escritas aqui também aparecem em Notas e na página da matéria.|Notizen von hier erscheinen auch unter Notizen und auf der Fachseite.
+Notes, questions, key points and what you recalled all land here.|الملاحظات والأسئلة والنقاط الأساسية وما استرجعته، كلها تصل إلى هنا.|Aquí llegan las notas, preguntas, puntos clave y lo que recordaste.|Notes, questions, points clés et rappels arrivent tous ici.|笔记、问题、要点和你回忆的内容都在这里。|Notas, perguntas, pontos-chave e o que você relembrou ficam aqui.|Notizen, Fragen, Kernpunkte und Abgerufenes landen alle hier.
+Nothing to review|لا شيء للمراجعة|Nada que repasar|Rien à revoir|没有要复习的|Nada para revisar|Nichts zu wiederholen
+Nothing was written in this session.|لم يُكتب شيء في هذه الجلسة.|No se escribió nada en esta sesión.|Rien n’a été écrit pendant cette séance.|本次学习没有写内容。|Nada foi escrito nesta sessão.|In dieser Sitzung wurde nichts geschrieben.
+Nothing written yet. Start a session and write beside the timer.|لا شيء مكتوب بعد. ابدأ جلسة واكتب بجانب المؤقّت.|Aún no hay nada escrito. Inicia una sesión y escribe junto al temporizador.|Rien d’écrit pour l’instant. Lancez une séance et écrivez à côté du minuteur.|还没有内容。开始学习并在计时器旁书写。|Nada escrito ainda. Inicie uma sessão e escreva ao lado do timer.|Noch nichts geschrieben. Starte eine Sitzung und schreib neben dem Timer.
+Open History|افتح السجل|Abrir Historial|Ouvrir l’historique|打开历史|Abrir Histórico|Verlauf öffnen
+Open notes|افتح الملاحظات|Abrir notas|Ouvrir les notes|打开笔记|Abrir notas|Notizen öffnen
+Open this day in the month|افتح هذا اليوم في الشهر|Abrir este día en el mes|Ouvrir ce jour dans le mois|在月视图中打开这一天|Abrir este dia no mês|Diesen Tag im Monat öffnen
+Opens a small note for the running session, over any app. Off until you choose a key.|يفتح ملاحظة صغيرة للجلسة الجارية فوق أي تطبيق. متوقف حتى تختار مفتاحًا.|Abre una nota pequeña para la sesión en curso, sobre cualquier app. Desactivado hasta que elijas una tecla.|Ouvre une petite note pour la séance en cours, par-dessus toute app. Désactivé tant qu’aucune touche n’est choisie.|在任何应用上方为当前学习打开小笔记。选择按键后才会启用。|Abre uma pequena nota para a sessão atual, sobre qualquer app. Desligado até você escolher uma tecla.|Öffnet eine kleine Notiz zur laufenden Sitzung über jeder App. Aus, bis du eine Taste wählst.
+Pick a day to read it.|اختر يومًا لتقرأه.|Elige un día para leerlo.|Choisissez un jour pour le lire.|选择一天查看。|Escolha um dia para ler.|Wähle einen Tag zum Lesen.
+Pick a session to see how it ran and what you wrote.|اختر جلسة لترى كيف سارت وماذا كتبت.|Elige una sesión para ver cómo fue y qué escribiste.|Choisissez une séance pour voir son déroulé et vos notes.|选择一次学习，查看过程和所写内容。|Escolha uma sessão para ver como foi e o que você escreveu.|Wähle eine Sitzung, um Verlauf und Notizen zu sehen.
+Questions and key points return here when it is time to recall them.|تعود الأسئلة والنقاط الأساسية إلى هنا حين يحين وقت استرجاعها.|Las preguntas y puntos clave vuelven aquí cuando toca recordarlos.|Les questions et points clés reviennent ici quand il est temps de se les rappeler.|到了该回忆的时候，问题和要点会回到这里。|Perguntas e pontos-chave voltam aqui na hora de relembrar.|Fragen und Kernpunkte kommen zurück, wenn es Zeit zum Abrufen ist.
+Recall now|استرجع الآن|Recordar ahora|Se rappeler maintenant|现在回忆|Relembrar agora|Jetzt abrufen
+Recalled again|استُرجع مرة أخرى|Recordado otra vez|Rappelé à nouveau|再次回忆|Relembrado de novo|Erneut abgerufen
+Resize panes|تغيير حجم الأجزاء|Cambiar tamaño de los paneles|Redimensionner les volets|调整窗格大小|Redimensionar painéis|Bereiche anpassen
+Review {count} cards|راجع {count} بطاقة|Repasar {count} tarjetas|Revoir {count} cartes|复习 {count} 张卡片|Revisar {count} cartões|{count} Karten wiederholen
+Review now|راجع الآن|Repasar ahora|Revoir maintenant|现在复习|Revisar agora|Jetzt wiederholen
+Say each hidden word, then tap it.|قل كل كلمة مخفية، ثم اضغط عليها.|Di cada palabra oculta y tócala.|Dites chaque mot masqué, puis touchez-le.|说出每个隐藏的词，然后点按。|Diga cada palavra oculta e toque nela.|Sag jedes verdeckte Wort und tippe es an.
+Say what you remember from last time, then check.|قل ما تتذكّره من المرة السابقة، ثم تحقّق.|Di lo que recuerdas de la última vez y comprueba.|Dites ce dont vous vous souvenez de la dernière fois, puis vérifiez.|说说你记得的上次内容，再核对。|Diga o que lembra da última vez e confira.|Sag, was du vom letzten Mal weißt, und prüfe es.
+Search sessions and notes…|ابحث في الجلسات والملاحظات…|Buscar sesiones y notas…|Rechercher séances et notes…|搜索学习记录和笔记…|Buscar sessões e notas…|Sitzungen und Notizen suchen…
+Session notes|ملاحظات الجلسة|Notas de la sesión|Notes de séance|本次笔记|Notas da sessão|Sitzungsnotizen
+Show all|أظهر الكل|Mostrar todo|Tout afficher|全部显示|Mostrar tudo|Alle zeigen
+Show answer|أظهر الإجابة|Mostrar respuesta|Afficher la réponse|显示答案|Mostrar resposta|Antwort zeigen
+Show it|أظهرها|Mostrar|Afficher|显示|Mostrar|Zeigen
+Show notes|أظهر الملاحظات|Mostrar notas|Afficher les notes|显示笔记|Mostrar notas|Notizen zeigen
+Since|منذ ذلك|Desde entonces|Depuis|之后|Desde então|Seitdem
+Start a session to add a note to it.|ابدأ جلسة لتضيف إليها ملاحظة.|Inicia una sesión para añadirle una nota.|Lancez une séance pour y ajouter une note.|开始学习后才能添加笔记。|Inicie uma sessão para adicionar uma nota.|Starte eine Sitzung, um ihr eine Notiz hinzuzufügen.
+Stop here|توقّف هنا|Parar aquí|S’arrêter ici|到此为止|Parar aqui|Hier aufhören
+Stop trying|أوقف التجربة|Dejar de probar|Arrêter l’essai|停止尝试|Parar de tentar|Nicht mehr ausprobieren
+Study this again|ادرس هذا مرة أخرى|Estudiar esto otra vez|Étudier à nouveau|再次学习|Estudar de novo|Noch einmal lernen
+That is all for now|هذا كل شيء الآن|Eso es todo por ahora|C’est tout pour l’instant|暂时就这些|É tudo por enquanto|Das war’s fürs Erste
+Try it next session|جرّبه في الجلسة القادمة|Probarlo en la próxima sesión|Essayer à la prochaine séance|下次学习试试|Testar na próxima sessão|Nächste Sitzung ausprobieren
+Try the experiment|جرّب التجربة|Probar el experimento|Essayer l’expérience|试试实验|Fazer o experimento|Experiment ausprobieren
+Trying since {day}|تجرّبه منذ {day}|Probando desde {day}|À l’essai depuis {day}|自 {day} 起尝试|Testando desde {day}|Wird ausprobiert seit {day}
+Trying this session|تجربة هذه الجلسة|A prueba en esta sesión|À l’essai pendant cette séance|本次尝试|Testando nesta sessão|In dieser Sitzung ausprobieren
+Use the slider in the drawing above.|استخدم المؤشر في الرسم أعلاه.|Usa el control del dibujo de arriba.|Utilisez le curseur du dessin ci-dessus.|使用上方图中的滑块。|Use o controle no desenho acima.|Nutze den Regler in der Zeichnung oben.
+Week before|الأسبوع السابق|Semana anterior|Semaine précédente|前一周|Semana anterior|Woche davor
+Week of {day}|أسبوع {day}|Semana del {day}|Semaine du {day}|{day} 所在周|Semana de {day}|Woche vom {day}
+What do you remember?|ماذا تتذكّر؟|¿Qué recuerdas?|De quoi vous souvenez-vous ?|你记得什么？|O que você lembra?|Woran erinnerst du dich?
+What you wrote from memory after the session|ما كتبته من الذاكرة بعد الجلسة|Lo que escribiste de memoria tras la sesión|Ce que vous avez écrit de mémoire après la séance|学习后你凭记忆写的内容|O que você escreveu de memória após a sessão|Was du nach der Sitzung aus dem Gedächtnis geschrieben hast
+What your sessions show|ما تُظهره جلساتك|Lo que muestran tus sesiones|Ce que montrent vos séances|你的学习显示了什么|O que suas sessões mostram|Was deine Sitzungen zeigen
+Why it matters|لماذا يهم|Por qué importa|Pourquoi c’est important|为什么重要|Por que importa|Warum es zählt
+Write a note for this session|اكتب ملاحظة لهذه الجلسة|Escribir una nota para esta sesión|Écrire une note pour cette séance|为本次学习写笔记|Escrever uma nota para esta sessão|Notiz zu dieser Sitzung schreiben
+Write a question|اكتب سؤالًا|Escribir una pregunta|Écrire une question|写一个问题|Escrever uma pergunta|Eine Frage schreiben
+Write in your own words|اكتب بكلماتك|Escribe con tus palabras|Écrivez avec vos mots|用自己的话写|Escreva com suas palavras|Schreib in eigenen Worten
+Write something before saving.|اكتب شيئًا قبل الحفظ.|Escribe algo antes de guardar.|Écrivez quelque chose avant d’enregistrer.|保存前请先写点内容。|Escreva algo antes de salvar.|Schreib etwas, bevor du speicherst.
+You are trying this now|أنت تجرّب هذا الآن|Estás probando esto ahora|Vous essayez ceci en ce moment|你正在尝试这个|Você está testando isto agora|Das probierst du gerade aus
+You guessed {value}%. How much is really there?|خمّنت {value}%. كم هو موجود فعلًا؟|Calculaste {value}%. ¿Cuánto hay de verdad?|Vous aviez estimé {value}%. Qu’y a-t-il vraiment ?|你猜了 {value}%。实际有多少？|Você estimou {value}%. Quanto há de verdade?|Du hast {value}% geschätzt. Wie viel ist wirklich da?
+Your notes appear here after your next session.|تظهر ملاحظاتك هنا بعد جلستك القادمة.|Tus notas aparecerán aquí tras tu próxima sesión.|Vos notes apparaîtront ici après votre prochaine séance.|下次学习后，你的笔记会出现在这里。|Suas notas aparecem aqui após a próxima sessão.|Deine Notizen erscheinen hier nach der nächsten Sitzung.
+For you|لك|Para ti|Pour vous|为你推荐|Para você|Für dich
+All ideas|كل الأفكار|Todas las ideas|Toutes les idées|全部方法|Todas as ideias|Alle Ideen
+Everything|الكل|Todo|Tout|全部内容|Tudo|Alles

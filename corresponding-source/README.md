@@ -2,9 +2,9 @@
 
 A local-first Windows workspace for focused study, recall notes and thoughtful review of your own study records.
 
-**Pre-release · Windows x64 · GPL-3.0-only · No required account**
+**Windows x64 · GPL-3.0-only · No required account**
 
-Current source and Windows release: **A14 Pomodoro — Beta 1 (0.1.6-beta.1)**. Existing data/backup identities are preserved. Earlier release tags and binaries retain their original product names. See SOURCE_BUILD.md for the current build guide.
+Current source and Windows release: **A14 Pomodoro 0.5.0**. Existing data/backup identities are preserved. Earlier release tags and binaries retain their original product names. See SOURCE_BUILD.md for the current build guide.
 
 ## What it does
 

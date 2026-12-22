@@ -60,3 +60,13 @@
 .sp-lane>.sp-track{grid-column:2}
 .principle-compact .sp-lane>.idea-scene-label{width:4.5rem}
 .principle-compact .sp-story{max-width:17rem;margin-inline:auto}
+
+/* One header for every Learn view. The personal page and the experiments use the whole window. */
+.learn-page[data-wide]{display:flex;flex-direction:column;overflow:hidden}
+.learn-top{display:flex;align-items:center;gap:1.75rem;min-height:5.25rem;padding:1rem 1.75rem;border-block-end:1px solid var(--tf-border)}
+.learn-top h1{font-size:1.75rem;font-weight:600;letter-spacing:-.02em;outline:none}
+.learn-top nav{display:flex;gap:.35rem}
+.learn-top nav button{min-height:2.75rem;padding-inline:1rem;border-radius:var(--radius-md);color:var(--tf-muted)}
+.learn-top nav button:hover{color:var(--tf-text)}
+.learn-top nav [aria-current]{color:var(--tf-text);background:var(--tf-surface-2);font-weight:500}
+.learn-alert{display:flex;gap:1rem;align-items:center;padding:1rem 1.75rem}

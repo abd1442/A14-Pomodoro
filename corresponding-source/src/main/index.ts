@@ -28,7 +28,8 @@ import { StudyReminderService } from './studyReminders'
 import { PanelController } from './panel'
 import { NativeForegroundWatcher } from './foreground'
 import { trackingConsented,persistTrackingPreference } from '@core/trackingConsent'
-import { Hotkeys } from './hotkeys'
+import { Hotkeys, type HotkeyName } from './hotkeys'
+import type { CaptureMode } from '@core/api'
 import { ReasonPopup } from './reasons'
 import { CaptureBox } from './capture'
 import { CaptureRepo } from './repos/captures'
@@ -192,9 +193,9 @@ function start(): void {
     panelBounds: panel?.bounds() ?? null,
     panelSize: settings.getAppearance().panelSize
   })
-  const openCapture = (mode: 'stuck'): void => {
-    const c = settings.getAll().captures
-    if (!c.stuck) return
+  const openCapture = (mode: CaptureMode): void => {
+    if (mode === 'stuck' && !settings.getAll().captures.stuck) return
+    if (mode === 'note' && !engine?.get().running) return
     captureBox?.setIconTheme(settings.getAppearance().appIconTheme)
     void captureBox?.show(mode, popupPlace())
   }
@@ -242,13 +243,15 @@ function start(): void {
       if (!engine?.get().running) return
       engine.mark('resisted', null)
       broadcast('capture:marked', { kind: 'resisted' })
-    }
+    },
+    note: () => openCapture('note')
   })
-  const keysOf = (a: AppSettings): Record<'distracted' | 'switch' | 'stuck' | 'resisted', string> => ({
+  const keysOf = (a: AppSettings): Record<HotkeyName, string> => ({
     distracted: a.hotkeyDistracted,
     switch: a.hotkeySwitch,
     stuck: a.captures.stuck ? a.hotkeyStuck : '',
-    resisted: a.captures.resisted ? a.hotkeyResisted : ''
+    resisted: a.captures.resisted ? a.hotkeyResisted : '',
+    note: a.hotkeyNote
   })
   hotkeys.configure(keysOf(settings.getAll()))
 
@@ -258,7 +261,7 @@ function start(): void {
     persistTrackingPreference(key,()=>settings.set(key,value),()=>settings.getAll(),(enabled,titles)=>tracker?.setEnabled(enabled,titles))
     if(key.startsWith('studyReminder'))reminders?.invalidate()
     const all = settings.getAll()
-    if (key === 'hotkeyDistracted' || key === 'hotkeySwitch' || key === 'hotkeyStuck' || key === 'hotkeyResisted' || key === 'captures') {
+    if (key === 'hotkeyDistracted' || key === 'hotkeySwitch' || key === 'hotkeyStuck' || key === 'hotkeyResisted' || key === 'hotkeyNote' || key === 'captures') {
       hotkeys.configure(keysOf(all))
       broadcast('hotkeys:changed', hotkeys.status())
     }

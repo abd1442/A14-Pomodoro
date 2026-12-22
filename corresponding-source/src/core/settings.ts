@@ -89,6 +89,12 @@ export interface AppSettings {
   hotkeyStuck: string
   /** Global hotkey for "I wanted to get distracted and did not". Unassigned by default. */
   hotkeyResisted: string
+  /** Global hotkey that opens a note for the running session. Unassigned by default. */
+  hotkeyNote: string
+  /** The notes column beside the timer. */
+  focusNotesOpen: boolean
+  /** How the Notes page is browsed. */
+  notesLayout: 'list' | 'board'
   /** Distraction reasons: renamed, reordered, archived and added by the user. */
   distractionReasons: ReasonOption[]
   /** Which quick captures are on. */
@@ -154,6 +160,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   quality: DEFAULT_QUALITY,
   hotkeyStuck: '',
   hotkeyResisted: '',
+  hotkeyNote: '',
+  focusNotesOpen: true,
+  notesLayout: 'list',
   distractionReasons: DISTRACTION_REASONS,
   captures: DEFAULT_CAPTURES,
   longAbsenceMinutes: 10,

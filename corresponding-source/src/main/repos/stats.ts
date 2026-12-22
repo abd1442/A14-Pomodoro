@@ -91,6 +91,15 @@ export class StatsRepo {
       if (!list) partsBySession.set(sid, (list = []))
       list.push({ id, start, end })
     }
+    // The same few windows come back thousands of times; name each one once.
+    const labels = new Map<string, string | null>()
+    const labelOf = (process: string, title: string): string | null => {
+      const key = `${process}\n${title}`, known = labels.get(key)
+      if (known !== undefined) return known
+      const label = isOwnAppProcess(process) || /^(electron|lockapp)$/i.test(process) ? null : siteOf(process, title).label
+      labels.set(key, label)
+      return label
+    }
     for (const r of this.db.prepare('SELECT block_id, stage, started_at, ended_at, process_name, window_title FROM window_activity').all() as {
       block_id: number
       stage: 'focus' | 'rest'
@@ -103,11 +112,11 @@ export class StatsRepo {
         restScreen.add(r.block_id)
         continue
       }
-      if (!r.process_name || (isOwnAppProcess(r.process_name) || /^(electron|lockapp)$/i.test(r.process_name))) continue
+      const label = r.process_name ? labelOf(r.process_name, r.window_title ?? '') : null
+      if (label === null) continue
       const sid = owners.get(r.block_id)
       const parts = sid !== undefined ? partsBySession.get(sid) : undefined
       if (!parts) continue
-      const label = siteOf(r.process_name, r.window_title ?? '').label
       const rStart = ms(r.started_at)
       const rEnd = ms(r.ended_at)
       for (const b of parts) {

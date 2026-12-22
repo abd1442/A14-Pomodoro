@@ -109,7 +109,7 @@ export function stageCrossings(
   const list = normalizeStages(stages)
   const out: StageCrossing[] = []
   const byItem = new Map<number, typeof parts>()
-  for (const p of parts) byItem.set(p.itemId, [...(byItem.get(p.itemId) ?? []), p])
+  for (const p of parts) { const own = byItem.get(p.itemId); if (own) own.push(p); else byItem.set(p.itemId, [p]) }
   for (const [itemId, ps] of byItem) {
     let hours = hoursBefore.get(itemId) ?? 0
     for (const p of [...ps].sort((a, b) => a.start - b.start)) {

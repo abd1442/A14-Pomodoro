@@ -94,7 +94,7 @@
 .floating-panel[data-tone='overtime'] .fp-aside, .floating-panel[data-dim] .fp-aside { color: var(--fr-stage-overtime-text); }
 .fp-line { height: 5px !important; margin-top: 10px; border-radius: 99px; }
 .fp-line-track { height: 5px; background: color-mix(in oklab, var(--fp-tone) 14%, var(--tf-surface-2)); overflow: hidden; }
-.fp-line-fill { height: 100%; border-radius: 99px; transition: width .9s linear; }
+.fp-line-fill { height: 100%; border-radius: 99px; }
 .fp-digital[data-expanded='false'] .fp-stage { padding:0 12px 4px; }
 .fp-digital[data-expanded='false'] .fp-digits { font-size:calc(34px * var(--pt,1)); }
 .fp-digital[data-expanded='false'] .fp-aside { font-size:calc(13px * var(--pt,1)); }
@@ -103,9 +103,6 @@
 @media (forced-colors: active) {
   .fp-digits { color: CanvasText !important; }
   .fp-btn { border: 1px solid ButtonText; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fp-line-fill { transition: none; }
 }
 .fp-subject bdi, .fp-aside bdi { unicode-bidi: isolate; }
 .floating-panel[data-tone='overtime'] .fp-line > div { background: var(--fr-stage-overtime) !important; }

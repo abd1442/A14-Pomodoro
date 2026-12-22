@@ -133,8 +133,3 @@ export function relativeDay(iso: string | null): string {
   if (days < 7) return new Intl.RelativeTimeFormat(currentLanguage(), {numeric: 'auto'}).format(-days, 'day')
   return formatDate(then)
 }
-
-/** "Last studied today", "… 3 days ago", "… on 4 Oct". */
-export function lastStudied(iso: string | null): string {
-  return iso ? uiText('Last studied: {when}', {when: relativeDay(iso)}) : relativeDay(iso)
-}
