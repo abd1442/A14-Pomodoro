@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "title": "A14 Pomodoro v0.5.0",
-  "version": "0.5.0",
-  "tag": "v0.5.0",
+  "title": "A14 Pomodoro v0.7.1",
+  "version": "0.7.1",
+  "tag": "v0.7.1",
   "website": "https://abd1442.github.io/A14-Pomodoro/",
   "license": "GPL-3.0-only",
-  "sourceCommit": "f993cbf04d668a0fafafacc14871441f570f9874",
+  "sourceCommit": "bef23892ba7f62ffbe63b8e20df47e991ae3382d",
   "sourceFolder": "corresponding-source",
-  "sourceManifestSHA256": "1bac0eb2f46dbbd2413e9990649c69b252475727d8fb2460bfd4d99adac0dcb3",
+  "sourceManifestSHA256": "408036c7d335d81989397802996fb8231bb95bd7801e7e01a913e6b5b9f8c908",
   "artifacts": [
     {
       "platform": "windows-x64",
-      "file": "A14-Pomodoro-0.5.0-setup.exe",
-      "version": "0.5.0",
-      "sourceCommit": "f993cbf04d668a0fafafacc14871441f570f9874",
+      "file": "A14-Pomodoro-0.7.1-setup.exe",
+      "version": "0.7.1",
+      "sourceCommit": "bef23892ba7f62ffbe63b8e20df47e991ae3382d",
       "sourceFolder": "corresponding-source",
-      "bytes": 115393396,
-      "sha256": "42ef21fb945c610197b5ed32d01c0acd69fb75b4860a9e7f224193e9d4e42ba1"
+      "bytes": 151957453,
+      "sha256": "efbc627fa4d29de2baab1471d0788eb1981a41a2fe3a25a22f63e91e7cd621f5"
     }
   ],
   "verification": {
-    "testFiles": 94,
-    "testsPassed": 1248,
+    "testFiles": 98,
+    "testsPassed": 1295,
     "testsSkipped": 3,
     "typecheck": true,
     "architectureCheck": true,
@@ -32,13 +32,13 @@
   },
   "otherPlatforms": "Windows x64 only.",
   "sourceDelivery": {
-    "file": "A14-Pomodoro-0.5.0-Source.zip",
-    "bytes": 137108907,
-    "sha256": "1267e0b086f65477306c42ab5524a4488db036ab4118d858d4b592ac308ad110"
+    "file": "A14-Pomodoro-0.7.1-Source.zip",
+    "bytes": 228593680,
+    "sha256": "5f4c37912c61f75e6322f0015a582b1b44d4fb40af31d39223c208e9f9b5116f"
   },
   "notices": {
-    "file": "A14-Pomodoro-0.5.0-Notices.zip",
-    "bytes": 2170282,
-    "sha256": "3921d7288f5cc2ad999415d51854db8e89f3ba139f753b8f566ac737aa165b31"
+    "file": "A14-Pomodoro-0.7.1-Notices.zip",
+    "bytes": 2276639,
+    "sha256": "99d31c4ba513efe14151beec90b4e8c4031bc2c4908aa49b905131518ce5bec5"
   }
 }
